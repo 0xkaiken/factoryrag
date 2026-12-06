@@ -11,6 +11,7 @@ import pytest
 from psycopg import sql
 from psycopg.conninfo import make_conninfo
 from pydantic import ValidationError
+from rich.text import Text
 from typer.testing import CliRunner
 
 from backend.app.cli import app
@@ -352,4 +353,5 @@ def test_runner_uses_all_modes_through_pgvector_with_mocked_embedding_and_chat(
 def test_cli_exposes_eval_options():
     response = CliRunner().invoke(app, ["eval", "--help"], color=False)
     assert response.exit_code == 0, response.output
-    assert "--with-llm" in response.output and "--output-dir" in response.output
+    help_text = Text.from_ansi(response.output).plain
+    assert "--with-llm" in help_text and "--output-dir" in help_text
