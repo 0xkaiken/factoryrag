@@ -1,0 +1,355 @@
+import json
+import os
+from collections import Counter
+from datetime import datetime
+from pathlib import Path
+from unittest.mock import Mock
+from uuid import uuid4
+
+import psycopg
+import pytest
+from psycopg import sql
+from psycopg.conninfo import make_conninfo
+from pydantic import ValidationError
+from typer.testing import CliRunner
+
+from backend.app.cli import app
+from backend.app.config import Settings
+from backend.app.db.connection import create_pool
+from backend.app.db.schema import init_db
+from backend.app.embeddings.provider import EmbeddingProvider, HashEmbeddingProvider
+from backend.app.generation.llm import LLMProvider
+from backend.app.generation.rag import Citation, RAGService, detect_query_language
+from backend.app.ingestion.parsers import parse_document
+from backend.app.ingestion.pipeline import ingest_directory
+from backend.app.retrieval.engine import (
+    RetrievalEngine,
+    RetrievalMode,
+    RetrievedChunk,
+    extract_query_codes,
+)
+from eval.runner import (
+    CATEGORIES,
+    EvaluationQuestion,
+    abstention_accuracy,
+    citation_accuracy,
+    contains_fact,
+    hit_at_k,
+    load_dataset,
+    percentile,
+    reciprocal_rank,
+    run_evaluation,
+)
+
+CORPUS = Path(__file__).resolve().parents[1] / "data" / "documents"
+
+
+def _verbatim(text):
+    return " ".join(text.casefold().split())
+
+
+def test_dataset_is_balanced_and_every_fact_matches_the_verified_source_location():
+    questions = load_dataset()
+    assert len(questions) == len({question.query for question in questions}) == 32
+    assert Counter(
+        (question.category, question.language) for question in questions
+    ) == {
+        (category, language): 4 for category in CATEGORIES for language in ("tr", "en")
+    }
+    documents = {
+        path.name: parse_document(path) for path in CORPUS.iterdir() if path.is_file()
+    }
+    document_codes = {
+        code for doc in documents.values() for code in doc.product_codes + doc.standards
+    }
+    assert {
+        question.expected_doc for question in questions if question.answerable
+    } == set(documents)
+    unknown, known = set(), set()
+    for question in questions:
+        codes = set(extract_query_codes(question.query))
+        assert detect_query_language(question.query) == question.language, question.id
+        if not question.answerable:
+            assert question.expected_doc is None and not question.expected_facts
+            known.update(codes & document_codes)
+            unknown.update(codes - document_codes)
+            continue
+        doc = documents[question.expected_doc]
+        if question.category == "exact_code_standard":
+            assert codes & set(doc.product_codes + doc.standards), question.id
+        if question.category == "semantic_paraphrase":
+            assert not codes, question.id
+        if question.category == "cross_lingual":
+            assert doc.language != question.language, question.id
+        if doc.file_format == "pdf":
+            assert 1 <= question.expected_page <= doc.page_count, question.id
+        matching = [
+            segment
+            for segment in doc.segments
+            if segment.page_number == question.expected_page
+            and all(
+                _verbatim(key) in _verbatim(segment.section_title or "")
+                for key in question.expected_section_keywords
+            )
+        ]
+        assert matching, question.id
+        for fact in question.expected_facts:
+            assert any(
+                _verbatim(fact) in _verbatim(segment.text) for segment in matching
+            ), (question.id, fact)
+    assert unknown == {"HV-900", "TI-6AL-4V", "ISO 14001", "PEEK-CF30"}
+    assert known == {"EPX-420", "AL-6061-T6"}
+    text = _verbatim(
+        " ".join(segment.text for doc in documents.values() for segment in doc.segments)
+    )
+    assert not any(
+        term in text
+        for term in ("satış fiyatı", "garanti", "lead time", "minimum order")
+    )
+
+
+def test_dataset_schema_rejects_source_without_pdf_page_and_duplicate_ids(tmp_path):
+    dataset = load_dataset()
+    record = next(
+        item for item in dataset if item.expected_page is not None
+    ).model_dump()
+    with pytest.raises(ValidationError, match="PDF sources require a page"):
+        EvaluationQuestion.model_validate(record | {"expected_page": None})
+    path = tmp_path / "duplicates.json"
+    path.write_text(json.dumps([record, record]), encoding="utf-8")
+    with pytest.raises(ValueError, match="IDs must be unique"):
+        load_dataset(path)
+
+
+def test_retrieval_and_abstention_metrics_use_correct_ranks_and_denominators():
+    ranking = ["wrong.pdf", "wrong.pdf", "correct.pdf", "fourth.pdf"]
+    assert [hit_at_k(ranking, "correct.pdf", k) for k in (1, 3, 5)] == [0, 1, 1]
+    assert reciprocal_rank(ranking, "correct.pdf") == pytest.approx(1 / 3)
+    assert reciprocal_rank(ranking, "missing.pdf") == 0
+    assert abstention_accuracy(
+        [True, False, True], [True, False, False]
+    ) == pytest.approx(2 / 3)
+    assert abstention_accuracy([], []) is None
+    with pytest.raises(ValueError, match="equal length"):
+        abstention_accuracy([True], [])
+
+
+def test_citation_accuracy_checks_filename_and_appropriate_page_or_section():
+    questions = {item.id: item for item in load_dataset()}
+    pdf = questions["exact-en-01"]
+    docx = questions["exact-tr-03"]
+    correct = Citation(
+        index=1,
+        chunk_id=1,
+        filename=pdf.expected_doc,
+        page_number=2,
+        section_title="Thermal and mechanical properties",
+        snippet="28.5 MPa",
+        score=0.5,
+    )
+    wrong_page = correct.model_copy(update={"page_number": 1})
+    wrong_doc = correct.model_copy(update={"filename": "Other.pdf"})
+    assert citation_accuracy(pdf, [correct, wrong_page, wrong_doc]) == pytest.approx(
+        1 / 3
+    )
+    section = correct.model_copy(
+        update={
+            "filename": docx.expected_doc,
+            "page_number": None,
+            "section_title": "2. Numune alma ve kabul",
+        }
+    )
+    assert citation_accuracy(docx, [section, correct]) == 0.5
+    assert citation_accuracy(docx, []) == 0
+
+
+@pytest.mark.parametrize(
+    ("text", "expected", "matched"),
+    [
+        ("28,5 MPa [1]", "28.5 MPa", True),
+        ("The limit is −40°C – +180°C.", "-40 °C – +180 °C", True),
+        ("Use %12", "12%", True),
+        ("5,000 cycles", "5000 cycles", True),
+        ("Maksimum nem < %0,20", "< %0.20", True),
+        ("Maksimum nem > %0,20", "< %0.20", False),
+        ("185 MPa", "5 MPa", False),
+        ("0.5 MPa", "5 MPa", False),
+        ("-40 °C", "40 °C", False),
+    ],
+)
+def test_fact_matching_preserves_values_and_normalizes_locale_variants(
+    text, expected, matched
+):
+    assert contains_fact(text, expected) is matched
+
+
+def test_percentiles_interpolate_in_unsorted_input_and_retain_null_for_no_samples():
+    samples = [20.0, 5.0, 10.0, 15.0]
+    assert percentile(samples, 0.5) == 12.5
+    assert percentile(samples, 0.95) == pytest.approx(19.25)
+    assert percentile([12], 0.95) == 12
+    assert percentile([], 0.5) is None
+    with pytest.raises(ValueError, match="quantile"):
+        percentile(samples, 5)
+
+
+def _mock_chunk(question, segment, chunk_id):
+    return RetrievedChunk(
+        chunk_id=chunk_id,
+        document_id=1,
+        filename=question.expected_doc,
+        title="Fixture",
+        doc_type="tds",
+        language=question.language,
+        page_number=segment.page_number,
+        section_title=segment.section_title,
+        content=segment.text,
+        contextual_text=segment.text,
+        score=0.8,
+        vector_score=0.8,
+        keyword_score=0.8,
+    )
+
+
+@pytest.mark.parametrize("with_llm", [False, True])
+def test_runner_scores_all_cases_and_writes_reports_with_mocked_generation(
+    tmp_path, with_llm
+):
+    dataset = load_dataset()
+    by_query = {item.query: item for item in dataset}
+    documents = {
+        path.name: parse_document(path) for path in CORPUS.iterdir() if path.is_file()
+    }
+    retriever = Mock(spec=RetrievalEngine)
+    llm = Mock(spec=LLMProvider)
+
+    def search(query, mode, top_k, filters):
+        assert top_k == 5 and filters is None
+        question = by_query[query]
+        if not question.answerable:
+            return []
+        doc = documents[question.expected_doc]
+        segment = next(
+            item
+            for item in doc.segments
+            if item.page_number == question.expected_page
+            and all(
+                _verbatim(key) in _verbatim(item.section_title or "")
+                for key in question.expected_section_keywords
+            )
+        )
+        distractor = _mock_chunk(question, segment, 2).model_copy(
+            update={"filename": "distractor.pdf"}
+        )
+        correct = _mock_chunk(question, segment, 1).model_copy(
+            update={
+                "content": "\n".join(question.expected_facts),
+                "product_codes": doc.product_codes,
+                "standards": doc.standards,
+            }
+        )
+        return (
+            [distractor, correct]
+            if mode == RetrievalMode.VECTOR
+            else [correct, distractor]
+        )
+
+    def generate(_, prompt):
+        question = by_query[prompt.rpartition("\n\nQuestion: ")[2]]
+        return (
+            " ".join(
+                question.fact_aliases.get(fact, [fact])[0]
+                for fact in question.expected_facts
+            )
+            + " [1]"
+        )
+
+    retriever.search.side_effect = search
+    llm.generate.side_effect = generate
+    data = run_evaluation(
+        RAGService(retriever, llm), output_dir=tmp_path, with_llm=with_llm
+    )
+    assert data["available"] is True
+    assert data["metadata"]["with_llm"] is with_llm
+    assert (
+        datetime.fromisoformat(data["metadata"]["timestamp"])
+        .utcoffset()
+        .total_seconds()
+        == 0
+    )
+    assert len(data["metadata"]["dataset_sha256"]) == 64
+    assert retriever.search.call_count == 96
+    assert llm.generate.call_count == (72 if with_llm else 0)
+    for mode, scores in data["summary"].items():
+        assert scores["hit_at_1"] == (0 if mode == "vector" else 1)
+        assert scores["mrr"] == (0.5 if mode == "vector" else 1)
+        assert (
+            scores["hit_at_3"] == scores["hit_at_5"] == scores["location_hit_at_3"] == 1
+        )
+        assert scores["chunk_fact_recall_at_3"] == scores["abstention_accuracy"] == 1
+        assert (
+            scores["false_refusal_rate"] == 0
+            and scores["unanswerable_refusal_rate"] == 1
+        )
+        assert (
+            scores["retrieval_latency_ms"]["n"] == len(data["per_question"][mode]) == 32
+        )
+        assert data["categories"][mode]["unanswerable"]["mrr"] is None
+        assert data["categories"][mode]["cross_lingual"]["question_count"] == 8
+        assert ("generation_latency_ms" in scores) is with_llm
+        if with_llm:
+            assert scores["citation_accuracy"] == (0 if mode == "vector" else 1)
+            assert scores["answer_fact_recall"] == scores["citation_verified_rate"] == 1
+            assert (
+                scores["generation_latency_ms"]["n"] == 24
+                and scores["total_latency_ms"]["n"] == 32
+            )
+    assert json.loads((tmp_path / "latest.json").read_text(encoding="utf-8")) == data
+    report = (tmp_path / "report.md").read_text(encoding="utf-8")
+    assert "| Metric | keyword | vector | hybrid |" in report
+    assert "## Cross Lingual" in report and "| Retrieval P95 (ms)" in report
+    assert ("Citation Accuracy" in report) is with_llm
+
+
+def test_runner_uses_all_modes_through_pgvector_with_mocked_embedding_and_chat(
+    tmp_path,
+):
+    url = os.environ.get("TEST_DATABASE_URL")
+    if not url:
+        pytest.skip(
+            "Set TEST_DATABASE_URL to a disposable PostgreSQL/pgvector database"
+        )
+    schema = "fabrikarag_eval_" + uuid4().hex
+    settings = Settings(
+        database_url=make_conninfo(url, options=f"-c search_path={schema},public"),
+        embedding_dim=32,
+    )
+    embedding = Mock(spec=EmbeddingProvider, wraps=HashEmbeddingProvider(32))
+    llm = Mock(spec=LLMProvider)
+    llm.generate.return_value = "INSUFFICIENT_EVIDENCE: test fixture"
+    with psycopg.connect(url, autocommit=True) as admin:
+        admin.execute(sql.SQL("CREATE SCHEMA {}").format(sql.Identifier(schema)))
+        try:
+            init_db(settings=settings)
+            with create_pool(settings) as pool, pool.connection() as conn:
+                ingest_directory(CORPUS, conn, embedding, settings=settings)
+                embedding.reset_mock()
+                service = RAGService(
+                    RetrievalEngine(conn, embedding, settings), llm, settings
+                )
+                data = run_evaluation(service, output_dir=tmp_path, with_llm=True)
+        finally:
+            admin.execute(
+                sql.SQL("DROP SCHEMA {} CASCADE").format(sql.Identifier(schema))
+            )
+    assert embedding.embed.call_count == 64
+    assert llm.generate.called
+    exact = data["categories"]["keyword"]["exact_code_standard"]
+    assert exact["hit_at_3"] >= 0.75
+    assert data["summary"]["hybrid"]["unanswerable_refusal_rate"] == 1
+
+
+def test_cli_exposes_eval_options():
+    response = CliRunner().invoke(app, ["eval", "--help"], color=False)
+    assert response.exit_code == 0, response.output
+    assert "--with-llm" in response.output and "--output-dir" in response.output

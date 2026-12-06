@@ -1,0 +1,225 @@
+[
+  {
+    "id": "exact-tr-01", "category": "exact_code_standard", "language": "tr",
+    "query": "PA66-GF30-BK için sürekli çalışma sıcaklığı aralığı nedir?",
+    "expected_doc": "TDS-PA66GF30-TR.pdf", "expected_page": 1,
+    "expected_section_keywords": ["Ürün tanımı ve kullanım sınırları"],
+    "expected_facts": ["-30 °C ile +140 °C"],
+    "fact_aliases": {"-30 °C ile +140 °C": ["-30 °C – +140 °C", "-30 ile +140 °C"]}
+  },
+  {
+    "id": "exact-tr-02", "category": "exact_code_standard", "language": "tr",
+    "query": "SIL-750-RD conta malzemesi kısa süreli olarak en fazla hangi sıcaklığa ve ne kadar süre dayanabilir?",
+    "expected_doc": "TDS-SIL750-TR.md",
+    "expected_section_keywords": ["Ürün tanımı ve termal sınırlar"],
+    "expected_facts": ["+300 °C", "2 saat"]
+  },
+  {
+    "id": "exact-tr-03", "category": "exact_code_standard", "language": "tr",
+    "query": "Giriş kalite kontroldeki ISO 2859-1 örneklemesinde kritik, majör ve minör kusurlar için AQL sınırları nedir?",
+    "expected_doc": "QP-851-TR.docx",
+    "expected_section_keywords": ["Numune alma ve kabul"],
+    "expected_facts": ["AQL 0.0", "AQL 1.0", "AQL 2.5"]
+  },
+  {
+    "id": "exact-tr-04", "category": "exact_code_standard", "language": "tr",
+    "query": "TIG dikişi için görsel muayenede ISO 5817'nin hangi kalite seviyesi uygulanır?",
+    "expected_doc": "WI-WLD-209-TR.md",
+    "expected_section_keywords": ["Kaynak sonrası muayene"],
+    "expected_facts": ["Kalite Seviyesi B"],
+    "fact_aliases": {"Kalite Seviyesi B": ["B kalite seviyesi", "kalite düzeyi B"]}
+  },
+  {
+    "id": "exact-en-01", "category": "exact_code_standard", "language": "en",
+    "query": "What lap shear strength does EPX-420 report under ASTM D1002?",
+    "expected_doc": "TDS-EPX420-EN.pdf", "expected_page": 2,
+    "expected_section_keywords": ["Thermal and mechanical properties"],
+    "expected_facts": ["28.5 MPa"]
+  },
+  {
+    "id": "exact-en-02", "category": "exact_code_standard", "language": "en",
+    "query": "What are the typical yield and ultimate tensile strengths of AL-6061-T6 plate?",
+    "expected_doc": "TDS-AL6061T6-EN.pdf", "expected_page": 1,
+    "expected_section_keywords": ["Plate identification and mechanical properties"],
+    "expected_facts": ["276 MPa", "310 MPa"]
+  },
+  {
+    "id": "exact-en-03", "category": "exact_code_standard", "language": "en",
+    "query": "Under the metrology procedure referencing ISO/IEC 17025, when are torque wrenches due for calibration?",
+    "expected_doc": "SOP-CAL-102-EN.md",
+    "expected_section_keywords": ["Calibration intervals"],
+    "expected_facts": ["3 months", "5,000 cycles", "whichever comes first"],
+    "fact_aliases": {"whichever comes first": ["whichever occurs first", "whichever is reached first"]}
+  },
+  {
+    "id": "exact-en-04", "category": "exact_code_standard", "language": "en",
+    "query": "Which MIL-A-8625 type does the aluminum plate sheet specify for hard anodizing?",
+    "expected_doc": "TDS-AL6061T6-EN.pdf", "expected_page": 2,
+    "expected_section_keywords": ["Service, finishing and joining"],
+    "expected_facts": ["Type III"]
+  },
+  {
+    "id": "semantic-tr-01", "category": "semantic_paraphrase", "language": "tr",
+    "query": "CNC tornada yeni mesai başladığında kaç parçanın tamamı ölçülür, normal üretimde ise kaç parçada bir kontrol yapılır?",
+    "expected_doc": "WI-304-TR.docx",
+    "expected_section_keywords": ["İlk parça onayı", "seri üretim numunesi"],
+    "expected_facts": ["İlk 3 parçada %100 ölçüm", "Her 25 parçada 1 örnekleme"],
+    "fact_aliases": {
+      "İlk 3 parçada %100 ölçüm": ["ilk 3 parçanın tamamı", "ilk üç parçanın tamamı", "ilk 3 parça %100"],
+      "Her 25 parçada 1 örnekleme": ["her 25 parçada bir", "25 parçadan bir", "25 parçada 1"]
+    }
+  },
+  {
+    "id": "semantic-tr-02", "category": "semantic_paraphrase", "language": "tr",
+    "query": "Teslim alınan kusurlu bir partinin üretimde kullanılmaması için nasıl işaretlenmesi ve nereye götürülmesi gerekiyor?",
+    "expected_doc": "QP-851-TR.docx",
+    "expected_section_keywords": ["Karantina ve NCR"],
+    "expected_facts": ["kırmızı etiketle", "karantina alanına"],
+    "fact_aliases": {"kırmızı etiketle": ["kırmızı etiket ile", "kırmızı etiket"], "karantina alanına": ["karantinaya"]}
+  },
+  {
+    "id": "semantic-tr-03", "category": "semantic_paraphrase", "language": "tr",
+    "query": "Cam elyaflı poliamid granülü enjeksiyona girmeden önce kaç derecede ve kaç saat kurutulmalı; izin verilen nem sınırı nedir?",
+    "expected_doc": "TDS-PA66GF30-TR.pdf", "expected_page": 3,
+    "expected_section_keywords": ["İşleme koşulları ve depolama"],
+    "expected_facts": ["80 °C", "4 saat", "< %0.20"],
+    "fact_aliases": {"< %0.20": ["%0.20'nin altında", "%0,20'den düşük", "%0.20 altında"]}
+  },
+  {
+    "id": "semantic-tr-04", "category": "semantic_paraphrase", "language": "tr",
+    "query": "Kırmızı silikon conta mineral yağ ya da yakıtla temas ederse malzemenin boyutunu değiştirebilecek hangi risk var?",
+    "expected_doc": "TDS-SIL750-TR.md",
+    "expected_section_keywords": ["Gıda teması ve kimyasal uyumluluk"],
+    "expected_facts": ["şişme"],
+    "fact_aliases": {"şişme": ["şişebilir", "şişmesi", "şişer"]}
+  },
+  {
+    "id": "semantic-en-01", "category": "semantic_paraphrase", "language": "en",
+    "query": "How long can I keep the unopened high-temperature bonding compound, and how warm or cold may the storage area be?",
+    "expected_doc": "TDS-EPX420-EN.pdf", "expected_page": 3,
+    "expected_section_keywords": ["Surface preparation", "storage and safety"],
+    "expected_facts": ["12 months", "5 °C to 25 °C"],
+    "fact_aliases": {"12 months": ["one year", "1 year"], "5 °C to 25 °C": ["5–25 °C", "5 °C – 25 °C"]}
+  },
+  {
+    "id": "semantic-en-02", "category": "semantic_paraphrase", "language": "en",
+    "query": "Can I assume the same base-metal strength in the region next to a TIG weld on the heat-treated aluminum plate? What change is expected?",
+    "expected_doc": "TDS-AL6061T6-EN.pdf", "expected_page": 2,
+    "expected_section_keywords": ["Service, finishing and joining"],
+    "expected_facts": ["reduces strength", "heat-affected zone"],
+    "fact_aliases": {"reduces strength": ["reduced strength", "strength decreases", "strength reduction", "lower strength"], "heat-affected zone": ["HAZ"]}
+  },
+  {
+    "id": "semantic-en-03", "category": "semantic_paraphrase", "language": "en",
+    "query": "How often must handheld digital calipers and the coordinate measuring machine go back for instrument verification?",
+    "expected_doc": "SOP-CAL-102-EN.md",
+    "expected_section_keywords": ["Calibration intervals"],
+    "expected_facts": ["6 months", "12 months"],
+    "fact_aliases": {"6 months": ["six months", "half a year"], "12 months": ["twelve months", "one year", "annually"]}
+  },
+  {
+    "id": "semantic-en-04", "category": "semantic_paraphrase", "language": "en",
+    "query": "How long should the two-part structural adhesive be left to harden at room temperature, and what shorter oven cycle is allowed?",
+    "expected_doc": "TDS-EPX420-EN.pdf", "expected_page": 1,
+    "expected_section_keywords": ["Product description and mixing"],
+    "expected_facts": ["24 h at 23 °C", "2 h at 80 °C"],
+    "fact_aliases": {"24 h at 23 °C": ["24 hours at 23 °C"], "2 h at 80 °C": ["2 hours at 80 °C"]}
+  },
+  {
+    "id": "cross-tr-01", "category": "cross_lingual", "language": "tr",
+    "query": "Yüksek sıcaklığa dayanıklı iki bileşenli yapısal epoksinin sürekli kullanım sıcaklığı aralığı ve geçici pik sıcaklık sınırı nedir?",
+    "expected_doc": "TDS-EPX420-EN.pdf", "expected_page": 2,
+    "expected_section_keywords": ["Thermal and mechanical properties"],
+    "expected_facts": ["-40 °C to +180 °C", "+210 °C", "up to 1 hour"],
+    "fact_aliases": {
+      "-40 °C to +180 °C": ["-40 °C ile +180 °C", "-40 °C – +180 °C", "-40 ile +180 °C"],
+      "up to 1 hour": ["en fazla 1 saat", "1 saate kadar", "en çok 1 saat", "maksimum 1 saat"]
+    }
+  },
+  {
+    "id": "cross-tr-02", "category": "cross_lingual", "language": "tr",
+    "query": "Isıl işlemli alüminyum levhanın tipik yüzde uzaması ve Brinell sertliği kaçtır?",
+    "expected_doc": "TDS-AL6061T6-EN.pdf", "expected_page": 1,
+    "expected_section_keywords": ["Plate identification and mechanical properties"],
+    "expected_facts": ["12%", "95 HB"]
+  },
+  {
+    "id": "cross-tr-03", "category": "cross_lingual", "language": "tr",
+    "query": "Ölçüm laboratuvarında kabul ölçümleri için ortam sıcaklığı ve bağıl nem hangi toleranslarda tutulmalıdır?",
+    "expected_doc": "SOP-CAL-102-EN.md",
+    "expected_section_keywords": ["Laboratory conditions"],
+    "expected_facts": ["20 ± 1 °C", "45 ± 10% RH"],
+    "fact_aliases": {"45 ± 10% RH": ["45 ± 10%", "45 ± %10", "%45 ± %10", "%45 ± 10"]}
+  },
+  {
+    "id": "cross-tr-04", "category": "cross_lingual", "language": "tr",
+    "query": "Ölçüm cihazı tolerans dışı çıkarsa geçmiş ölçümlere ilişkin etki incelemesi en geç ne zaman tamamlanmalıdır?",
+    "expected_doc": "SOP-CAL-102-EN.md",
+    "expected_section_keywords": ["Out-of-Tolerance", "response"],
+    "expected_facts": ["48 hours"],
+    "fact_aliases": {"48 hours": ["48 saat", "iki gün", "2 gün"]}
+  },
+  {
+    "id": "cross-en-01", "category": "cross_lingual", "language": "en",
+    "query": "What tensile strength and flammability classification are listed for the glass-fiber-reinforced polyamide?",
+    "expected_doc": "TDS-PA66GF30-TR.pdf", "expected_page": 2,
+    "expected_section_keywords": ["Mekanik özellikler", "alevlenebilirlik"],
+    "expected_facts": ["185 MPa", "UL 94 HB"]
+  },
+  {
+    "id": "cross-en-02", "category": "cross_lingual", "language": "en",
+    "query": "For a supplier nonconformance, what are the deadlines for immediate containment, root cause and permanent action, and final closure?",
+    "expected_doc": "QP-851-TR.docx",
+    "expected_section_keywords": ["Tedarikçi 8D takibi"],
+    "expected_facts": ["24 saat", "10 iş günü", "30 takvim günü"],
+    "fact_aliases": {"24 saat": ["24 hours", "24 h"], "10 iş günü": ["10 business days", "10 working days"], "30 takvim günü": ["30 calendar days"]}
+  },
+  {
+    "id": "cross-en-03", "category": "cross_lingual", "language": "en",
+    "query": "What minimum Cpk and Ppk must a critical dimension meet during CNC lathe production?",
+    "expected_doc": "WI-304-TR.docx",
+    "expected_section_keywords": ["İlk parça onayı", "seri üretim numunesi"],
+    "expected_facts": ["Cpk >= 1.33", "Ppk >= 1.67"],
+    "fact_aliases": {"Cpk >= 1.33": ["Cpk ≥ 1.33", "Cpk of at least 1.33"], "Ppk >= 1.67": ["Ppk ≥ 1.67", "Ppk of at least 1.67"]}
+  },
+  {
+    "id": "cross-en-04", "category": "cross_lingual", "language": "en",
+    "query": "For TIG welding the thin stainless joints in the work instruction, what current range and polarity should I use, and what is the argon flow rate?",
+    "expected_doc": "WI-WLD-209-TR.md",
+    "expected_section_keywords": ["Proses parametreleri"],
+    "expected_facts": ["90–130 A", "DCEN", "10–14 L/dk"],
+    "fact_aliases": {"90–130 A": ["90 to 130 A"], "10–14 L/dk": ["10–14 L/min", "10 to 14 L/min"]}
+  },
+  {
+    "id": "unanswerable-tr-01", "category": "unanswerable", "language": "tr",
+    "query": "HV-900 malzemesinin sürekli çalışma sıcaklığı nedir?"
+  },
+  {
+    "id": "unanswerable-tr-02", "category": "unanswerable", "language": "tr",
+    "query": "Belgelerde ISO 14001 kapsamında çevre iç denetimlerinin hangi sıklıkta yapılması isteniyor?"
+  },
+  {
+    "id": "unanswerable-tr-03", "category": "unanswerable", "language": "tr",
+    "query": "EPX-420 yapıştırıcının kilogram başına satış fiyatı kaç TL?"
+  },
+  {
+    "id": "unanswerable-tr-04", "category": "unanswerable", "language": "tr",
+    "query": "AL-6061-T6 levhanın üretici garanti süresi kaç yıl?"
+  },
+  {
+    "id": "unanswerable-en-01", "category": "unanswerable", "language": "en",
+    "query": "What minimum yield strength is documented for Ti-6Al-4V?"
+  },
+  {
+    "id": "unanswerable-en-02", "category": "unanswerable", "language": "en",
+    "query": "What melt temperature range is specified for PEEK-CF30?"
+  },
+  {
+    "id": "unanswerable-en-03", "category": "unanswerable", "language": "en",
+    "query": "What is the supplier's standard shipping lead time for EPX-420 after an order is confirmed?"
+  },
+  {
+    "id": "unanswerable-en-04", "category": "unanswerable", "language": "en",
+    "query": "What is the minimum order quantity per shipment for AL-6061-T6 plate?"
+  }
+]

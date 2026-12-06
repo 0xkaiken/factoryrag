@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Frontend
+node_modules/
+.vite/
+
+# Local configuration and tooling
+.env
+.env.*
+!.env.example
+data/uploads/
+.DS_Store
+Thumbs.db
