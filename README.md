@@ -6,6 +6,14 @@
 
 Product and standard identifiers such as `EPX-420` and `ISO 2859-1` need exact matching. A paraphrased question—or one written in a different language from its source—needs semantic retrieval. The UI exposes both methods and lets you compare them with Hybrid RRF on the same query.
 
+![FabrikaRAG live demo: cited answer, abstention, retrieval comparison, documents, and benchmark](docs/assets/demo.gif)
+
+## Screenshots
+
+| Ask Assistant | Compare Modes | Benchmark |
+| --- | --- | --- |
+| [![Cited answer and expanded evidence](docs/assets/ask-citations.png)](docs/assets/ask-citations.png) | [![Keyword, Vector, and Hybrid ranked results](docs/assets/compare-modes.png)](docs/assets/compare-modes.png) | [![Benchmark KPIs, category bars, and question results](docs/assets/benchmark-dashboard.png)](docs/assets/benchmark-dashboard.png) |
+
 ## Architecture
 
 ```mermaid

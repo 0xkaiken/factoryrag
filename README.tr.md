@@ -6,6 +6,14 @@
 
 `EPX-420` ve `ISO 2859-1` gibi ürün kodları ve standart numaraları tam eşleşme gerektirir. Farklı sözcüklerle ya da kaynak dokümandan farklı bir dilde sorulan sorular için anlamsal arama gerekir. Arayüz iki yöntemi ve Hibrit RRF yaklaşımını aynı sorguda karşılaştırır.
 
+![FabrikaRAG canlı demo: atıflı yanıt, yanıtlamama, arama karşılaştırması, dokümanlar ve değerlendirme](docs/assets/demo.gif)
+
+## Ekran Görüntüleri
+
+| Asistan | Mod Kıyasla | Benchmark |
+| --- | --- | --- |
+| [![Atıflı yanıt ve açık kanıt kartı](docs/assets/ask-citations.png)](docs/assets/ask-citations.png) | [![Anahtar kelime, vektör ve hibrit sıralamaları](docs/assets/compare-modes.png)](docs/assets/compare-modes.png) | [![Benchmark metrikleri, kategori grafikleri ve soru sonuçları](docs/assets/benchmark-dashboard.png)](docs/assets/benchmark-dashboard.png) |
+
 ## Mimari
 
 ```mermaid
