@@ -454,3 +454,12 @@ def test_cli_requires_separate_output_for_partial_smoke_runs():
     )
     assert response.exit_code == 2
     assert "Use a separate --output-dir for a subset of modes" in response.output
+
+
+def test_cli_protects_dashboard_report_from_subdirectory(monkeypatch):
+    monkeypatch.chdir(CORPUS.parents[1] / "frontend")
+    response = CliRunner().invoke(
+        app, ["eval", "--mode", "vector", "--output-dir", "../eval/results"], color=False
+    )
+    assert response.exit_code == 2, response.output
+    assert "Use a separate --output-dir for a subset of modes" in response.output

@@ -24,6 +24,7 @@ from backend.app.retrieval.engine import RetrievalEngine, RetrievalMode
 
 DEFAULT_DATASET = Path(__file__).with_name("dataset.json")
 DEFAULT_OUTPUT = Path("eval/results")
+DASHBOARD_OUTPUT = Path(__file__).resolve().parents[1] / DEFAULT_OUTPUT
 CATEGORIES = (
     "exact_code_standard",
     "semantic_paraphrase",
@@ -56,8 +57,13 @@ def _evaluation_paths(
         label = EvaluationSplit.SMOKE.value
     if output_dir is not None:
         destination = Path(output_dir)
-    if destination.resolve() == DEFAULT_OUTPUT.resolve() and set(modes) != set(RetrievalMode):
-        raise ValueError("Use a separate --output-dir for a subset of modes; the dashboard needs all modes.")
+    if (
+        destination.resolve() in (DASHBOARD_OUTPUT.resolve(), DEFAULT_OUTPUT.resolve())
+        and set(modes) != set(RetrievalMode)
+    ):
+        raise ValueError(
+            "Use a separate --output-dir for a subset of modes; the dashboard needs all modes."
+        )
     return dataset, destination, label
 
 
