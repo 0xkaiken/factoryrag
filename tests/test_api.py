@@ -208,7 +208,11 @@ def test_reindex_reports_over_budget_file_and_continues(api, tmp_path, monkeypat
     result = response.json()
     assert [document["filename"] for document in result["documents"]] == ["z-later.md"]
     assert result["failures"] == [
-        {"filename": scan.name, "error": "PDF exceeds the OCR page limit (1)"}
+        {
+            "filename": scan.name,
+            "error": "PDF exceeds the OCR page limit (1)",
+            "ocr_max_pages": 1,
+        }
     ]
     engine.assert_called_once_with(scan.read_bytes(), 1)
 

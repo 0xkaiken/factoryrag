@@ -28,6 +28,7 @@ class IngestResult:
 class IngestFailure:
     filename: str
     error: str
+    ocr_max_pages: int
 
 
 def find_ingest_duplicate(
@@ -148,5 +149,5 @@ def ingest_directory(
         try:
             results.append(ingest_file(path, conn, embedder, force, settings=settings))
         except PdfOcrLimitError as error:
-            results.append(IngestFailure(path.name, str(error)))
+            results.append(IngestFailure(path.name, str(error), error.max_pages))
     return results

@@ -2,8 +2,9 @@ import { CloudUpload, FileText, Files, RefreshCw, Trash2 } from 'lucide-react'
 import { useRef, useState, type DragEvent } from 'react'
 import { api, ApiError, validUpload } from '../api'
 import type { Labels } from '../i18n'
-import type { DocumentInfo, IngestResult } from '../types'
+import type { DocumentInfo, IngestResult, ReindexResult } from '../types'
 import { Badge, Busy, Empty, ErrorLine, useResource } from '../ui'
+import { reindexNotices } from './reindexNotices'
 
 type Notice = { text: string; error: boolean }
 
@@ -55,8 +56,8 @@ export function Documents({ copy, onIndexChange }: { copy: Labels; onIndexChange
     setAction('reindex')
     setNotices([])
     try {
-      const result = await api<{ documents: IngestResult[] }>('/documents/reindex', { method: 'POST' })
-      setNotices([{ text: copy.reindexed + ': ' + result.documents.length, error: false }])
+      const result = await api<ReindexResult>('/documents/reindex', { method: 'POST' })
+      setNotices(reindexNotices(result, copy))
     } catch (failure) {
       setNotices([{ text: failureText(failure), error: true }])
     } finally {

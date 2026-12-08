@@ -58,6 +58,7 @@ class IngestResponse(BaseModel):
 class IngestFailureResponse(BaseModel):
     filename: str
     error: str
+    ocr_max_pages: int
 
 
 class ReindexResponse(BaseModel):

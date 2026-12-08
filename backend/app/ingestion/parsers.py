@@ -59,7 +59,9 @@ class ParsedDocument:
 
 
 class PdfOcrLimitError(ValueError):
-    pass
+    def __init__(self, max_pages: int) -> None:
+        self.max_pages = max_pages
+        super().__init__(f"PDF exceeds the OCR page limit ({max_pages})")
 
 
 def extract_identifiers(text: str) -> tuple[list[str], list[str]]:
@@ -142,7 +144,7 @@ def _pdf(
         extracted_text = page.extract_text() or ""
         if ocr and not extracted_text.strip():
             if ocr_pages >= max_ocr_pages:
-                raise PdfOcrLimitError(f"PDF exceeds the OCR page limit ({max_ocr_pages})")
+                raise PdfOcrLimitError(max_ocr_pages)
             ocr_pages += 1
             if text := ocr_pdf_page(data, page_number - 1).strip():
                 segments.append(ParsedSegment(text, page_number))
