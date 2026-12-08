@@ -9,11 +9,11 @@ from pydantic import BaseModel, Field
 
 from backend.app.config import Settings
 from backend.app.generation.llm import LLMProvider
+from backend.app.ingestion.parsers import extract_identifiers
 from backend.app.retrieval.engine import (
     RetrievalFilter,
     RetrievalMode,
     RetrievedChunk,
-    extract_query_codes,
 )
 
 Language = Literal["tr", "en"]
@@ -204,21 +204,20 @@ def _references(
     return citations, bool(citations) and len(citations) == len(indices)
 
 
-def _source_codes(chunk: RetrievedChunk) -> set[str]:
-    return set(
-        extract_query_codes(
-            "\n".join(
-                (
-                    chunk.content,
-                    chunk.contextual_text,
-                    chunk.title,
-                    *chunk.matched_codes,
-                    *chunk.product_codes,
-                    *chunk.standards,
-                )
+def _source_standards(chunk: RetrievedChunk) -> list[str]:
+    _, standards = extract_identifiers(
+        "\n".join(
+            (
+                chunk.content,
+                chunk.contextual_text,
+                chunk.title,
+                *chunk.matched_codes,
+                *chunk.product_codes,
+                *chunk.standards,
             )
         )
     )
+    return standards
 
 
 def _abstention_message(language: Language, reason: AbstentionReason) -> str:
@@ -248,20 +247,39 @@ class RAGService:
     ) -> AbstentionReason | None:
         if not chunks:
             return "no_chunks_retrieved"
-        codes = set(extract_query_codes(query))
-        if codes and not any(codes & _source_codes(chunk) for chunk in chunks):
+        products, standards = extract_identifiers(query)
+        if not products and standards and not any(
+            set(standards).intersection(_source_standards(chunk)) for chunk in chunks
+        ):
             return "unknown_code_or_standard"
-        lexical = mode != RetrievalMode.VECTOR and any(
-            chunk.keyword_score is not None
-            and chunk.keyword_score >= self.settings.abstention_min_keyword_score
-            for chunk in chunks
-        )
-        semantic = mode != RetrievalMode.KEYWORD and any(
-            chunk.vector_score is not None
-            and chunk.vector_score >= self.settings.abstention_min_vector_score
-            for chunk in chunks
-        )
-        if not (lexical or semantic):
+
+        has_evidence = False
+        passage_products: set[str] = set()
+        qualified_products: set[str] = set()
+        for chunk in chunks:
+            lexical = (
+                mode != RetrievalMode.VECTOR
+                and chunk.keyword_score is not None
+                and chunk.keyword_score >= self.settings.abstention_min_keyword_score
+            )
+            semantic = (
+                mode != RetrievalMode.KEYWORD
+                and chunk.vector_score is not None
+                and chunk.vector_score >= self.settings.abstention_min_vector_score
+            )
+            qualifies = lexical or semantic
+            has_evidence |= qualifies
+            if products:
+                codes, _ = extract_identifiers(
+                    f"{chunk.section_title or ''}\n{chunk.content}"
+                )
+                passage_products.update(codes)
+                if qualifies:
+                    qualified_products.update(codes)
+
+        if not passage_products.issuperset(products):
+            return "unknown_code_or_standard"
+        if not has_evidence or not qualified_products.issuperset(products):
             return "low_evidence_score"
         return None
 

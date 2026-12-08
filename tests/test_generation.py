@@ -112,21 +112,61 @@ def test_unknown_explicit_codes_abstain_before_generation_despite_high_scores(co
 
 
 @pytest.mark.parametrize(
-    ("chunk", "query"),
+    ("chunk", "query", "accepted"),
     [
-        (_chunk(product_codes=["HV-900"]), "What is the limit for HV-900?"),
-        (_chunk(standards=["ISO 14001"]), "What is the limit in ISO 14001?"),
+        (_chunk(product_codes=["HV-900"]), "What is the limit for HV-900?", False),
+        (_chunk(standards=["ISO 14001"]), "What is the limit in ISO 14001?", True),
         (
             _chunk(contextual_text="[Codes: Ti-6Al-4V]"),
             "What is the limit for Ti-6Al-4V?",
+            False,
         ),
-        (_chunk(content="EPX-999 is approved."), "What is the limit for EPX-999?"),
+        (_chunk(content="EPX-999 is approved."), "What is the limit for EPX-999?", True),
+        (
+            _chunk(section_title="EPX-999 service limits"),
+            "What is the limit for EPX‑999?",
+            True,
+        ),
+        (
+            _chunk(title="EPX-999", matched_codes=["EPX-999"]),
+            "What is the limit for EPX-999?",
+            False,
+        ),
     ],
 )
-def test_known_codes_can_be_in_chunk_or_document_metadata(chunk, query):
+def test_part_codes_need_passage_evidence_but_standards_can_use_metadata(
+    chunk, query, accepted
+):
     service, llm = _service([chunk], "The excerpt lists the identifier. [1]")
-    assert service.query(query).citation_verified
-    llm.generate.assert_called_once()
+    result = service.query(query)
+    assert result.citation_verified is accepted
+    assert result.abstention_reason == (None if accepted else "unknown_code_or_standard")
+    assert llm.generate.call_count == int(accepted)
+
+
+@pytest.mark.parametrize(
+    ("additional_chunks", "reason"),
+    [
+        ([], "unknown_code_or_standard"),
+        (
+            [_chunk(2, content="EPX-421 operates up to +150 °C.", vector_score=0.2)],
+            "low_evidence_score",
+        ),
+        ([_chunk(2, content="EPX-421 operates up to +150 °C.")], None),
+    ],
+)
+def test_each_requested_part_needs_a_qualifying_chunk(additional_chunks, reason):
+    service, llm = _service([_chunk(), *additional_chunks])
+    result = service.query("What are the limits for EPX-420 and EPX-421?", RetrievalMode.VECTOR)
+    assert result.abstention_reason == reason
+    assert llm.generate.call_count == int(reason is None)
+
+
+def test_matching_standard_does_not_replace_missing_part():
+    service, llm = _service([_chunk(standards=["ASTM D1002"])])
+    result = service.query("What lap shear strength does EPX-420A report under ASTM D1002?")
+    assert result.abstention_reason == "unknown_code_or_standard"
+    llm.generate.assert_not_called()
 
 
 @pytest.mark.parametrize(

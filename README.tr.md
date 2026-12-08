@@ -35,7 +35,7 @@ flowchart TD
 
 ## Değerlendirme
 
-**32 Türkçe/İngilizce soru, top-k 5 parça**. Ölçümler CPU üzerinde `bge-m3` gömmeleri ve `qwen2.5:3b` yanıt üretimiyle yapıldı. [Veri seti](eval/dataset.json), [tam rapor](eval/results/report.md) ve [soru bazında JSON](eval/results/latest.json).
+**Önceki temel ölçüm:** 32 Türkçe/İngilizce soru, top-k 5 parça. Ölçümler CPU üzerinde `bge-m3` gömmeleri ve `qwen2.5:3b` yanıt üretimiyle yapıldı. [Veri seti](eval/dataset.json), [tam rapor](eval/results/report.md) ve [soru bazında JSON](eval/results/latest.json).
 
 ### Genel sonuçlar
 
@@ -84,6 +84,26 @@ flowchart TD
 - **Birleştirme sıralamayı bozabilir:** diller arası sorularda anahtar kelime Hit@1 skoru `0.125` oldu. Ortak sözcükler ilgisiz parçaları doğru kaynağın önüne geçirebilir; trigram benzerliği çeviri yapmaz. Gürültülü anahtar kelime katkısı filtrelendiğinde genel Hibrit Hit@1 önceki `0.792` değerinden `1.000` değerine çıktı. Vektör yöntemi de `1.000` aldı; bu derlemde filtreleme vektör sonucunu geçmedi, aynı seviyeye getirdi.
 - **Doğru kaynağı bulmak, doğru atıf yapmak değildir:** Hibrit Konum Hit@3 skoru `1.000`, atıf doğruluğu ise `0.771`. Doğru parça bulunmuş olsa bile model farklı bir sayfaya atıf verebilir veya bir bilgiyi atlayabilir. Kritik üretim spesifikasyonlarını kaynak dokümandan doğrulayın.
 - **Yanıtlamama mekanizması kusursuz değil:** tüm modların yanıtlanamaz sorulardaki ret oranı `0.875`. Her modda model gerekli işareti üretmediği için bir yanıtlamama ölçüme yansımadı. Üretim süresi yalnızca modele ulaşan çağrıları kapsar; toplam süre üretim öncesinde reddedilen sorguları da kapsar. Bu küçük sentetik test bir regresyon ölçümüdür, üretim ortamı garantisi değildir.
+
+### Tam parça kodlarında yanıtlamama
+
+Soru tam parça kodları içeriyorsa her kod, seçilen arama modunun puan eşiğini geçen bir parçanın metninde veya bölüm başlığında bulunmalıdır. Kodun belge üst verisinde yer alması, bir standardın eşleşmesi veya ilgisiz bir parçanın yüksek puan alması yeterli değildir. Yalnızca standart içeren soruların davranışı değişmez. Tam kod eşleşmesi gereklidir, ancak bulunan parçanın soruyu yanıtladığını kanıtlamaz.
+
+[Odaklı değerlendirme](eval/dataset-part-id-gate.json) ilk sekiz dokümanı ve 16 soruyu kullanır (8 Türkçe, 8 İngilizce; 8 yanıtlanabilir, 8 yanıtlanamaz). Benzer kodları, istenen kodlardan yalnızca birinin belgelerde bulunduğu karşılaştırmaları ve bilinen parçaların belgelenmemiş özelliklerini kapsar. [Değişiklik öncesi](eval/results/part-id-gate/before/report.md) ve [sonrası](eval/results/part-id-gate/after/report.md) ölçümlerde aynı dokümanlar, top-k 5, CPU üzerinde `bge-m3` ve `qwen2.5:3b` kullanıldı.
+
+| Mod | Yanıtlanamaz sorularda ret (önce → sonra) | Yanıtlanabilir sorularda yanlış ret (önce → sonra) |
+| --- | ---: | ---: |
+| Anahtar kelime | %62,5 → %87,5 | %0 → %0 |
+| Vektör | %62,5 → %100 | %0 → %0 |
+| Hibrit | %50 → %100 | %12,5 → %12,5 |
+
+Yanıt üretimi kapalıyken üç modda da yanıtlanamaz sorulardaki ret sayısı 1/8'den 6/8'e çıktı; yanlış ret 0/8'de kaldı. Uçtan uca ölçümde Hibrit modun tek yanlış reddi her iki çalıştırmada da modelden kaynaklandı. Bu küçük örneklem bir regresyon kontrolüdür; üretim ortamındaki doğruluğu tahmin etmez.
+
+Gösterge panelindeki önceki sonuçları korumak için ayrı çalıştırın:
+
+```sh
+fabrikarag eval --with-llm --dataset eval/dataset-part-id-gate.json --output-dir eval/local-results/part-id-gate
+```
 
 ## Hızlı başlangıç
 

@@ -35,7 +35,7 @@ The ingester preserves page and section boundaries and prefixes chunks with docu
 
 ## Benchmark
 
-**32 Turkish/English questions, top-k 5 chunks**, measured on CPU with `bge-m3` embeddings and `qwen2.5:3b` generation. See the [dataset](eval/dataset.json), [full report](eval/results/report.md), and [per-question JSON](eval/results/latest.json).
+**Historical baseline:** 32 Turkish/English questions, top-k 5 chunks, measured on CPU with `bge-m3` embeddings and `qwen2.5:3b` generation. See the [dataset](eval/dataset.json), [full report](eval/results/report.md), and [per-question JSON](eval/results/latest.json).
 
 ### Overall
 
@@ -84,6 +84,26 @@ The ingester preserves page and section boundaries and prefixes chunks with docu
 - **Fusion can hurt:** cross-lingual keyword Hit@1 was `0.125`. Shared surface terms can rank irrelevant passages above translated evidence; trigram similarity does not translate text. Gating noisy keyword contributions raised overall Hybrid Hit@1 from the prior baseline of `0.792` to `1.000`. Vector also reached `1.000`; on this corpus, gating recovered that result rather than beating it.
 - **Retrieval is not grounding:** Hybrid Location Hit@3 was `1.000`, but citation accuracy was `0.771`. A candidate can be present while the model cites the wrong page or omits a fact. Use the source document to confirm critical manufacturing specifications.
 - **Abstention is imperfect:** all modes scored `0.875` unanswerable refusal rate. Each missed a refusal because the model did not emit the required marker. Generation latency covers only model calls; total latency also includes requests refused before generation. This small synthetic benchmark is a regression check, not a production-quality guarantee.
+
+### Exact part-ID abstention
+
+When a question names exact part IDs, each ID must appear in the text or section heading of a retrieved passage that meets the score threshold for the selected mode. An ID in document-level metadata, a matching standard, or a high score on an unrelated passage is not enough. Standards-only questions keep their existing behavior. An exact ID match is necessary, but does not prove that the passage answers the question.
+
+The [focused benchmark](eval/dataset-part-id-gate.json) uses the original eight documents and 16 questions (8 Turkish, 8 English; 8 answerable and 8 unanswerable). It includes near-match IDs, comparisons where only one requested ID exists, and known parts with unsupported properties. The [before](eval/results/part-id-gate/before/report.md) and [after](eval/results/part-id-gate/after/report.md) runs used the same corpus, top-k 5, `bge-m3` and `qwen2.5:3b` on CPU.
+
+| Mode | Unanswerable refusal (before → after) | False refusal on answerable questions (before → after) |
+| --- | ---: | ---: |
+| Keyword | 62.5% → 87.5% | 0% → 0% |
+| Vector | 62.5% → 100% | 0% → 0% |
+| Hybrid | 50% → 100% | 12.5% → 12.5% |
+
+Without generation, all three modes went from 1/8 to 6/8 unanswerable refusals, with 0/8 false refusals before and after. Hybrid's one end-to-end false refusal came from the model in both runs. The sample is a regression check, not an estimate of production accuracy.
+
+Run it separately to preserve the historical dashboard results:
+
+```sh
+fabrikarag eval --with-llm --dataset eval/dataset-part-id-gate.json --output-dir eval/local-results/part-id-gate
+```
 
 ## Quickstart
 
