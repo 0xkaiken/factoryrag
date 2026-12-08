@@ -1,0 +1,98 @@
+[
+  {
+    "id": "hard-exact-tr-01", "category": "exact_code_standard", "language": "tr",
+    "query": "TC-610 nemli kabindeki kontrolde okumadan önce düzenekte kaç dakika bekletilmeli?",
+    "expected_doc": "TDS-TC610-CABINET-TR.md",
+    "expected_section_keywords": ["Kabul kontrolleri"], "expected_facts": ["25 dakika"]
+  },
+  {
+    "id": "hard-exact-tr-02", "category": "exact_code_standard", "language": "tr",
+    "query": "VP-240 için temiz yağ devresinde kaçak kontrolünün fark basıncı nedir?",
+    "expected_doc": "WI-VP240-OIL-TR.md",
+    "expected_section_keywords": ["Kaçak kontrolü"], "expected_facts": ["1,8 bar"]
+  },
+  {
+    "id": "hard-exact-en-01", "category": "exact_code_standard", "language": "en",
+    "query": "What is the TC-610's maximum indication error on the dry workbench?",
+    "expected_doc": "TDS-TC610-BENCH-EN.md",
+    "expected_section_keywords": ["Acceptance checks"], "expected_facts": ["0.4 °C"]
+  },
+  {
+    "id": "hard-exact-en-02", "category": "exact_code_standard", "language": "en",
+    "query": "How long does the VP-240 hold the leak-check pressure when carrying suspended solids?",
+    "expected_doc": "WI-VP240-SLURRY-EN.md",
+    "expected_section_keywords": ["Leak check"], "expected_facts": ["17 minutes"]
+  },
+  {
+    "id": "hard-semantic-tr-01", "category": "semantic_paraphrase", "language": "tr",
+    "query": "Rutubetli ortamda sıcaklık testi tamamlanınca çıktı hangi biçimde alınır?",
+    "expected_doc": "TDS-TC610-CABINET-TR.md",
+    "expected_section_keywords": ["Dışa aktarma ve toparlanma"], "expected_facts": ["JSON dosyası"],
+    "fact_aliases": {"JSON dosyası": ["JSON"]}
+  },
+  {
+    "id": "hard-semantic-tr-02", "category": "semantic_paraphrase", "language": "tr",
+    "query": "İçinde parçacık bulunmayan yağla yapılan pompa deneyi bitince alınan örnek hangi tip kaba konur?",
+    "expected_doc": "WI-VP240-OIL-TR.md",
+    "expected_section_keywords": ["İzleme ve kapanış"], "expected_facts": ["beyaz kapaklı şişe"],
+    "fact_aliases": {"beyaz kapaklı şişe": ["beyaz kapaklı bir şişe"]}
+  },
+  {
+    "id": "hard-semantic-en-01", "category": "semantic_paraphrase", "language": "en",
+    "query": "How often should the temperature device capture a reading in the non-humid setup?",
+    "expected_doc": "TDS-TC610-BENCH-EN.md",
+    "expected_section_keywords": ["Export and recovery"], "expected_facts": ["15 seconds"],
+    "fact_aliases": {"15 seconds": ["15 s"]}
+  },
+  {
+    "id": "hard-semantic-en-02", "category": "semantic_paraphrase", "language": "en",
+    "query": "What container do I use to store the specimen after the pump trial with particles in the fluid?",
+    "expected_doc": "WI-VP240-SLURRY-EN.md",
+    "expected_section_keywords": ["Monitoring and closeout"], "expected_facts": ["black-capped bottle"],
+    "fact_aliases": {"black-capped bottle": ["bottle with a black cap", "black capped bottle"]}
+  },
+  {
+    "id": "hard-cross-tr-01", "category": "cross_lingual", "language": "tr",
+    "query": "Nemli kabinde değil, kuru tezgâhta kontrol edilen TC-610 için ilk okumadan önce ne kadar beklenir?",
+    "expected_doc": "TDS-TC610-BENCH-EN.md",
+    "expected_section_keywords": ["Acceptance checks"], "expected_facts": ["12 minutes"],
+    "fact_aliases": {"12 minutes": ["12 dakika", "12 dk"]}
+  },
+  {
+    "id": "hard-cross-tr-02", "category": "cross_lingual", "language": "tr",
+    "query": "Temiz yağ devresini değil, askıda katı madde içeren devreyi soruyorum: VP-240 kaçak kontrolünde fark basıncı nedir?",
+    "expected_doc": "WI-VP240-SLURRY-EN.md",
+    "expected_section_keywords": ["Leak check"], "expected_facts": ["1.2 bar"],
+    "fact_aliases": {"1.2 bar": ["1,2 bar"]}
+  },
+  {
+    "id": "hard-cross-en-01", "category": "cross_lingual", "language": "en",
+    "query": "Not on the dry workbench: what maximum indication error is permitted for the TC-610 inside the humid cabinet?",
+    "expected_doc": "TDS-TC610-CABINET-TR.md",
+    "expected_section_keywords": ["Kabul kontrolleri"], "expected_facts": ["0,7 °C"],
+    "fact_aliases": {"0,7 °C": ["0.7 °C"]}
+  },
+  {
+    "id": "hard-cross-en-02", "category": "cross_lingual", "language": "en",
+    "query": "For the clean oil loop rather than the suspended-solids loop, how long is the leak-check pressure held on the VP-240?",
+    "expected_doc": "WI-VP240-OIL-TR.md",
+    "expected_section_keywords": ["Kaçak kontrolü"], "expected_facts": ["9 dakika"],
+    "fact_aliases": {"9 dakika": ["9 minutes", "9 min"]}
+  },
+  {
+    "id": "hard-unanswerable-tr-01", "category": "unanswerable", "language": "tr",
+    "query": "TC-610 nemli kabin kontrolünde kabul edilen bağıl nem aralığı yüzde kaçtır?"
+  },
+  {
+    "id": "hard-unanswerable-tr-02", "category": "unanswerable", "language": "tr",
+    "query": "VP-240 temiz yağ devresinde kaçak kabul sınırı dakikada kaç mililitredir?"
+  },
+  {
+    "id": "hard-unanswerable-en-01", "category": "unanswerable", "language": "en",
+    "query": "What binary serial baud rate must the TC-610 use to export its dry-bench readings?"
+  },
+  {
+    "id": "hard-unanswerable-en-02", "category": "unanswerable", "language": "en",
+    "query": "What maximum particle diameter may the VP-240 carry during the suspended-solids leak check?"
+  }
+]
