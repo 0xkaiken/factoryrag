@@ -32,6 +32,7 @@ from backend.app.retrieval.engine import (
 from eval.runner import (
     CATEGORIES,
     EvaluationQuestion,
+    _cited_clauses,
     _score_question,
     abstention_accuracy,
     citation_accuracy,
@@ -257,6 +258,14 @@ def test_fact_citations_require_local_markers_and_fact_in_correct_full_chunk(
             "cited_indices": cited,
             "supporting_indices": supporting,
         }
+    ]
+
+
+@pytest.mark.parametrize("abbreviation", ["maks.", "max.", "min."])
+def test_abbreviations_do_not_break_cited_numeric_qualifiers(abbreviation):
+    claim = f"+300 °C ({abbreviation} 2 saat)"
+    assert _cited_clauses(f"Unrelated claim. {claim} [2]") == [
+        (f" {claim}", [2])
     ]
 
 

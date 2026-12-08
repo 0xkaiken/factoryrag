@@ -182,7 +182,11 @@ def citation_accuracy(
 
 _CITATION_GROUP = re.compile(r"(?:\[-?\d+\][ \t]*)+")
 _CITATION_INDEX = re.compile(r"\[(-?\d+)\]")
-_CLAUSE_END = re.compile(r"[;\r\n]|[.!?](?=\s|$)")
+_CLAUSE_END = re.compile(
+    r"[;\r\n]|[!?](?=\s|$)|"
+    r"(?:(?<!\bmaks)(?<!\bmax)(?<!\bmin)\.|\.(?![ \t]+[+-]?\d))(?=\s|$)",
+    re.IGNORECASE,
+)
 
 
 class FactCitation(TypedDict):
