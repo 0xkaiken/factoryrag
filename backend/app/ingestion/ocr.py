@@ -1,6 +1,7 @@
 from contextlib import closing
 from threading import Lock
 
+DEFAULT_OCR_MAX_PAGES = 8
 _PDFIUM_LOCK = Lock()
 
 

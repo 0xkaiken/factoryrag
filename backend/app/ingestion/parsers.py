@@ -8,7 +8,7 @@ from docx import Document
 from docx.table import Table
 from pypdf import PdfReader
 
-from backend.app.ingestion.ocr import ocr_pdf_page
+from backend.app.ingestion.ocr import DEFAULT_OCR_MAX_PAGES, ocr_pdf_page
 
 SUPPORTED_FORMATS = frozenset({".pdf", ".docx", ".md"})
 
@@ -56,6 +56,10 @@ class ParsedDocument:
     product_codes: list[str]
     standards: list[str]
     segments: list[ParsedSegment]
+
+
+class PdfOcrLimitError(ValueError):
+    pass
 
 
 def extract_identifiers(text: str) -> tuple[list[str], list[str]]:
@@ -125,7 +129,7 @@ def _paragraph(block: Iterable[str]) -> str:
 
 
 def _pdf(
-    path: Path, data: bytes, *, ocr: bool
+    path: Path, data: bytes, *, ocr: bool, max_ocr_pages: int
 ) -> tuple[str, int, list[ParsedSegment]]:
     reader = PdfReader(BytesIO(data))
     title = reader.metadata.title if reader.metadata else None
@@ -133,9 +137,13 @@ def _pdf(
         title = None
     segments = []
     section = None
+    ocr_pages = 0
     for page_number, page in enumerate(reader.pages, start=1):
         extracted_text = page.extract_text() or ""
         if ocr and not extracted_text.strip():
+            if ocr_pages >= max_ocr_pages:
+                raise PdfOcrLimitError(f"PDF exceeds the OCR page limit ({max_ocr_pages})")
+            ocr_pages += 1
             if text := ocr_pdf_page(data, page_number - 1).strip():
                 segments.append(ParsedSegment(text, page_number))
             continue
@@ -255,7 +263,11 @@ def _markdown(path: Path, data: bytes) -> tuple[str, None, list[ParsedSegment]]:
 
 
 def parse_document(
-    path: str | Path, *, data: bytes | None = None, pdf_ocr: bool = False
+    path: str | Path,
+    *,
+    data: bytes | None = None,
+    pdf_ocr: bool = False,
+    pdf_ocr_max_pages: int = DEFAULT_OCR_MAX_PAGES,
 ) -> ParsedDocument:
     path = Path(path)
     suffix = path.suffix.lower()
@@ -263,7 +275,9 @@ def parse_document(
         raise ValueError(f"Unsupported file format: {suffix or '(none)'}")
     data = path.read_bytes() if data is None else data
     if suffix == ".pdf":
-        title, page_count, segments = _pdf(path, data, ocr=pdf_ocr)
+        title, page_count, segments = _pdf(
+            path, data, ocr=pdf_ocr, max_ocr_pages=pdf_ocr_max_pages
+        )
     elif suffix == ".docx":
         title, page_count, segments = _docx(path, data)
     else:

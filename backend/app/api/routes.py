@@ -21,7 +21,11 @@ from backend.app.api.schemas import (
     ReindexResponse,
 )
 from backend.app.generation.rag import CompareResult, QueryResult, RAGService
-from backend.app.ingestion.parsers import SUPPORTED_FORMATS
+from backend.app.ingestion.parsers import (
+    SUPPORTED_FORMATS,
+    PdfOcrLimitError,
+    parse_document,
+)
 from backend.app.ingestion.pipeline import IngestResult, ingest_directory, ingest_file
 from backend.app.retrieval.engine import RetrievalEngine
 
@@ -150,12 +154,21 @@ def upload(file: UploadFile, request: Request) -> IngestResponse:
                             status_code=413, detail="Maximum upload size is 25 MiB"
                         )
                     destination.write(block)
+            parsed = None
+            if state.settings.pdf_ocr and source.suffix.lower() == ".pdf":
+                parsed = parse_document(
+                    source,
+                    pdf_ocr=True,
+                    pdf_ocr_max_pages=state.settings.pdf_ocr_max_pages,
+                )
             with state.pool.connection() as conn, conn.transaction():
                 result = ingest_file(
-                    source, conn, state.embedder, settings=state.settings
+                    source, conn, state.embedder, settings=state.settings, parsed=parsed
                 )
                 if result.filename == filename:
                     source.replace(uploads / filename)
+    except PdfOcrLimitError as error:
+        raise HTTPException(status_code=422, detail=str(error)) from error
     except (ValueError, PyPdfError, BadZipFile, PackageNotFoundError) as error:
         raise HTTPException(
             status_code=422, detail="Could not ingest the uploaded document"

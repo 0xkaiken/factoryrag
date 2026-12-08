@@ -1,6 +1,8 @@
 from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from backend.app.ingestion.ocr import DEFAULT_OCR_MAX_PAGES
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
@@ -15,6 +17,7 @@ class Settings(BaseSettings):
     chunk_size: int = Field(default=700, gt=0)
     chunk_overlap: int = Field(default=120, ge=0)
     pdf_ocr: bool = False
+    pdf_ocr_max_pages: int = Field(default=DEFAULT_OCR_MAX_PAGES, ge=1)
     retrieval_top_k: int = Field(default=5, gt=0)
     rrf_k: int = Field(default=60, gt=0)
     hybrid_keyword_weight: float = Field(default=0.45, ge=0)

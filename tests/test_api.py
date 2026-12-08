@@ -1,6 +1,7 @@
 import os
 import warnings
 from contextlib import contextmanager
+from pathlib import Path
 from unittest.mock import Mock
 from uuid import uuid4
 
@@ -13,6 +14,7 @@ from psycopg.conninfo import make_conninfo
 from backend.app.config import Settings
 from backend.app.embeddings.provider import EmbeddingProvider, HashEmbeddingProvider
 from backend.app.generation.llm import LLMError, LLMProvider
+from backend.app.ingestion import parsers
 from backend.app.main import create_app
 
 
@@ -156,6 +158,47 @@ def test_reindex_loads_the_corpus_and_llm_errors_are_reported(api, tmp_path):
     response = client.post("/api/query", json={"query": "Calipers", "mode": "keyword"})
     assert response.status_code == 502
     assert response.json() == {"detail": "Ollama chat request timed out"}
+
+
+def test_pdf_upload_ocr_finishes_before_db_checkout(api, monkeypatch):
+    client, _, _ = api
+    state = client.app.state
+    monkeypatch.setattr(state.settings, "pdf_ocr", True)
+    checkout = Mock(wraps=state.pool.connection)
+    monkeypatch.setattr(state.pool, "connection", checkout)
+    engine = Mock()
+
+    def read_page(_data, index):
+        checkout.assert_not_called()
+        return "" if index == 2 else "Recovered text."
+
+    engine.side_effect = read_page
+    monkeypatch.setattr(parsers, "ocr_pdf_page", engine)
+    scan = Path(__file__).with_name("fixtures") / "bilingual-scan.pdf"
+    response = client.post(
+        "/api/documents/upload", files={"file": (scan.name, scan.read_bytes())}
+    )
+    assert response.status_code == 201
+    assert response.json()["chunk_count"] == 3
+    assert engine.call_count == 3
+    checkout.assert_called_once()
+
+
+def test_pdf_upload_rejects_over_budget_without_db_checkout(tmp_path, monkeypatch):
+    monkeypatch.setenv("PDF_OCR_MAX_PAGES", "1")
+    app = create_app(Settings(pdf_ocr=True), data_dir=tmp_path)
+    app.state.pool = Mock()
+    engine = Mock(return_value="Recovered text.")
+    monkeypatch.setattr(parsers, "ocr_pdf_page", engine)
+    scan = Path(__file__).with_name("fixtures") / "bilingual-scan.pdf"
+    data = scan.read_bytes()
+    with client_for(app, lifespan=False) as client:
+        response = client.post("/api/documents/upload", files={"file": (scan.name, data)})
+    assert response.status_code == 422
+    assert response.json() == {"detail": "PDF exceeds the OCR page limit (1)"}
+    engine.assert_called_once_with(data, 1)
+    app.state.pool.connection.assert_not_called()
+    assert not (tmp_path / "uploads" / scan.name).exists()
 
 
 def test_unknown_code_abstains_through_api_without_calling_chat(api):

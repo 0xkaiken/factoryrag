@@ -127,6 +127,8 @@ npm run dev
 
 OCR varsayılan olarak kapalıdır. `PDF_OCR=true` ile indeksleme, yalnızca çıkarılabilir metin içermeyen PDF sayfalarında yerel Tesseract'ı (`tur+eng`) kullanır. Boş sayfalar atlansa da OCR parçaları, PDF'deki 1'den başlayan özgün sayfa numaralarını korur. Metin katmanı olan sayfalar yeniden işlenmez; OCR başlık veya tablo yapısını yeniden oluşturmaz.
 
+Belge başına varsayılan OCR sınırı, boş sayfalar dahil, 8 sayfadır. Bu sınırı `PDF_OCR_MAX_PAGES` ile değiştirebilirsiniz. Sınır aşılırsa PDF kısmen indekslenmek yerine reddedilir; daha büyük taramaları bölün veya sınırı artırın.
+
 - **Docker Compose:** `.env` dosyasında `PDF_OCR=true` ayarlayıp `docker compose up -d --build backend` çalıştırın. Böylece Tesseract ve iki dil paketi imaja da kurulur.
 - **Yerel Python:** Tesseract'ı Türkçe (`tur`) ve İngilizce (`eng`) dil verileriyle birlikte kurup `PATH` üzerinden erişilebilir yapın. `python -m pip install -e '.[ocr]'` çalıştırın ve `.env` dosyasında `PDF_OCR=true` ayarlayın. Debian/Ubuntu paketleri: `tesseract-ocr tesseract-ocr-tur tesseract-ocr-eng`.
 

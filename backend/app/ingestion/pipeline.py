@@ -8,7 +8,11 @@ from psycopg import Connection
 from backend.app.config import Settings
 from backend.app.embeddings.provider import EmbeddingProvider
 from backend.app.ingestion.chunker import chunk_document
-from backend.app.ingestion.parsers import SUPPORTED_FORMATS, parse_document
+from backend.app.ingestion.parsers import (
+    SUPPORTED_FORMATS,
+    ParsedDocument,
+    parse_document,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -26,6 +30,7 @@ def ingest_file(
     force: bool = False,
     *,
     settings: Settings | None = None,
+    parsed: ParsedDocument | None = None,
 ) -> IngestResult:
     """Refresh a file by name; identical files with other names keep their canonical row."""
     path = Path(path)
@@ -51,7 +56,12 @@ def ingest_file(
                 duplicate[0], duplicate[1], cursor.fetchone()[0], skipped=True
             )
 
-        document = parse_document(path, data=data, pdf_ocr=settings.pdf_ocr)
+        document = parsed
+        if document is None:
+            document = parse_document(
+                path, data=data, pdf_ocr=settings.pdf_ocr,
+                pdf_ocr_max_pages=settings.pdf_ocr_max_pages,
+            )
         chunks = chunk_document(document, settings.chunk_size, settings.chunk_overlap)
         if not chunks:
             raise ValueError(f"No extractable content in {path.name}")
