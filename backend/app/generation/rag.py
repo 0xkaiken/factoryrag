@@ -178,7 +178,8 @@ def build_prompt(
     sources = [
         f"[{i}] Filename: {chunk.filename}\n"
         f"Page: {chunk.page_number if chunk.page_number is not None else 'N/A'}\n"
-        f"Section: {chunk.section_title or 'N/A'}\n{chunk.content}"
+        f"Section: {chunk.section_title or 'N/A'}\n"
+        f"Title: {chunk.title}\n{chunk.content}"
         for i, chunk in enumerate(chunks, start=1)
     ]
     return system, "Excerpts:\n" + "\n\n".join(sources) + f"\n\nQuestion: {query}"

@@ -172,6 +172,8 @@ def test_single_epoxy_specification_passage_can_use_the_single_part_title():
     )
     assert result.answer == "28.5 MPa [1]"
     llm.generate.assert_called_once()
+    _, prompt = llm.generate.call_args.args
+    assert "Section: Thermal and mechanical properties\n" f"Title: {document.title}\n" in prompt
 
 
 @pytest.mark.parametrize(
