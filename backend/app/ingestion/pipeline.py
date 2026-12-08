@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from pgvector import Vector
-from psycopg import Connection
+from psycopg import Connection, Cursor
 
 from backend.app.config import Settings
 from backend.app.embeddings.provider import EmbeddingProvider
@@ -30,6 +30,25 @@ class IngestFailure:
     error: str
 
 
+def find_ingest_duplicate(
+    cursor: Cursor, filename: str, digest: str, *, force: bool = False
+) -> IngestResult | None:
+    for lock in sorted(
+        (f"fabrikarag:filename:{filename}", f"fabrikarag:sha256:{digest}")
+    ):
+        cursor.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))", (lock,))
+    cursor.execute("SELECT id, filename FROM documents WHERE sha256 = %s", (digest,))
+    duplicate = cursor.fetchone()
+    if duplicate and (not force or duplicate[1] != filename):
+        cursor.execute(
+            "SELECT count(*) FROM chunks WHERE document_id = %s", (duplicate[0],)
+        )
+        return IngestResult(
+            duplicate[0], duplicate[1], cursor.fetchone()[0], skipped=True
+        )
+    return None
+
+
 def ingest_file(
     path: str | Path,
     conn: Connection,
@@ -45,23 +64,8 @@ def ingest_file(
     data = path.read_bytes()
     digest = hashlib.sha256(data).hexdigest()
     with conn.transaction(), conn.cursor() as cursor:
-        for lock in sorted(
-            (f"fabrikarag:filename:{path.name}", f"fabrikarag:sha256:{digest}")
-        ):
-            cursor.execute(
-                "SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))", (lock,)
-            )
-        cursor.execute(
-            "SELECT id, filename FROM documents WHERE sha256 = %s", (digest,)
-        )
-        duplicate = cursor.fetchone()
-        if duplicate and (not force or duplicate[1] != path.name):
-            cursor.execute(
-                "SELECT count(*) FROM chunks WHERE document_id = %s", (duplicate[0],)
-            )
-            return IngestResult(
-                duplicate[0], duplicate[1], cursor.fetchone()[0], skipped=True
-            )
+        if duplicate := find_ingest_duplicate(cursor, path.name, digest, force=force):
+            return duplicate
 
         document = parsed
         if document is None:

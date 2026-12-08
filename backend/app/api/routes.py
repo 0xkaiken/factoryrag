@@ -1,3 +1,4 @@
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -30,6 +31,7 @@ from backend.app.ingestion.parsers import (
 from backend.app.ingestion.pipeline import (
     IngestFailure,
     IngestResult,
+    find_ingest_duplicate,
     ingest_directory,
     ingest_file,
 )
@@ -162,8 +164,16 @@ def upload(file: UploadFile, request: Request) -> IngestResponse:
                     destination.write(block)
             parsed = None
             if state.settings.pdf_ocr and source.suffix.lower() == ".pdf":
+                data = source.read_bytes()
+                digest = hashlib.sha256(data).hexdigest()
+                with state.pool.connection() as conn, conn.transaction(), conn.cursor() as cursor:
+                    if duplicate := find_ingest_duplicate(cursor, filename, digest):
+                        if duplicate.filename == filename:
+                            source.replace(uploads / filename)
+                        return IngestResponse.model_validate(duplicate, from_attributes=True)
                 parsed = parse_document(
                     source,
+                    data=data,
                     pdf_ocr=True,
                     pdf_ocr_max_pages=state.settings.pdf_ocr_max_pages,
                 )
