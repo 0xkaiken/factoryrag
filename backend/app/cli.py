@@ -55,6 +55,8 @@ def ingest(path: Path = Path("data/documents"), force: bool = False) -> None:
             "Skipped" if result.skipped else "Indexed",
         )
     console.print(table)
+    if any(isinstance(result, IngestFailure) for result in results):
+        raise typer.Exit(1)
 
 
 def _service(conn, settings: Settings) -> RAGService:
