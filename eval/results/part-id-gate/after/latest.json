@@ -1,7 +1,7 @@
 {
   "available": true,
   "metadata": {
-    "timestamp": "2026-12-08T22:19:45.553207+00:00",
+    "timestamp": "2026-12-08T22:29:52.423203+00:00",
     "dataset": "dataset-part-id-gate.json",
     "dataset_sha256": "17071c1948dfe033d49ccb559845d2984852c52154d4329b2b50ae9229fdea2d",
     "question_count": 16,
@@ -30,26 +30,26 @@
       "citation_accuracy": 1.0,
       "answer_fact_recall": 1.0,
       "citation_verified_rate": 1.0,
-      "abstention_accuracy": 0.9375,
-      "unanswerable_refusal_rate": 0.875,
+      "abstention_accuracy": 1.0,
+      "unanswerable_refusal_rate": 1.0,
       "false_refusal_rate": 0.0,
       "retrieval_latency_ms": {
         "n": 16,
-        "mean": 11.635212500067382,
-        "p50": 11.289799999985917,
-        "p95": 18.45995000030598
+        "mean": 14.181374999964191,
+        "p50": 10.38860000016939,
+        "p95": 31.732175000115603
       },
       "generation_latency_ms": {
         "n": 10,
-        "mean": 3261.5535100001125,
-        "p50": 3509.507949999943,
-        "p95": 3945.580289999975
+        "mean": 10864.274149999983,
+        "p50": 6654.601400000047,
+        "p95": 31201.391730000076
       },
       "total_latency_ms": {
         "n": 16,
-        "mean": 2050.9728625000034,
-        "p50": 2910.3499500001817,
-        "p95": 3884.548150000228
+        "mean": 6805.029550000028,
+        "p50": 4142.437550000068,
+        "p95": 20717.268725000395
       }
     },
     "vector": {
@@ -70,21 +70,21 @@
       "false_refusal_rate": 0.0,
       "retrieval_latency_ms": {
         "n": 16,
-        "mean": 158.68861874994877,
-        "p50": 155.51370000002862,
-        "p95": 184.12929999976768
+        "mean": 172.17088124994007,
+        "p50": 171.02990000012142,
+        "p95": 212.18180000005304
       },
       "generation_latency_ms": {
         "n": 10,
-        "mean": 3268.1085000000166,
-        "p50": 3425.305200000139,
-        "p95": 3994.0601100001913
+        "mean": 3895.766579999872,
+        "p50": 4215.35724999967,
+        "p95": 4957.175939999752
       },
       "total_latency_ms": {
         "n": 16,
-        "mean": 2201.783562500026,
-        "p50": 2801.695749999908,
-        "p95": 4114.955150000014
+        "mean": 2607.7594249999834,
+        "p50": 3109.118899999885,
+        "p95": 5013.394874999449
       }
     },
     "hybrid": {
@@ -97,29 +97,29 @@
       "mrr": 1.0,
       "location_hit_at_3": 1.0,
       "chunk_fact_recall_at_3": 1.0,
-      "citation_accuracy": 0.875,
-      "answer_fact_recall": 0.875,
-      "citation_verified_rate": 0.875,
-      "abstention_accuracy": 0.9375,
+      "citation_accuracy": 1.0,
+      "answer_fact_recall": 1.0,
+      "citation_verified_rate": 1.0,
+      "abstention_accuracy": 1.0,
       "unanswerable_refusal_rate": 1.0,
-      "false_refusal_rate": 0.125,
+      "false_refusal_rate": 0.0,
       "retrieval_latency_ms": {
         "n": 16,
-        "mean": 172.0989437500009,
-        "p50": 160.1531999999679,
-        "p95": 213.05477500027337
+        "mean": 175.04434375001665,
+        "p50": 171.17510000025504,
+        "p95": 206.87182500000745
       },
       "generation_latency_ms": {
         "n": 10,
-        "mean": 2486.7237000000387,
-        "p50": 2621.9712499998877,
-        "p95": 3761.0939400000457
+        "mean": 2849.715819999983,
+        "p50": 3130.0256999998055,
+        "p95": 5053.566045000433
       },
       "total_latency_ms": {
         "n": 16,
-        "mean": 1726.8056125000157,
-        "p50": 1803.4622499999386,
-        "p95": 3842.0062000000144
+        "mean": 1956.8414812499668,
+        "p50": 1035.8226499997727,
+        "p95": 5038.528174999783
       }
     }
   },
@@ -143,21 +143,21 @@
         "false_refusal_rate": 0.0,
         "retrieval_latency_ms": {
           "n": 8,
-          "mean": 13.293162500076505,
-          "p50": 12.558599999920261,
-          "p95": 18.800190000092698
+          "mean": 20.056762499848446,
+          "p50": 12.848099999700935,
+          "p95": 50.756775000309034
         },
         "generation_latency_ms": {
           "n": 8,
-          "mean": 3179.557562500122,
-          "p50": 3500.868900000114,
-          "p95": 3972.023269999977
+          "mean": 12472.883637500105,
+          "p50": 8025.188550000166,
+          "p95": 34706.956590000234
         },
         "total_latency_ms": {
           "n": 8,
-          "mean": 3194.1055500000743,
-          "p50": 3511.0586999999214,
-          "p95": 3987.931910000225
+          "mean": 12493.716575000008,
+          "p50": 8036.939050000001,
+          "p95": 34758.6250850003
         }
       },
       "semantic_paraphrase": {
@@ -243,26 +243,26 @@
         "citation_accuracy": null,
         "answer_fact_recall": null,
         "citation_verified_rate": null,
-        "abstention_accuracy": 0.875,
-        "unanswerable_refusal_rate": 0.875,
+        "abstention_accuracy": 1.0,
+        "unanswerable_refusal_rate": 1.0,
         "false_refusal_rate": null,
         "retrieval_latency_ms": {
           "n": 8,
-          "mean": 9.97726250005826,
-          "p50": 10.919850000163933,
-          "p95": 13.199510000004011
+          "mean": 8.305987500079937,
+          "p50": 7.60260000015478,
+          "p95": 10.699635000173657
         },
         "generation_latency_ms": {
           "n": 2,
-          "mean": 3589.5373000000745,
-          "p50": 3589.5373000000745,
-          "p95": 3678.2998900002212
+          "mean": 4429.8361999994995,
+          "p50": 4429.8361999994995,
+          "p95": 4916.0630899995795
         },
         "total_latency_ms": {
           "n": 8,
-          "mean": 907.840174999933,
-          "p50": 12.261250000165091,
-          "p95": 3628.38625999982
+          "mean": 1116.34252500005,
+          "p50": 9.880499999781023,
+          "p95": 4599.816290000171
         }
       }
     },
@@ -285,21 +285,21 @@
         "false_refusal_rate": 0.0,
         "retrieval_latency_ms": {
           "n": 8,
-          "mean": 163.1958749999285,
-          "p50": 169.08390000003237,
-          "p95": 181.6324049998002
+          "mean": 177.20446249984434,
+          "p50": 174.20064999987517,
+          "p95": 233.64196999987138
         },
         "generation_latency_ms": {
           "n": 8,
-          "mean": 3094.7279499999922,
-          "p50": 3138.2062500001666,
-          "p95": 3902.424045000066
+          "mean": 3758.0204874998344,
+          "p50": 3823.4835999996903,
+          "p95": 4999.060419999705
         },
         "total_latency_ms": {
           "n": 8,
-          "mean": 3258.5547875000884,
-          "p50": 3317.839850000155,
-          "p95": 4052.2466950002126
+          "mean": 3936.0566874997858,
+          "p50": 3980.369249999967,
+          "p95": 5179.293074999532
         }
       },
       "semantic_paraphrase": {
@@ -390,21 +390,21 @@
         "false_refusal_rate": null,
         "retrieval_latency_ms": {
           "n": 8,
-          "mean": 154.18136249996905,
-          "p50": 149.90149999994173,
-          "p95": 183.14938999981223
+          "mean": 167.1373000000358,
+          "p50": 165.91965000043274,
+          "p95": 192.93919999990976
         },
         "generation_latency_ms": {
           "n": 2,
-          "mean": 3961.6307000001143,
-          "p50": 3961.6307000001143,
-          "p95": 3964.4801000000825
+          "mean": 4446.750950000023,
+          "p50": 4446.750950000023,
+          "p95": 4529.631455000435
         },
         "total_latency_ms": {
           "n": 8,
-          "mean": 1145.0123374999635,
-          "p50": 166.5064500000426,
-          "p95": 4099.778964999837
+          "mean": 1279.462162500181,
+          "p50": 183.08855000032054,
+          "p95": 4622.685544999877
         }
       }
     },
@@ -419,29 +419,29 @@
         "mrr": 1.0,
         "location_hit_at_3": 1.0,
         "chunk_fact_recall_at_3": 1.0,
-        "citation_accuracy": 0.875,
-        "answer_fact_recall": 0.875,
-        "citation_verified_rate": 0.875,
-        "abstention_accuracy": 0.875,
+        "citation_accuracy": 1.0,
+        "answer_fact_recall": 1.0,
+        "citation_verified_rate": 1.0,
+        "abstention_accuracy": 1.0,
         "unanswerable_refusal_rate": null,
-        "false_refusal_rate": 0.125,
+        "false_refusal_rate": 0.0,
         "retrieval_latency_ms": {
           "n": 8,
-          "mean": 172.56130000004077,
-          "p50": 166.5085499998895,
-          "p95": 200.55241000027308
+          "mean": 169.51047499992455,
+          "p50": 165.4692500001147,
+          "p95": 197.43909499998153
         },
         "generation_latency_ms": {
           "n": 8,
-          "mean": 2226.587037500053,
-          "p50": 2153.7637499998254,
-          "p95": 3529.8807550001584
+          "mean": 2350.0241999998934,
+          "p50": 1699.3589999997312,
+          "p95": 4543.904414999815
         },
         "total_latency_ms": {
           "n": 8,
-          "mean": 2399.728624999966,
-          "p50": 2328.110899999956,
-          "p95": 3683.5383450000336
+          "mean": 2520.334012499916,
+          "p50": 1871.374850000393,
+          "p95": 4711.541144999637
         }
       },
       "semantic_paraphrase": {
@@ -532,21 +532,21 @@
         "false_refusal_rate": null,
         "retrieval_latency_ms": {
           "n": 8,
-          "mean": 171.63658749996102,
-          "p50": 158.02770000004784,
-          "p95": 227.99908499987393
+          "mean": 180.57821250010875,
+          "p50": 175.8167500001946,
+          "p95": 208.5820900003455
         },
         "generation_latency_ms": {
           "n": 2,
-          "mean": 3527.2703499999807,
-          "p50": 3527.2703499999807,
-          "p95": 3836.5124649998506
+          "mean": 4848.482300000342,
+          "p50": 4848.482300000342,
+          "p95": 5274.906620000684
         },
         "total_latency_ms": {
           "n": 8,
-          "mean": 1053.8826000000654,
-          "p50": 187.90154999987863,
-          "p95": 3773.7858800000363
+          "mean": 1393.3489500000178,
+          "p50": 202.21440000022994,
+          "p95": 5159.036454999932
         }
       }
     }
@@ -570,7 +570,7 @@
         "expected_abstention": false,
         "abstained": false,
         "abstention_reason": null,
-        "answer": "[1] SIL-750-RD için kısa süreli pik sıcaklığı +300 °C'dir ve en fazla 2 saat sürer. [1]",
+        "answer": "[1] SIL-750-RD için kısa süreli pik sıcaklığı +300 °C (maks. 2 saat) dir. [1]",
         "citation_verified": true,
         "citations": [
           {
@@ -625,9 +625,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 19.097899999906076,
-          "generation_ms": 3800.1438999999664,
-          "total_ms": 3819.93330000023
+          "retrieval_ms": 67.40330000047834,
+          "generation_ms": 46976.433600000746,
+          "total_ms": 47044.81190000024
         },
         "scores": {
           "hit_at_1": 1.0,
@@ -657,7 +657,7 @@
         "expected_abstention": false,
         "abstained": false,
         "abstention_reason": null,
-        "answer": "[1] EPX-420 için ASTM D1002 deneyindeki bindirme kesme dayanımı 28.5 MPa'dır. [1]",
+        "answer": "28.5 MPa [1]",
         "citation_verified": true,
         "citations": [
           {
@@ -712,9 +712,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 13.281200000164972,
-          "generation_ms": 4064.5736999999826,
-          "total_ms": 4078.3927000002222
+          "retrieval_ms": 11.736099999325234,
+          "generation_ms": 3473.9588000002186,
+          "total_ms": 3486.431799999991
         },
         "scores": {
           "hit_at_1": 1.0,
@@ -744,7 +744,7 @@
         "expected_abstention": false,
         "abstained": false,
         "abstention_reason": null,
-        "answer": "[1] AL-6061-T6 levhanın tipik Brinell sertliği 95 HB'tir. [1]",
+        "answer": "[1] AL-6061-T6 Aluminum Alloy Plate'nin tipik Brinell sertliği 95 HB'dir. [1]",
         "citation_verified": true,
         "citations": [
           {
@@ -799,9 +799,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 9.57139999991341,
-          "generation_ms": 3531.6955000002963,
-          "total_ms": 3541.839699999855
+          "retrieval_ms": 8.571800000026997,
+          "generation_ms": 11004.94080000044,
+          "total_ms": 11014.357899999595
         },
         "scores": {
           "hit_at_1": 1.0,
@@ -831,7 +831,7 @@
         "expected_abstention": false,
         "abstained": false,
         "abstention_reason": null,
-        "answer": "PA66-GF30-BK için sürekli kullanımda izin verilen sıcaklık aralığı -30 °C ile +140 °C [1]",
+        "answer": "[1] PA66-GF30-BK, sürekli çalışma sıcaklığı -30 °C ile +140 °C arasında izin verilmiştir.",
         "citation_verified": true,
         "citations": [
           {
@@ -886,9 +886,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 18.24730000043928,
-          "generation_ms": 2956.4887999999883,
-          "total_ms": 2975.33760000033
+          "retrieval_ms": 19.84179999999469,
+          "generation_ms": 11920.784999999341,
+          "total_ms": 11941.421000000446
         },
         "scores": {
           "hit_at_1": 1.0,
@@ -973,9 +973,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 11.31390000000465,
-          "generation_ms": 2833.4781000003204,
-          "total_ms": 2845.3623000000334
+          "retrieval_ms": 13.783099999272963,
+          "generation_ms": 4370.517100000143,
+          "total_ms": 4384.99739999952
         },
         "scores": {
           "hit_at_1": 1.0,
@@ -1005,7 +1005,7 @@
         "expected_abstention": false,
         "abstained": false,
         "abstention_reason": null,
-        "answer": "276 MPa [1]",
+        "answer": "[1] 276 MPa [1]",
         "citation_verified": true,
         "citations": [
           {
@@ -1044,9 +1044,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 11.83599999967555,
-          "generation_ms": 1248.3427000001939,
-          "total_ms": 1260.6513999999152
+          "retrieval_ms": 11.913100000128907,
+          "generation_ms": 7323.146100000486,
+          "total_ms": 7335.74359999966
         },
         "scores": {
           "hit_at_1": 1.0,
@@ -1131,9 +1131,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 16.798800000287883,
-          "generation_ms": 3528.103699999974,
-          "total_ms": 3551.0497000000214
+          "retrieval_ms": 16.946699999607517,
+          "generation_ms": 5986.056699999608,
+          "total_ms": 6003.834500000266
         },
         "scores": {
           "hit_at_1": 1.0,
@@ -1163,7 +1163,7 @@
         "expected_abstention": false,
         "abstained": false,
         "abstention_reason": null,
-        "answer": "[1] The Shore A hardness specified for SIL-750-RD is 55 ± 5 [1].",
+        "answer": "[1] Shore A sertlik: 55 ± 5 [1]",
         "citation_verified": true,
         "citations": [
           {
@@ -1218,9 +1218,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 6.198800000220217,
-          "generation_ms": 3473.634100000254,
-          "total_ms": 3480.277699999988
+          "retrieval_ms": 10.258199999952922,
+          "generation_ms": 8727.230999999847,
+          "total_ms": 8738.134500000342
         },
         "scores": {
           "hit_at_1": 1.0,
@@ -1292,9 +1292,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 8.457699999780743,
+          "retrieval_ms": 10.796900000059395,
           "generation_ms": 0.0,
-          "total_ms": 8.802599999853555
+          "total_ms": 11.280300000180432
         },
         "scores": {}
       },
@@ -1356,9 +1356,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 11.214000000109081,
+          "retrieval_ms": 7.168400000409747,
           "generation_ms": 0.0,
-          "total_ms": 11.61099999990256
+          "total_ms": 7.6467999997476
         },
         "scores": {}
       },
@@ -1420,9 +1420,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 11.265699999967183,
+          "retrieval_ms": 7.1259999995163525,
           "generation_ms": 0.0,
-          "total_ms": 11.695400000007794
+          "total_ms": 7.7651999999943655
         },
         "scores": {}
       },
@@ -1436,20 +1436,11 @@
         "expected_section_keywords": [],
         "expected_facts": [],
         "expected_abstention": true,
-        "abstained": false,
-        "abstention_reason": null,
-        "answer": "NONE OF THE EXTRACTS CONTAIN INFORMATION ABOUT THE GUARANTEE PERIOD FOR AL-6061-T6 LEVHAN. [1]",
-        "citation_verified": true,
-        "citations": [
-          {
-            "index": 1,
-            "chunk_id": 15,
-            "filename": "TDS-AL6061T6-EN.pdf",
-            "page_number": 1,
-            "section_title": "Plate identification and mechanical properties",
-            "score": 1.800000011920929
-          }
-        ],
+        "abstained": true,
+        "abstention_reason": "insufficient_evidence",
+        "answer": "İndekslenen belgelerde bu soruyu yanıtlamak için yeterli kanıt bulamadım.",
+        "citation_verified": false,
+        "citations": [],
         "chunks": [
           {
             "chunk_id": 15,
@@ -1493,9 +1484,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 5.197400000270136,
-          "generation_ms": 3490.9121999999115,
-          "total_ms": 3496.792199999618
+          "retrieval_ms": 9.67060000039055,
+          "generation_ms": 3889.5840999994107,
+          "total_ms": 3899.8777000006157
         },
         "scores": {}
       },
@@ -1557,9 +1548,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 13.594800000191753,
+          "retrieval_ms": 10.519000000385859,
           "generation_ms": 0.0,
-          "total_ms": 14.130000000022847
+          "total_ms": 11.31119999990915
         },
         "scores": {}
       },
@@ -1621,9 +1612,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 6.997400000273046,
+          "retrieval_ms": 6.987099999605562,
           "generation_ms": 0.0,
-          "total_ms": 7.618499999807682
+          "total_ms": 7.6720000006389455
         },
         "scores": {}
       },
@@ -1685,9 +1676,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 12.465399999655347,
+          "retrieval_ms": 8.036799999899813,
           "generation_ms": 0.0,
-          "total_ms": 12.827100000322389
+          "total_ms": 8.480699999381613
         },
         "scores": {}
       },
@@ -1749,9 +1740,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 10.625700000218785,
-          "generation_ms": 3688.1624000002375,
-          "total_ms": 3699.244599999929
+          "retrieval_ms": 6.143100000372215,
+          "generation_ms": 4970.088299999588,
+          "total_ms": 4976.7062999999325
         },
         "scores": {}
       }
@@ -1774,7 +1765,7 @@
         "expected_abstention": false,
         "abstained": false,
         "abstention_reason": null,
-        "answer": "[1] SIL-750-RD için kısa süreli pik sıcaklığı +300 °C'dir ve en fazla 2 saat sürer. [1]",
+        "answer": "+300 °C (maks. 2 saat) [1]",
         "citation_verified": true,
         "citations": [
           {
@@ -1829,9 +1820,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 179.59939999991548,
-          "generation_ms": 2956.8152000001646,
-          "total_ms": 3136.932600000364
+          "retrieval_ms": 260.02909999988333,
+          "generation_ms": 2513.035399999353,
+          "total_ms": 2773.736799999824
         },
         "scores": {
           "hit_at_1": 1.0,
@@ -1861,7 +1852,7 @@
         "expected_abstention": false,
         "abstained": false,
         "abstention_reason": null,
-        "answer": "[1] EPX-420 için ASTM D1002 deneyindeki bindirme kesme dayanımı 28.5 MPa'dır. [1]",
+        "answer": "[1] EPX-420 High-Temp Structural Epoxy Adhesive ASTM D1002 deneyindeki bindirme kesme dayanımı 28.5 MPa'dır. [1]",
         "citation_verified": true,
         "citations": [
           {
@@ -1916,9 +1907,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 182.72709999973813,
-          "generation_ms": 2481.4698999998654,
-          "total_ms": 2664.7439999997005
+          "retrieval_ms": 170.54319999988365,
+          "generation_ms": 3570.9141999996064,
+          "total_ms": 3742.1573000001445
         },
         "scores": {
           "hit_at_1": 1.0,
@@ -1948,7 +1939,7 @@
         "expected_abstention": false,
         "abstained": false,
         "abstention_reason": null,
-        "answer": "[1] AL-6061-T6 levhanın tipik Brinell sertliği 95 HB'tir. [1]",
+        "answer": "[1] AL-6061-T6 aluminum alloy plate hardness is 95 HB. [1]",
         "citation_verified": true,
         "citations": [
           {
@@ -2003,9 +1994,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 141.22469999983878,
-          "generation_ms": 4018.0029000002833,
-          "total_ms": 4159.908200000245
+          "retrieval_ms": 181.94390000007843,
+          "generation_ms": 4726.8113000000085,
+          "total_ms": 4909.708499999397
         },
         "scores": {
           "hit_at_1": 1.0,
@@ -2035,7 +2026,7 @@
         "expected_abstention": false,
         "abstained": false,
         "abstention_reason": null,
-        "answer": "PA66-GF30-BK için sürekli kullanımda izin verilen sıcaklık aralığı -30 °C ile +140 °C [1]",
+        "answer": "PA66-GF30-BK için sürekli kullanımda izin verilen sıcaklık aralığı -30 °C ile +140 °C arasında olup [1] kaydedilen bilgiler üzerinden elde edilebilir.",
         "citation_verified": true,
         "citations": [
           {
@@ -2090,9 +2081,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 174.26449999993565,
-          "generation_ms": 3531.0131000001093,
-          "total_ms": 3706.0355000003256
+          "retrieval_ms": 177.85809999986668,
+          "generation_ms": 5145.656099999542,
+          "total_ms": 5324.453999999605
         },
         "scores": {
           "hit_at_1": 1.0,
@@ -2122,7 +2113,7 @@
         "expected_abstention": false,
         "abstained": false,
         "abstention_reason": null,
-        "answer": "The continuous service temperature range for EPX-420 is -40 °C to +180 °C [1].",
+        "answer": "-40 °C to +180 °C [1]",
         "citation_verified": true,
         "citations": [
           {
@@ -2177,9 +2168,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 163.9033000001291,
-          "generation_ms": 3687.777599999663,
-          "total_ms": 3852.3039000001518
+          "retrieval_ms": 141.6931999992812,
+          "generation_ms": 4076.0529999997743,
+          "total_ms": 4218.5811999997895
         },
         "scores": {
           "hit_at_1": 1.0,
@@ -2264,9 +2255,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 133.10520000004544,
-          "generation_ms": 2804.7888999999486,
-          "total_ms": 2938.6475000001155
+          "retrieval_ms": 145.75330000025133,
+          "generation_ms": 3297.829300000558,
+          "total_ms": 3444.5009999999456
         },
         "scores": {
           "hit_at_1": 1.0,
@@ -2351,9 +2342,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 152.1178999996664,
-          "generation_ms": 1958.358699999735,
-          "total_ms": 2111.119499999859
+          "retrieval_ms": 184.63729999984935,
+          "generation_ms": 2368.206199999804,
+          "total_ms": 2553.703599999608
         },
         "scores": {
           "hit_at_1": 1.0,
@@ -2383,7 +2374,7 @@
         "expected_abstention": false,
         "abstained": false,
         "abstention_reason": null,
-        "answer": "[1] The Shore A hardness specified for SIL-750-RD is 55 ± 5.",
+        "answer": "[1] The Shore A hardness specified for SIL-750-RD is 55 ± 5 [1].",
         "citation_verified": true,
         "citations": [
           {
@@ -2438,9 +2429,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 178.62490000015896,
-          "generation_ms": 3319.5973000001686,
-          "total_ms": 3498.747099999946
+          "retrieval_ms": 155.17759999966074,
+          "generation_ms": 4365.658400000029,
+          "total_ms": 4521.611099999973
         },
         "scores": {
           "hit_at_1": 1.0,
@@ -2512,9 +2503,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 158.8501000001088,
+          "retrieval_ms": 145.39779999995517,
           "generation_ms": 0.0,
-          "total_ms": 159.1841999997996
+          "total_ms": 145.89640000031068
         },
         "scores": {}
       },
@@ -2576,9 +2567,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 188.33589999985634,
+          "retrieval_ms": 171.51660000035918,
           "generation_ms": 0.0,
-          "total_ms": 188.63969999983965
+          "total_ms": 172.00899999988906
         },
         "scores": {}
       },
@@ -2640,9 +2631,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 137.7833000001374,
+          "retrieval_ms": 177.85120000007737,
           "generation_ms": 0.0,
-          "total_ms": 138.28600000033475
+          "total_ms": 178.60790000031557
         },
         "scores": {}
       },
@@ -2704,9 +2695,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 134.59569999986343,
-          "generation_ms": 3964.796700000079,
-          "total_ms": 4099.970799999937
+          "retrieval_ms": 140.77369999995426,
+          "generation_ms": 4538.840400000481,
+          "total_ms": 4680.364599999848
         },
         "scores": {}
       },
@@ -2768,9 +2759,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 152.17729999994845,
+          "retrieval_ms": 158.18099999978585,
           "generation_ms": 0.0,
-          "total_ms": 152.62589999974807
+          "total_ms": 158.90420000050653
         },
         "scores": {}
       },
@@ -2832,9 +2823,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 147.62569999993502,
+          "retrieval_ms": 186.8226999995386,
           "generation_ms": 0.0,
-          "total_ms": 148.1407000001127
+          "total_ms": 187.5692000003255
         },
         "scores": {}
       },
@@ -2896,9 +2887,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 173.5172999997303,
+          "retrieval_ms": 196.23270000010962,
           "generation_ms": 0.0,
-          "total_ms": 173.8287000002856
+          "total_ms": 196.77870000032271
         },
         "scores": {}
       },
@@ -2960,9 +2951,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 140.5656000001727,
-          "generation_ms": 3958.4647000001496,
-          "total_ms": 4099.42269999965
+          "retrieval_ms": 160.3227000005063,
+          "generation_ms": 4354.661499999565,
+          "total_ms": 4515.56729999993
         },
         "scores": {}
       }
@@ -2985,7 +2976,7 @@
         "expected_abstention": false,
         "abstained": false,
         "abstention_reason": null,
-        "answer": "[1] SIL-750-RD için kısa süreli pik sıcaklık +300 °C'dir ve en fazla 2 saat sürer. [1]",
+        "answer": "+300 °C (maks. 2 saat) [1]",
         "citation_verified": true,
         "citations": [
           {
@@ -3040,9 +3031,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 187.3077000000194,
-          "generation_ms": 1820.234999999684,
-          "total_ms": 2008.0020000000331
+          "retrieval_ms": 205.7740999998714,
+          "generation_ms": 1049.0779000001567,
+          "total_ms": 1255.4645999998684
         },
         "scores": {
           "hit_at_1": 1.0,
@@ -3072,7 +3063,7 @@
         "expected_abstention": false,
         "abstained": false,
         "abstention_reason": null,
-        "answer": "[1] EPX-420 için ASTM D1002 deneyindeki bindirme kesme dayanımı 28.5 MPa'dır. [1]",
+        "answer": "28.5 MPa [1]",
         "citation_verified": true,
         "citations": [
           {
@@ -3127,9 +3118,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 160.31769999972312,
-          "generation_ms": 2487.292499999967,
-          "total_ms": 2648.219799999879
+          "retrieval_ms": 181.95980000018608,
+          "generation_ms": 1268.4337000000596,
+          "total_ms": 1451.1881000007634
         },
         "scores": {
           "hit_at_1": 1.0,
@@ -3157,11 +3148,20 @@
           "95 HB"
         ],
         "expected_abstention": false,
-        "abstained": true,
-        "abstention_reason": "insufficient_evidence",
-        "answer": "İndekslenen belgelerde bu soruyu yanıtlamak için yeterli kanıt bulamadım.",
-        "citation_verified": false,
-        "citations": [],
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": "[1] [1] AL-6061-T6 aluminum alloy plate hardness is 95 HB.",
+        "citation_verified": true,
+        "citations": [
+          {
+            "index": 1,
+            "chunk_id": 15,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 1,
+            "section_title": "Plate identification and mechanical properties",
+            "score": 0.018032786885245903
+          }
+        ],
         "chunks": [
           {
             "chunk_id": 15,
@@ -3205,9 +3205,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 142.06729999978052,
-          "generation_ms": 3349.6651999998903,
-          "total_ms": 3492.2255999999834
+          "retrieval_ms": 178.61139999968145,
+          "generation_ms": 4207.344099999318,
+          "total_ms": 4386.828899999273
         },
         "scores": {
           "hit_at_1": 1.0,
@@ -3216,9 +3216,9 @@
           "mrr": 1.0,
           "location_hit_at_3": 1.0,
           "chunk_fact_recall_at_3": 1.0,
-          "citation_accuracy": 0.0,
-          "answer_fact_recall": 0.0,
-          "citation_verified_rate": 0.0
+          "citation_accuracy": 1.0,
+          "answer_fact_recall": 1.0,
+          "citation_verified_rate": 1.0
         }
       },
       {
@@ -3237,7 +3237,7 @@
         "expected_abstention": false,
         "abstained": false,
         "abstention_reason": null,
-        "answer": "PA66-GF30-BK için sürekli kullanımda izin verilen sıcaklık aralığı -30 °C ile +140 °C [1]",
+        "answer": "PA66-GF30-BK için sürekli kullanımda izin verilen sıcaklık aralığı -30 °C ile +140 °C arasında olmalıdır [1].",
         "citation_verified": true,
         "citations": [
           {
@@ -3292,9 +3292,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 172.6994000000559,
-          "generation_ms": 1815.4052000004413,
-          "total_ms": 1988.7997999999243
+          "retrieval_ms": 160.32199999972363,
+          "generation_ms": 2130.2842999994027,
+          "total_ms": 2291.5616000000227
         },
         "scores": {
           "hit_at_1": 1.0,
@@ -3379,9 +3379,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 159.44220000028508,
-          "generation_ms": 2756.6499999998086,
-          "total_ms": 2916.6024999999536
+          "retrieval_ms": 151.16609999950015,
+          "generation_ms": 4129.767100000208,
+          "total_ms": 4281.6069000000425
         },
         "scores": {
           "hit_at_1": 1.0,
@@ -3411,7 +3411,7 @@
         "expected_abstention": false,
         "abstained": false,
         "abstention_reason": null,
-        "answer": "[1] AL-6061-T6 has a typical yield strength of 276 MPa. [1]",
+        "answer": "276 MPa [1]",
         "citation_verified": true,
         "citations": [
           {
@@ -3466,9 +3466,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 202.3645000003853,
-          "generation_ms": 1415.0740000000042,
-          "total_ms": 1618.124699999953
+          "retrieval_ms": 170.31820000011066,
+          "generation_ms": 622.2294999997757,
+          "total_ms": 793.4550999998464
         },
         "scores": {
           "hit_at_1": 1.0,
@@ -3553,9 +3553,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 197.18710000006467,
-          "generation_ms": 541.4545000003272,
-          "total_ms": 739.3016999999418
+          "retrieval_ms": 147.31190000020433,
+          "generation_ms": 667.9278000001432,
+          "total_ms": 816.180699999677
         },
         "scores": {
           "hit_at_1": 1.0,
@@ -3585,7 +3585,7 @@
         "expected_abstention": false,
         "abstained": false,
         "abstention_reason": null,
-        "answer": "[1] The Shore A hardness specified for SIL-750-RD is 55 ± 5.",
+        "answer": "[1] The Shore A hardness specified for SIL-750-RD is 55 ± 5 [1].",
         "citation_verified": true,
         "citations": [
           {
@@ -3640,9 +3640,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 159.1045000000122,
-          "generation_ms": 3626.9199000003027,
-          "total_ms": 3786.5529000000606
+          "retrieval_ms": 160.62030000011873,
+          "generation_ms": 4725.129200000083,
+          "total_ms": 4886.3861999998335
         },
         "scores": {
           "hit_at_1": 1.0,
@@ -3714,9 +3714,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 159.9887000002127,
+          "retrieval_ms": 197.55269999950542,
           "generation_ms": 0.0,
-          "total_ms": 160.3202000001147
+          "total_ms": 198.27910000003612
         },
         "scores": {}
       },
@@ -3778,9 +3778,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 178.92769999980374,
+          "retrieval_ms": 153.86390000003303,
           "generation_ms": 0.0,
-          "total_ms": 179.2259999997441
+          "total_ms": 154.37560000009398
         },
         "scores": {}
       },
@@ -3842,9 +3842,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 145.72569999972984,
+          "retrieval_ms": 210.1650000004156,
           "generation_ms": 0.0,
-          "total_ms": 146.2602000001425
+          "total_ms": 210.88239999971847
         },
         "scores": {}
       },
@@ -3906,9 +3906,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 136.98999999996886,
-          "generation_ms": 3870.872699999836,
-          "total_ms": 4008.3660999998756
+          "retrieval_ms": 159.78369999993447,
+          "generation_ms": 4374.677499999962,
+          "total_ms": 4535.18940000049
         },
         "scores": {}
       },
@@ -3970,9 +3970,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 245.12559999993755,
+          "retrieval_ms": 179.60149999998976,
           "generation_ms": 0.0,
-          "total_ms": 245.58490000026723
+          "total_ms": 180.2362999997058
         },
         "scores": {}
       },
@@ -4034,9 +4034,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 156.06669999988299,
+          "retrieval_ms": 165.984500000377,
           "generation_ms": 0.0,
-          "total_ms": 156.58940000002985
+          "total_ms": 166.7250000000422
         },
         "scores": {}
       },
@@ -4098,9 +4098,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 196.19269999975586,
+          "retrieval_ms": 205.64240000021528,
           "generation_ms": 0.0,
-          "total_ms": 196.57710000001316
+          "total_ms": 206.14970000042376
         },
         "scores": {}
       },
@@ -4162,9 +4162,9 @@
           }
         ],
         "latency_ms": {
-          "retrieval_ms": 154.07560000039666,
-          "generation_ms": 3183.668000000125,
-          "total_ms": 3338.136900000336
+          "retrieval_ms": 172.03200000039942,
+          "generation_ms": 5322.287100000722,
+          "total_ms": 5494.954099999632
         },
         "scores": {}
       }

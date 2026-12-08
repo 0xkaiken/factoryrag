@@ -93,11 +93,11 @@ Soru tam parça kodları içeriyorsa her kod, seçilen arama modunun puan eşiğ
 
 | Mod | Yanıtlanamaz sorularda ret (önce → sonra) | Yanıtlanabilir sorularda yanlış ret (önce → sonra) |
 | --- | ---: | ---: |
-| Anahtar kelime | %62,5 → %87,5 | %0 → %0 |
+| Anahtar kelime | %62,5 → %100 | %0 → %0 |
 | Vektör | %62,5 → %100 | %0 → %0 |
-| Hibrit | %50 → %100 | %12,5 → %12,5 |
+| Hibrit | %50 → %100 | %12,5 → %0 |
 
-Yanıt üretimi kapalıyken üç modda da yanıtlanamaz sorulardaki ret sayısı 1/8'den 6/8'e çıktı; yanlış ret 0/8'de kaldı. Uçtan uca ölçümde Hibrit modun tek yanlış reddi her iki çalıştırmada da modelden kaynaklandı. Bu küçük örneklem bir regresyon kontrolüdür; üretim ortamındaki doğruluğu tahmin etmez.
+Yanıt üretimi kapalıyken üç modda da yanıtlanamaz sorulardaki ret sayısı 1/8'den 6/8'e çıktı; yanlış ret 0/8'de kaldı. Önceki temel ölçümde Hibrit modun tek yanlış reddi modelden kaynaklandı. Bu küçük örneklem bir regresyon kontrolüdür; üretim ortamındaki doğruluğu tahmin etmez.
 
 Gösterge panelindeki önceki sonuçları korumak için ayrı çalıştırın:
 

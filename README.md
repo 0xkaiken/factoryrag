@@ -93,11 +93,11 @@ The [focused benchmark](eval/dataset-part-id-gate.json) uses the original eight 
 
 | Mode | Unanswerable refusal (before → after) | False refusal on answerable questions (before → after) |
 | --- | ---: | ---: |
-| Keyword | 62.5% → 87.5% | 0% → 0% |
+| Keyword | 62.5% → 100% | 0% → 0% |
 | Vector | 62.5% → 100% | 0% → 0% |
-| Hybrid | 50% → 100% | 12.5% → 12.5% |
+| Hybrid | 50% → 100% | 12.5% → 0% |
 
-Without generation, all three modes went from 1/8 to 6/8 unanswerable refusals, with 0/8 false refusals before and after. Hybrid's one end-to-end false refusal came from the model in both runs. The sample is a regression check, not an estimate of production accuracy.
+Without generation, all three modes went from 1/8 to 6/8 unanswerable refusals, with 0/8 false refusals before and after. Hybrid's one baseline false refusal came from the model. The sample is a regression check, not an estimate of production accuracy.
 
 Run it separately to preserve the historical dashboard results:
 
