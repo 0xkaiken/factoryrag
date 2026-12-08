@@ -98,6 +98,10 @@ docker compose exec backend fabrikarag ingest --force
 
 [Web arayüzünü](http://localhost:5173) veya [FastAPI dokümantasyonunu](http://localhost:8000/docs) açın. Compose arayüzü Nginx üzerinden sunar; API başlatılırken şema hazırlanır.
 
+Yüklenen kaynak dosyaları `backend_uploads` adlı birimde saklanır; backend imajı yeniden derlendiğinde veya kapsayıcı yeniden oluşturulduğunda dosyalar yeniden indekslenebilir. `docker compose down` birimi korur; `docker compose down -v` ise siler. Eski bir kurulumu yükseltirken kapsayıcıyı yeniden oluşturmadan önce eski kapsayıcının `/app/data/uploads` dizinindeki dosyaları dışarı kopyalayın, ardından yeni kapsayıcıda aynı dizine geri yükleyin.
+
+Servisler çalışırken, gömme modeli indirilmiş ve yerel Python bağımlılıkları kurulmuşken `python scripts/check_upload_persistence.py` komutunu çalıştırın. Bu kontrol geçici bir belge yükler, backend kapsayıcısını yeniden oluşturur, dosyanın değişmediğini doğrular ve belgeyi silmeden önce yeniden indeksleme uç noktasının belgeyi işlediğini kontrol eder. Backend'i yeniden başlattığı ve arşivi yeniden indekslediği için yalnızca yerel geliştirme ortamında çalıştırın.
+
 ### Yerel geliştirme
 
 Python 3.11+, Node 22.12+ ve Docker Compose kullanın. Komutları depo kökünde çalıştırın. Geliştirme sunucularıyla Compose içindeki backend ve frontend'i birlikte çalıştırmayın; aynı portları kullanırlar.

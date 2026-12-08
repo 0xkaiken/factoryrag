@@ -34,6 +34,8 @@ services:
       OLLAMA_BASE_URL: http://ollama:11434
     ports:
       - "127.0.0.1:8000:8000"
+    volumes:
+      - backend_uploads:/app/data/uploads
     depends_on:
       postgres:
         condition: service_healthy
@@ -47,3 +49,4 @@ services:
 volumes:
   postgres_data:
   ollama_data:
+  backend_uploads:

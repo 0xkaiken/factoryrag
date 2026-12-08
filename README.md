@@ -98,6 +98,10 @@ docker compose exec backend fabrikarag ingest --force
 
 Open [the web UI](http://localhost:5173) or [FastAPI docs](http://localhost:8000/docs). The Compose frontend serves the app through Nginx; the backend initializes the schema on startup.
 
+Uploaded source files live in the `backend_uploads` named volume, so rebuilding or recreating the backend keeps them available for reindexing. Regular `docker compose down` keeps the volume; `docker compose down -v` deletes it. When upgrading an older installation, copy any existing files out of the old container's `/app/data/uploads` before recreating it, then copy them into the same path in the new container.
+
+With the stack running, the embedding model pulled, and the local Python dependencies installed, run `python scripts/check_upload_persistence.py`. It uploads a temporary document, recreates the backend, verifies the original bytes, and confirms the reindex endpoint processes the document before removing it. Run it only against a local development stack: it restarts the backend and reindexes the library.
+
 ### Local development
 
 Use Python 3.11+, Node 22.12+, and Docker Compose. Run from the repository root. Do not run the Compose backend and frontend at the same time as the development servers; they use the same host ports.
