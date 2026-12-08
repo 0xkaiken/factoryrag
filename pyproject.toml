@@ -26,6 +26,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest", "pytest-asyncio", "ruff"]
+rerank = ["sentence-transformers>=5,<7"]
 
 [project.scripts]
 fabrikarag = "backend.app.cli:app"

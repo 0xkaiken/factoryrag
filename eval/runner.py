@@ -21,6 +21,7 @@ from backend.app.embeddings.provider import OllamaEmbeddingProvider
 from backend.app.generation.llm import OllamaLLMProvider
 from backend.app.generation.rag import Citation, QueryResult, RAGService
 from backend.app.retrieval.engine import RetrievalEngine, RetrievalMode
+from backend.app.retrieval.reranker import RERANKER_MODEL, RERANKER_REVISION
 
 DEFAULT_DATASET = Path(__file__).with_name("dataset.json")
 DEFAULT_OUTPUT = Path("eval/results")
@@ -416,6 +417,16 @@ def _report(data: dict) -> str:
         f"- Split: {metadata['split']} (`{metadata['dataset']}`)",
         f"- Questions: {metadata['question_count']} • top-k chunks: {metadata['top_k']}",
         f"- Embedding model: {metadata['embedding_model']}",
+        *(
+            [
+                (
+                    f"- Hybrid reranker: {reranker['model']} ({reranker['revision']}, CPU); "
+                    f"up to {reranker['candidates']} candidates"
+                )
+            ]
+            if (reranker := metadata.get("hybrid_reranker"))
+            else []
+        ),
         f"- Chat model: {metadata['chat_model']} ({'enabled' if metadata['with_llm'] else 'disabled'})",
         "",
         (
@@ -546,6 +557,12 @@ def run_evaluation(
         }
         data["per_question"][mode.value] = rows
 
+    if settings.hybrid_rerank and RetrievalMode.HYBRID in modes:
+        data["metadata"]["hybrid_reranker"] = {
+            "model": RERANKER_MODEL,
+            "revision": RERANKER_REVISION,
+            "candidates": settings.hybrid_rerank_candidates,
+        }
     destination.mkdir(parents=True, exist_ok=True)
     _write(destination / "report.md", _report(data))
     _write(

@@ -112,6 +112,32 @@ fabrikarag eval --split hard --mode vector --mode hybrid --with-llm
 
 Compose kullanıyorsanız her komutun başına `docker compose exec backend` ekleyin. Zor soru setinin varsayılan çıktı dizini `eval/results/hard/` olur. Depodaki sonuçları değiştirmeden yeniden ölçmek için `--output-dir eval/local-results/hard` ekleyin. Set seçimi yalnızca soruları değiştirir, indeksteki dokümanları değiştirmez. Orijinal temel testi yeniden üretmek için yalnızca ilk sekiz dokümanı indeksleyin.
 
+### İsteğe bağlı çok dilli yeniden sıralama
+
+Hibrit arama, RRF listesindeki ilk 12 adayı CPU üzerinde çalışan çok dilli [BAAI/bge-reranker-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3) çapraz kodlayıcıyla yeniden sıralayabilir. Model, dizindeki parça bağlamını da kullanarak her soru–parça çiftini puanlar. Eşitlikte ve aday havuzu dışında RRF sırası korunur. Dönen puanlar ilk arama aşamasına aittir; yeniden sıralama, kanıt eşiklerini değil sıralamayı değiştirir. Anahtar kelime ve vektör modları değişmez.
+
+Yerel Python ortamında `pip install -e '.[rerank]'` komutuyla kurun ve `.env` dosyasında ya da süreç ortamında `HYBRID_RERANK=true` ayarlayın. İsteğe bağlı olarak `HYBRID_RERANK_CANDIDATES` değerini ayarlayabilirsiniz (1–50; varsayılan 12). İlk etkin hibrit sorgu yaklaşık 2,3 GB model ağırlığı indirir ve modeli süreç başına bir kez yükler. Standart Compose imajı dahil varsayılan kurulumda bu ayarı boş bırakın.
+
+Zor soru setindeki [temel](eval/results/reranker/baseline/report.md) ve [yeniden sıralamalı](eval/results/reranker/reranked/report.md) ölçümlerden önce iki model de ısıtıldı. Ölçümler 16 soru, 12 indeksli doküman, top-k 5 ve `bge-m3` gömmeleriyle CPU üzerinde, yanıt üretimi kapalıyken yapıldı:
+
+| Metrik | Vektör | RRF | RRF + yeniden sıralama |
+| --- | ---: | ---: | ---: |
+| Hit@1 | 0.500 | 0.500 | 0.583 |
+| MRR | 0.736 | 0.708 | 0.792 |
+| Konum Hit@3 | 1.000 | 1.000 | 1.000 |
+| Erişim P95 | 416 ms | 346 ms | 2.025 ms |
+
+Yeniden sıralama, RRF'ye göre bir soruda daha doğru dokümanı ilk sıraya taşıdı (7/12'ye karşı 6/12); ilk üç sıradaki doğru konum oranı değişmedi. Bu ölçümde P95 yaklaşık 5,9 katına çıktığı için özellik varsayılan olarak kapalı. Bu küçük soru seti bir regresyon ölçümüdür; üretim ortamındaki kaliteyi tahmin etmez.
+
+Zor soru setindeki 12 dokümanı dizine ekledikten sonra iki yapılandırmayı karşılaştırmak için (POSIX kabuğunda):
+
+```sh
+HYBRID_RERANK=false fabrikarag eval --split hard --mode vector --mode hybrid --output-dir eval/local-results/reranker/baseline
+HYBRID_RERANK=true fabrikarag eval --split hard --mode hybrid --output-dir eval/local-results/reranker/reranked
+```
+
+Yeniden sıralama komutu tek başına çalıştırıldığında ilk sorgunun süresine modelin yüklenmesi de dahildir. Windows'ta CPU üzerinde çalışan PyTorch, güncel Microsoft Visual C++ Redistributable paketini gerektirebilir.
+
 ## Hızlı başlangıç
 
 ### Docker Compose

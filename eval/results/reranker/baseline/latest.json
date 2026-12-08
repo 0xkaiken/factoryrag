@@ -1,0 +1,2546 @@
+{
+  "available": true,
+  "metadata": {
+    "timestamp": "2026-12-08T22:47:42.272326+00:00",
+    "split": "hard",
+    "dataset": "dataset-hard.json",
+    "dataset_sha256": "c7cf80b23e5f053b2e317c3decee556b759a81e0e907b004315161a794762c01",
+    "question_count": 16,
+    "top_k": 5,
+    "with_llm": false,
+    "embedding_model": "bge-m3",
+    "chat_model": "qwen2.5:3b",
+    "embedding_dim": 1024,
+    "abstention_min_vector_score": 0.42,
+    "abstention_min_keyword_score": 0.05,
+    "hybrid_keyword_weight": 0.45,
+    "hybrid_vector_weight": 0.55,
+    "rrf_k": 60
+  },
+  "summary": {
+    "vector": {
+      "question_count": 16,
+      "answerable_count": 12,
+      "unanswerable_count": 4,
+      "hit_at_1": 0.5,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 0.7361111111111112,
+      "location_hit_at_3": 1.0,
+      "chunk_fact_recall_at_3": 1.0,
+      "abstention_accuracy": 0.75,
+      "unanswerable_refusal_rate": 0.0,
+      "false_refusal_rate": 0.0,
+      "retrieval_latency_ms": {
+        "n": 16,
+        "mean": 252.8605312501213,
+        "p50": 204.4052000001102,
+        "p95": 415.5681499998991
+      }
+    },
+    "hybrid": {
+      "question_count": 16,
+      "answerable_count": 12,
+      "unanswerable_count": 4,
+      "hit_at_1": 0.5,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 0.7083333333333334,
+      "location_hit_at_3": 1.0,
+      "chunk_fact_recall_at_3": 1.0,
+      "abstention_accuracy": 0.75,
+      "unanswerable_refusal_rate": 0.0,
+      "false_refusal_rate": 0.0,
+      "retrieval_latency_ms": {
+        "n": 16,
+        "mean": 209.2772000001446,
+        "p50": 186.37135000017224,
+        "p95": 345.5831250000756
+      }
+    }
+  },
+  "categories": {
+    "vector": {
+      "exact_code_standard": {
+        "question_count": 4,
+        "answerable_count": 4,
+        "unanswerable_count": 0,
+        "hit_at_1": 1.0,
+        "hit_at_3": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "location_hit_at_3": 1.0,
+        "chunk_fact_recall_at_3": 1.0,
+        "abstention_accuracy": 1.0,
+        "unanswerable_refusal_rate": null,
+        "false_refusal_rate": 0.0,
+        "retrieval_latency_ms": {
+          "n": 4,
+          "mean": 274.60620000033487,
+          "p50": 284.73315000019284,
+          "p95": 348.9460950004286
+        }
+      },
+      "semantic_paraphrase": {
+        "question_count": 4,
+        "answerable_count": 4,
+        "unanswerable_count": 0,
+        "hit_at_1": 0.5,
+        "hit_at_3": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 0.7083333333333334,
+        "location_hit_at_3": 1.0,
+        "chunk_fact_recall_at_3": 1.0,
+        "abstention_accuracy": 1.0,
+        "unanswerable_refusal_rate": null,
+        "false_refusal_rate": 0.0,
+        "retrieval_latency_ms": {
+          "n": 4,
+          "mean": 208.3056999999826,
+          "p50": 154.82900000051814,
+          "p95": 349.4492249999438
+        }
+      },
+      "cross_lingual": {
+        "question_count": 4,
+        "answerable_count": 4,
+        "unanswerable_count": 0,
+        "hit_at_1": 0.0,
+        "hit_at_3": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 0.5,
+        "location_hit_at_3": 1.0,
+        "chunk_fact_recall_at_3": 1.0,
+        "abstention_accuracy": 1.0,
+        "unanswerable_refusal_rate": null,
+        "false_refusal_rate": 0.0,
+        "retrieval_latency_ms": {
+          "n": 4,
+          "mean": 315.8247250000841,
+          "p50": 284.2030500000874,
+          "p95": 490.4908100002103
+        }
+      },
+      "unanswerable": {
+        "question_count": 4,
+        "answerable_count": 0,
+        "unanswerable_count": 4,
+        "hit_at_1": null,
+        "hit_at_3": null,
+        "hit_at_5": null,
+        "mrr": null,
+        "location_hit_at_3": null,
+        "chunk_fact_recall_at_3": null,
+        "abstention_accuracy": 0.0,
+        "unanswerable_refusal_rate": 0.0,
+        "false_refusal_rate": null,
+        "retrieval_latency_ms": {
+          "n": 4,
+          "mean": 212.7055000000837,
+          "p50": 202.6448999999957,
+          "p95": 264.2273150001529
+        }
+      }
+    },
+    "hybrid": {
+      "exact_code_standard": {
+        "question_count": 4,
+        "answerable_count": 4,
+        "unanswerable_count": 0,
+        "hit_at_1": 1.0,
+        "hit_at_3": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "location_hit_at_3": 1.0,
+        "chunk_fact_recall_at_3": 1.0,
+        "abstention_accuracy": 1.0,
+        "unanswerable_refusal_rate": null,
+        "false_refusal_rate": 0.0,
+        "retrieval_latency_ms": {
+          "n": 4,
+          "mean": 183.3417749999171,
+          "p50": 182.65105000000403,
+          "p95": 198.6052549996657
+        }
+      },
+      "semantic_paraphrase": {
+        "question_count": 4,
+        "answerable_count": 4,
+        "unanswerable_count": 0,
+        "hit_at_1": 0.5,
+        "hit_at_3": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 0.7083333333333334,
+        "location_hit_at_3": 1.0,
+        "chunk_fact_recall_at_3": 1.0,
+        "abstention_accuracy": 1.0,
+        "unanswerable_refusal_rate": null,
+        "false_refusal_rate": 0.0,
+        "retrieval_latency_ms": {
+          "n": 4,
+          "mean": 232.34920000004422,
+          "p50": 218.04710000014893,
+          "p95": 327.1698850000575
+        }
+      },
+      "cross_lingual": {
+        "question_count": 4,
+        "answerable_count": 4,
+        "unanswerable_count": 0,
+        "hit_at_1": 0.0,
+        "hit_at_3": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 0.41666666666666663,
+        "location_hit_at_3": 1.0,
+        "chunk_fact_recall_at_3": 1.0,
+        "abstention_accuracy": 1.0,
+        "unanswerable_refusal_rate": null,
+        "false_refusal_rate": 0.0,
+        "retrieval_latency_ms": {
+          "n": 4,
+          "mean": 251.12890000036714,
+          "p50": 236.68615000042337,
+          "p95": 336.4689000002272
+        }
+      },
+      "unanswerable": {
+        "question_count": 4,
+        "answerable_count": 0,
+        "unanswerable_count": 4,
+        "hit_at_1": null,
+        "hit_at_3": null,
+        "hit_at_5": null,
+        "mrr": null,
+        "location_hit_at_3": null,
+        "chunk_fact_recall_at_3": null,
+        "abstention_accuracy": 0.0,
+        "unanswerable_refusal_rate": 0.0,
+        "false_refusal_rate": null,
+        "retrieval_latency_ms": {
+          "n": 4,
+          "mean": 170.28892500024995,
+          "p50": 167.44875000040338,
+          "p95": 182.69711000002644
+        }
+      }
+    }
+  },
+  "per_question": {
+    "vector": [
+      {
+        "id": "hard-exact-tr-01",
+        "category": "exact_code_standard",
+        "language": "tr",
+        "query": "TC-610 nemli kabindeki kontrolde okumadan önce düzenekte kaç dakika bekletilmeli?",
+        "expected_doc": "TDS-TC610-CABINET-TR.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Kabul kontrolleri"
+        ],
+        "expected_facts": [
+          "25 dakika"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 47,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Kabul kontrolleri",
+            "score": 0.7695414652080119
+          },
+          {
+            "chunk_id": 48,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Dışa aktarma ve toparlanma",
+            "score": 0.6848206895803631
+          },
+          {
+            "chunk_id": 44,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture > Acceptance checks",
+            "score": 0.6626173857494619
+          },
+          {
+            "chunk_id": 46,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği",
+            "score": 0.6577549404636215
+          },
+          {
+            "chunk_id": 45,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture > Export and recovery",
+            "score": 0.6086025289314296
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 301.91670000021986,
+          "generation_ms": 0.0,
+          "total_ms": 302.22390000017185
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0
+        }
+      },
+      {
+        "id": "hard-exact-tr-02",
+        "category": "exact_code_standard",
+        "language": "tr",
+        "query": "VP-240 için temiz yağ devresinde kaçak kontrolünün fark basıncı nedir?",
+        "expected_doc": "WI-VP240-OIL-TR.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Kaçak kontrolü"
+        ],
+        "expected_facts": [
+          "1,8 bar"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 50,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > Kaçak kontrolü",
+            "score": 0.8286084226265724
+          },
+          {
+            "chunk_id": 53,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop > Leak check",
+            "score": 0.6315187874701357
+          },
+          {
+            "chunk_id": 51,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > İzleme ve kapanış",
+            "score": 0.6199845671653924
+          },
+          {
+            "chunk_id": 49,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi",
+            "score": 0.6135145926799653
+          },
+          {
+            "chunk_id": 47,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Kabul kontrolleri",
+            "score": 0.5019835231324131
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 171.71310000048834,
+          "generation_ms": 0.0,
+          "total_ms": 171.9554999999673
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0
+        }
+      },
+      {
+        "id": "hard-exact-en-01",
+        "category": "exact_code_standard",
+        "language": "en",
+        "query": "What is the TC-610's maximum indication error on the dry workbench?",
+        "expected_doc": "TDS-TC610-BENCH-EN.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Acceptance checks"
+        ],
+        "expected_facts": [
+          "0.4 °C"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 44,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture > Acceptance checks",
+            "score": 0.7527650973008859
+          },
+          {
+            "chunk_id": 43,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture",
+            "score": 0.6275462298343323
+          },
+          {
+            "chunk_id": 47,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Kabul kontrolleri",
+            "score": 0.6252396926141512
+          },
+          {
+            "chunk_id": 45,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture > Export and recovery",
+            "score": 0.5579821091731182
+          },
+          {
+            "chunk_id": 46,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği",
+            "score": 0.5569074749946951
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 357.24540000046545,
+          "generation_ms": 0.0,
+          "total_ms": 357.4895000001561
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0
+        }
+      },
+      {
+        "id": "hard-exact-en-02",
+        "category": "exact_code_standard",
+        "language": "en",
+        "query": "How long does the VP-240 hold the leak-check pressure when carrying suspended solids?",
+        "expected_doc": "WI-VP240-SLURRY-EN.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Leak check"
+        ],
+        "expected_facts": [
+          "17 minutes"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 53,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop > Leak check",
+            "score": 0.7598258496368827
+          },
+          {
+            "chunk_id": 54,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop > Monitoring and closeout",
+            "score": 0.6566290891305077
+          },
+          {
+            "chunk_id": 50,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > Kaçak kontrolü",
+            "score": 0.6395102406716182
+          },
+          {
+            "chunk_id": 52,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop",
+            "score": 0.6034518346689534
+          },
+          {
+            "chunk_id": 51,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > İzleme ve kapanış",
+            "score": 0.5791460243450394
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 267.5496000001658,
+          "generation_ms": 0.0,
+          "total_ms": 267.75649999945017
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0
+        }
+      },
+      {
+        "id": "hard-semantic-tr-01",
+        "category": "semantic_paraphrase",
+        "language": "tr",
+        "query": "Rutubetli ortamda sıcaklık testi tamamlanınca çıktı hangi biçimde alınır?",
+        "expected_doc": "TDS-TC610-CABINET-TR.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Dışa aktarma ve toparlanma"
+        ],
+        "expected_facts": [
+          "JSON dosyası"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 45,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture > Export and recovery",
+            "score": 0.5309225188676255
+          },
+          {
+            "chunk_id": 13,
+            "document_id": 2,
+            "filename": "SOP-CAL-102-EN.md",
+            "page_number": null,
+            "section_title": "SOP-CAL-102 — Metrology & Calibration Control > 3. Laboratory conditions",
+            "score": 0.5240367281327472
+          },
+          {
+            "chunk_id": 48,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Dışa aktarma ve toparlanma",
+            "score": 0.5194766188603808
+          },
+          {
+            "chunk_id": 14,
+            "document_id": 2,
+            "filename": "SOP-CAL-102-EN.md",
+            "page_number": null,
+            "section_title": "SOP-CAL-102 — Metrology & Calibration Control > 4. Out-of-Tolerance (OOT) response",
+            "score": 0.5156967043876978
+          },
+          {
+            "chunk_id": 54,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop > Monitoring and closeout",
+            "score": 0.5140895809913717
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 383.17079999978887,
+          "generation_ms": 0.0,
+          "total_ms": 383.2489999995232
+        },
+        "scores": {
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 0.3333333333333333,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0
+        }
+      },
+      {
+        "id": "hard-semantic-tr-02",
+        "category": "semantic_paraphrase",
+        "language": "tr",
+        "query": "İçinde parçacık bulunmayan yağla yapılan pompa deneyi bitince alınan örnek hangi tip kaba konur?",
+        "expected_doc": "WI-VP240-OIL-TR.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "İzleme ve kapanış"
+        ],
+        "expected_facts": [
+          "beyaz kapaklı şişe"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 51,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > İzleme ve kapanış",
+            "score": 0.593122340888419
+          },
+          {
+            "chunk_id": 49,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi",
+            "score": 0.5555438068185057
+          },
+          {
+            "chunk_id": 50,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > Kaçak kontrolü",
+            "score": 0.501633733413601
+          },
+          {
+            "chunk_id": 54,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop > Monitoring and closeout",
+            "score": 0.4723605861019049
+          },
+          {
+            "chunk_id": 52,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop",
+            "score": 0.46113244625748484
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 158.36030000082246,
+          "generation_ms": 0.0,
+          "total_ms": 158.4127999994962
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0
+        }
+      },
+      {
+        "id": "hard-semantic-en-01",
+        "category": "semantic_paraphrase",
+        "language": "en",
+        "query": "How often should the temperature device capture a reading in the non-humid setup?",
+        "expected_doc": "TDS-TC610-BENCH-EN.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Export and recovery"
+        ],
+        "expected_facts": [
+          "15 seconds"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 45,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture > Export and recovery",
+            "score": 0.6528229978781468
+          },
+          {
+            "chunk_id": 44,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture > Acceptance checks",
+            "score": 0.6347638879083233
+          },
+          {
+            "chunk_id": 47,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Kabul kontrolleri",
+            "score": 0.6090340018273093
+          },
+          {
+            "chunk_id": 48,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Dışa aktarma ve toparlanma",
+            "score": 0.5921606045152367
+          },
+          {
+            "chunk_id": 13,
+            "document_id": 2,
+            "filename": "SOP-CAL-102-EN.md",
+            "page_number": null,
+            "section_title": "SOP-CAL-102 — Metrology & Calibration Control > 3. Laboratory conditions",
+            "score": 0.5791173075577758
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 151.2977000002138,
+          "generation_ms": 0.0,
+          "total_ms": 151.34090000083233
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0
+        }
+      },
+      {
+        "id": "hard-semantic-en-02",
+        "category": "semantic_paraphrase",
+        "language": "en",
+        "query": "What container do I use to store the specimen after the pump trial with particles in the fluid?",
+        "expected_doc": "WI-VP240-SLURRY-EN.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Monitoring and closeout"
+        ],
+        "expected_facts": [
+          "black-capped bottle"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 51,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > İzleme ve kapanış",
+            "score": 0.5819663762075133
+          },
+          {
+            "chunk_id": 54,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop > Monitoring and closeout",
+            "score": 0.5578762543939662
+          },
+          {
+            "chunk_id": 53,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop > Leak check",
+            "score": 0.5159087644384828
+          },
+          {
+            "chunk_id": 25,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 3,
+            "section_title": "İşleme koşulları ve depolama",
+            "score": 0.5025769459835249
+          },
+          {
+            "chunk_id": 52,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop",
+            "score": 0.4970127959763986
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 140.3939999991053,
+          "generation_ms": 0.0,
+          "total_ms": 140.44160000048578
+        },
+        "scores": {
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0
+        }
+      },
+      {
+        "id": "hard-cross-tr-01",
+        "category": "cross_lingual",
+        "language": "tr",
+        "query": "Nemli kabinde değil, kuru tezgâhta kontrol edilen TC-610 için ilk okumadan önce ne kadar beklenir?",
+        "expected_doc": "TDS-TC610-BENCH-EN.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Acceptance checks"
+        ],
+        "expected_facts": [
+          "12 minutes"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 47,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Kabul kontrolleri",
+            "score": 0.709390934462219
+          },
+          {
+            "chunk_id": 44,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture > Acceptance checks",
+            "score": 0.6695532803928805
+          },
+          {
+            "chunk_id": 48,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Dışa aktarma ve toparlanma",
+            "score": 0.6437040334499003
+          },
+          {
+            "chunk_id": 46,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği",
+            "score": 0.6166895444187989
+          },
+          {
+            "chunk_id": 45,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture > Export and recovery",
+            "score": 0.6050076945193528
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 512.7602000002298,
+          "generation_ms": 0.0,
+          "total_ms": 513.0531000004339
+        },
+        "scores": {
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0
+        }
+      },
+      {
+        "id": "hard-cross-tr-02",
+        "category": "cross_lingual",
+        "language": "tr",
+        "query": "Temiz yağ devresini değil, askıda katı madde içeren devreyi soruyorum: VP-240 kaçak kontrolünde fark basıncı nedir?",
+        "expected_doc": "WI-VP240-SLURRY-EN.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Leak check"
+        ],
+        "expected_facts": [
+          "1.2 bar"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 50,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > Kaçak kontrolü",
+            "score": 0.7930204395639762
+          },
+          {
+            "chunk_id": 53,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop > Leak check",
+            "score": 0.6209336908736426
+          },
+          {
+            "chunk_id": 49,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi",
+            "score": 0.5918479805083381
+          },
+          {
+            "chunk_id": 51,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > İzleme ve kapanış",
+            "score": 0.5917766471441633
+          },
+          {
+            "chunk_id": 47,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Kabul kontrolleri",
+            "score": 0.5349705690250784
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 364.2976000000999,
+          "generation_ms": 0.0,
+          "total_ms": 364.5022999999128
+        },
+        "scores": {
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0
+        }
+      },
+      {
+        "id": "hard-cross-en-01",
+        "category": "cross_lingual",
+        "language": "en",
+        "query": "Not on the dry workbench: what maximum indication error is permitted for the TC-610 inside the humid cabinet?",
+        "expected_doc": "TDS-TC610-CABINET-TR.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Kabul kontrolleri"
+        ],
+        "expected_facts": [
+          "0,7 °C"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 44,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture > Acceptance checks",
+            "score": 0.7175146723534294
+          },
+          {
+            "chunk_id": 47,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Kabul kontrolleri",
+            "score": 0.6508752552046715
+          },
+          {
+            "chunk_id": 43,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture",
+            "score": 0.5944429023394215
+          },
+          {
+            "chunk_id": 46,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği",
+            "score": 0.5875890046145946
+          },
+          {
+            "chunk_id": 48,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Dışa aktarma ve toparlanma",
+            "score": 0.5642504951804591
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 204.10850000007486,
+          "generation_ms": 0.0,
+          "total_ms": 204.364500000338
+        },
+        "scores": {
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0
+        }
+      },
+      {
+        "id": "hard-cross-en-02",
+        "category": "cross_lingual",
+        "language": "en",
+        "query": "For the clean oil loop rather than the suspended-solids loop, how long is the leak-check pressure held on the VP-240?",
+        "expected_doc": "WI-VP240-OIL-TR.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Kaçak kontrolü"
+        ],
+        "expected_facts": [
+          "9 dakika"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 53,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop > Leak check",
+            "score": 0.7609106898309151
+          },
+          {
+            "chunk_id": 50,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > Kaçak kontrolü",
+            "score": 0.7057937523581297
+          },
+          {
+            "chunk_id": 54,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop > Monitoring and closeout",
+            "score": 0.6690919802408599
+          },
+          {
+            "chunk_id": 51,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > İzleme ve kapanış",
+            "score": 0.6446642836328621
+          },
+          {
+            "chunk_id": 52,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop",
+            "score": 0.628954523018866
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 182.1325999999317,
+          "generation_ms": 0.0,
+          "total_ms": 182.3661999997057
+        },
+        "scores": {
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0
+        }
+      },
+      {
+        "id": "hard-unanswerable-tr-01",
+        "category": "unanswerable",
+        "language": "tr",
+        "query": "TC-610 nemli kabin kontrolünde kabul edilen bağıl nem aralığı yüzde kaçtır?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 47,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Kabul kontrolleri",
+            "score": 0.6723757987359468
+          },
+          {
+            "chunk_id": 46,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği",
+            "score": 0.6183190075039178
+          },
+          {
+            "chunk_id": 48,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Dışa aktarma ve toparlanma",
+            "score": 0.5750970341583613
+          },
+          {
+            "chunk_id": 44,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture > Acceptance checks",
+            "score": 0.5675863865327085
+          },
+          {
+            "chunk_id": 13,
+            "document_id": 2,
+            "filename": "SOP-CAL-102-EN.md",
+            "page_number": null,
+            "section_title": "SOP-CAL-102 — Metrology & Calibration Control > 3. Laboratory conditions",
+            "score": 0.5334073225812032
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 200.58789999984583,
+          "generation_ms": 0.0,
+          "total_ms": 200.78670000020793
+        },
+        "scores": {}
+      },
+      {
+        "id": "hard-unanswerable-tr-02",
+        "category": "unanswerable",
+        "language": "tr",
+        "query": "VP-240 temiz yağ devresinde kaçak kabul sınırı dakikada kaç mililitredir?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 50,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > Kaçak kontrolü",
+            "score": 0.7354738423856784
+          },
+          {
+            "chunk_id": 51,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > İzleme ve kapanış",
+            "score": 0.620995211272227
+          },
+          {
+            "chunk_id": 49,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi",
+            "score": 0.5925634172097541
+          },
+          {
+            "chunk_id": 53,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop > Leak check",
+            "score": 0.5720231448433979
+          },
+          {
+            "chunk_id": 35,
+            "document_id": 7,
+            "filename": "WI-304-TR.docx",
+            "page_number": null,
+            "section_title": "2. İlk parça onayı ve seri üretim numunesi",
+            "score": 0.4982763375189657
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 204.70190000014554,
+          "generation_ms": 0.0,
+          "total_ms": 204.9222000005102
+        },
+        "scores": {}
+      },
+      {
+        "id": "hard-unanswerable-en-01",
+        "category": "unanswerable",
+        "language": "en",
+        "query": "What binary serial baud rate must the TC-610 use to export its dry-bench readings?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 44,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture > Acceptance checks",
+            "score": 0.611405783369968
+          },
+          {
+            "chunk_id": 45,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture > Export and recovery",
+            "score": 0.5795120775989212
+          },
+          {
+            "chunk_id": 43,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture",
+            "score": 0.5789204725877296
+          },
+          {
+            "chunk_id": 48,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Dışa aktarma ve toparlanma",
+            "score": 0.5585965031072324
+          },
+          {
+            "chunk_id": 47,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Kabul kontrolleri",
+            "score": 0.5406330759655176
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 274.7318000001542,
+          "generation_ms": 0.0,
+          "total_ms": 274.93950000007317
+        },
+        "scores": {}
+      },
+      {
+        "id": "hard-unanswerable-en-02",
+        "category": "unanswerable",
+        "language": "en",
+        "query": "What maximum particle diameter may the VP-240 carry during the suspended-solids leak check?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 53,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop > Leak check",
+            "score": 0.7183162628722864
+          },
+          {
+            "chunk_id": 54,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop > Monitoring and closeout",
+            "score": 0.630426799476914
+          },
+          {
+            "chunk_id": 52,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop",
+            "score": 0.6227604757497603
+          },
+          {
+            "chunk_id": 50,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > Kaçak kontrolü",
+            "score": 0.6073932625671967
+          },
+          {
+            "chunk_id": 49,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi",
+            "score": 0.5592256905956485
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 170.80040000018926,
+          "generation_ms": 0.0,
+          "total_ms": 171.01800000000367
+        },
+        "scores": {}
+      }
+    ],
+    "hybrid": [
+      {
+        "id": "hard-exact-tr-01",
+        "category": "exact_code_standard",
+        "language": "tr",
+        "query": "TC-610 nemli kabindeki kontrolde okumadan önce düzenekte kaç dakika bekletilmeli?",
+        "expected_doc": "TDS-TC610-CABINET-TR.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Kabul kontrolleri"
+        ],
+        "expected_facts": [
+          "25 dakika"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 47,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Kabul kontrolleri",
+            "score": 0.018032786885245903
+          },
+          {
+            "chunk_id": 48,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Dışa aktarma ve toparlanma",
+            "score": 0.01765316914708771
+          },
+          {
+            "chunk_id": 46,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği",
+            "score": 0.017491158778424117
+          },
+          {
+            "chunk_id": 44,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture > Acceptance checks",
+            "score": 0.017400752992453812
+          },
+          {
+            "chunk_id": 45,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture > Export and recovery",
+            "score": 0.016919064542015364
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 200.54509999954462,
+          "generation_ms": 0.0,
+          "total_ms": 200.8415000000241
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0
+        }
+      },
+      {
+        "id": "hard-exact-tr-02",
+        "category": "exact_code_standard",
+        "language": "tr",
+        "query": "VP-240 için temiz yağ devresinde kaçak kontrolünün fark basıncı nedir?",
+        "expected_doc": "WI-VP240-OIL-TR.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Kaçak kontrolü"
+        ],
+        "expected_facts": [
+          "1,8 bar"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 50,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > Kaçak kontrolü",
+            "score": 0.018032786885245903
+          },
+          {
+            "chunk_id": 51,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > İzleme ve kapanış",
+            "score": 0.017627567508582846
+          },
+          {
+            "chunk_id": 53,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop > Leak check",
+            "score": 0.017541562004230567
+          },
+          {
+            "chunk_id": 49,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi",
+            "score": 0.017375951405152225
+          },
+          {
+            "chunk_id": 52,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop",
+            "score": 0.016895754518705338
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 167.51990000011574,
+          "generation_ms": 0.0,
+          "total_ms": 167.74660000010044
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0
+        }
+      },
+      {
+        "id": "hard-exact-en-01",
+        "category": "exact_code_standard",
+        "language": "en",
+        "query": "What is the TC-610's maximum indication error on the dry workbench?",
+        "expected_doc": "TDS-TC610-BENCH-EN.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Acceptance checks"
+        ],
+        "expected_facts": [
+          "0.4 °C"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 44,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture > Acceptance checks",
+            "score": 0.018032786885245903
+          },
+          {
+            "chunk_id": 43,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture",
+            "score": 0.017768376520359598
+          },
+          {
+            "chunk_id": 47,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Kabul kontrolleri",
+            "score": 0.017400752992453812
+          },
+          {
+            "chunk_id": 45,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture > Export and recovery",
+            "score": 0.017375951405152225
+          },
+          {
+            "chunk_id": 46,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği",
+            "score": 0.017023959646910468
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 177.6892999996562,
+          "generation_ms": 0.0,
+          "total_ms": 177.8879000003144
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0
+        }
+      },
+      {
+        "id": "hard-exact-en-02",
+        "category": "exact_code_standard",
+        "language": "en",
+        "query": "How long does the VP-240 hold the leak-check pressure when carrying suspended solids?",
+        "expected_doc": "WI-VP240-SLURRY-EN.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Leak check"
+        ],
+        "expected_facts": [
+          "17 minutes"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 53,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop > Leak check",
+            "score": 0.018032786885245903
+          },
+          {
+            "chunk_id": 54,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop > Monitoring and closeout",
+            "score": 0.017768376520359598
+          },
+          {
+            "chunk_id": 50,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > Kaçak kontrolü",
+            "score": 0.017400752992453812
+          },
+          {
+            "chunk_id": 52,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop",
+            "score": 0.017375951405152225
+          },
+          {
+            "chunk_id": 51,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > İzleme ve kapanış",
+            "score": 0.016919064542015364
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 187.61280000035185,
+          "generation_ms": 0.0,
+          "total_ms": 187.80059999971854
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0
+        }
+      },
+      {
+        "id": "hard-semantic-tr-01",
+        "category": "semantic_paraphrase",
+        "language": "tr",
+        "query": "Rutubetli ortamda sıcaklık testi tamamlanınca çıktı hangi biçimde alınır?",
+        "expected_doc": "TDS-TC610-CABINET-TR.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Dışa aktarma ve toparlanma"
+        ],
+        "expected_facts": [
+          "JSON dosyası"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 45,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture > Export and recovery",
+            "score": 0.009016393442622951
+          },
+          {
+            "chunk_id": 13,
+            "document_id": 2,
+            "filename": "SOP-CAL-102-EN.md",
+            "page_number": null,
+            "section_title": "SOP-CAL-102 — Metrology & Calibration Control > 3. Laboratory conditions",
+            "score": 0.008870967741935484
+          },
+          {
+            "chunk_id": 48,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Dışa aktarma ve toparlanma",
+            "score": 0.00873015873015873
+          },
+          {
+            "chunk_id": 14,
+            "document_id": 2,
+            "filename": "SOP-CAL-102-EN.md",
+            "page_number": null,
+            "section_title": "SOP-CAL-102 — Metrology & Calibration Control > 4. Out-of-Tolerance (OOT) response",
+            "score": 0.00859375
+          },
+          {
+            "chunk_id": 54,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop > Monitoring and closeout",
+            "score": 0.008461538461538463
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 345.1144000000568,
+          "generation_ms": 0.0,
+          "total_ms": 345.1577999994697
+        },
+        "scores": {
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 0.3333333333333333,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0
+        }
+      },
+      {
+        "id": "hard-semantic-tr-02",
+        "category": "semantic_paraphrase",
+        "language": "tr",
+        "query": "İçinde parçacık bulunmayan yağla yapılan pompa deneyi bitince alınan örnek hangi tip kaba konur?",
+        "expected_doc": "WI-VP240-OIL-TR.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "İzleme ve kapanış"
+        ],
+        "expected_facts": [
+          "beyaz kapaklı şişe"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 51,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > İzleme ve kapanış",
+            "score": 0.01639344262295082
+          },
+          {
+            "chunk_id": 49,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi",
+            "score": 0.008870967741935484
+          },
+          {
+            "chunk_id": 50,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > Kaçak kontrolü",
+            "score": 0.00873015873015873
+          },
+          {
+            "chunk_id": 54,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop > Monitoring and closeout",
+            "score": 0.00859375
+          },
+          {
+            "chunk_id": 52,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop",
+            "score": 0.008461538461538463
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 225.48430000006192,
+          "generation_ms": 0.0,
+          "total_ms": 225.5339000003005
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0
+        }
+      },
+      {
+        "id": "hard-semantic-en-01",
+        "category": "semantic_paraphrase",
+        "language": "en",
+        "query": "How often should the temperature device capture a reading in the non-humid setup?",
+        "expected_doc": "TDS-TC610-BENCH-EN.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Export and recovery"
+        ],
+        "expected_facts": [
+          "15 seconds"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 45,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture > Export and recovery",
+            "score": 0.01639344262295082
+          },
+          {
+            "chunk_id": 44,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture > Acceptance checks",
+            "score": 0.008870967741935484
+          },
+          {
+            "chunk_id": 47,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Kabul kontrolleri",
+            "score": 0.00873015873015873
+          },
+          {
+            "chunk_id": 48,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Dışa aktarma ve toparlanma",
+            "score": 0.00859375
+          },
+          {
+            "chunk_id": 13,
+            "document_id": 2,
+            "filename": "SOP-CAL-102-EN.md",
+            "page_number": null,
+            "section_title": "SOP-CAL-102 — Metrology & Calibration Control > 3. Laboratory conditions",
+            "score": 0.008461538461538463
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 148.18819999982225,
+          "generation_ms": 0.0,
+          "total_ms": 148.23100000012346
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0
+        }
+      },
+      {
+        "id": "hard-semantic-en-02",
+        "category": "semantic_paraphrase",
+        "language": "en",
+        "query": "What container do I use to store the specimen after the pump trial with particles in the fluid?",
+        "expected_doc": "WI-VP240-SLURRY-EN.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Monitoring and closeout"
+        ],
+        "expected_facts": [
+          "black-capped bottle"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 51,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > İzleme ve kapanış",
+            "score": 0.009016393442622951
+          },
+          {
+            "chunk_id": 54,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop > Monitoring and closeout",
+            "score": 0.008870967741935484
+          },
+          {
+            "chunk_id": 53,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop > Leak check",
+            "score": 0.00873015873015873
+          },
+          {
+            "chunk_id": 25,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 3,
+            "section_title": "İşleme koşulları ve depolama",
+            "score": 0.00859375
+          },
+          {
+            "chunk_id": 52,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop",
+            "score": 0.008461538461538463
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 210.60990000023594,
+          "generation_ms": 0.0,
+          "total_ms": 210.65100000032544
+        },
+        "scores": {
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0
+        }
+      },
+      {
+        "id": "hard-cross-tr-01",
+        "category": "cross_lingual",
+        "language": "tr",
+        "query": "Nemli kabinde değil, kuru tezgâhta kontrol edilen TC-610 için ilk okumadan önce ne kadar beklenir?",
+        "expected_doc": "TDS-TC610-BENCH-EN.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Acceptance checks"
+        ],
+        "expected_facts": [
+          "12 minutes"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 47,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Kabul kontrolleri",
+            "score": 0.018032786885245903
+          },
+          {
+            "chunk_id": 44,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture > Acceptance checks",
+            "score": 0.017541562004230567
+          },
+          {
+            "chunk_id": 48,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Dışa aktarma ve toparlanma",
+            "score": 0.017512360135310955
+          },
+          {
+            "chunk_id": 46,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği",
+            "score": 0.017491158778424117
+          },
+          {
+            "chunk_id": 45,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture > Export and recovery",
+            "score": 0.016919064542015364
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 184.15400000048976,
+          "generation_ms": 0.0,
+          "total_ms": 184.35339999996359
+        },
+        "scores": {
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0
+        }
+      },
+      {
+        "id": "hard-cross-tr-02",
+        "category": "cross_lingual",
+        "language": "tr",
+        "query": "Temiz yağ devresini değil, askıda katı madde içeren devreyi soruyorum: VP-240 kaçak kontrolünde fark basıncı nedir?",
+        "expected_doc": "WI-VP240-SLURRY-EN.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Leak check"
+        ],
+        "expected_facts": [
+          "1.2 bar"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 50,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > Kaçak kontrolü",
+            "score": 0.018032786885245903
+          },
+          {
+            "chunk_id": 53,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop > Leak check",
+            "score": 0.017541562004230567
+          },
+          {
+            "chunk_id": 49,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi",
+            "score": 0.017512360135310955
+          },
+          {
+            "chunk_id": 51,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > İzleme ve kapanış",
+            "score": 0.017491158778424117
+          },
+          {
+            "chunk_id": 52,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop",
+            "score": 0.016771376409252605
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 196.51900000008027,
+          "generation_ms": 0.0,
+          "total_ms": 196.71220000054745
+        },
+        "scores": {
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 0.5,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0
+        }
+      },
+      {
+        "id": "hard-cross-en-01",
+        "category": "cross_lingual",
+        "language": "en",
+        "query": "Not on the dry workbench: what maximum indication error is permitted for the TC-610 inside the humid cabinet?",
+        "expected_doc": "TDS-TC610-CABINET-TR.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Kabul kontrolleri"
+        ],
+        "expected_facts": [
+          "0,7 °C"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 44,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture > Acceptance checks",
+            "score": 0.018032786885245903
+          },
+          {
+            "chunk_id": 43,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture",
+            "score": 0.017627567508582846
+          },
+          {
+            "chunk_id": 47,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Kabul kontrolleri",
+            "score": 0.017541562004230567
+          },
+          {
+            "chunk_id": 46,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği",
+            "score": 0.017156171185372007
+          },
+          {
+            "chunk_id": 45,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture > Export and recovery",
+            "score": 0.01711553473848556
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 346.98930000013206,
+          "generation_ms": 0.0,
+          "total_ms": 347.19659999973373
+        },
+        "scores": {
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 0.3333333333333333,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0
+        }
+      },
+      {
+        "id": "hard-cross-en-02",
+        "category": "cross_lingual",
+        "language": "en",
+        "query": "For the clean oil loop rather than the suspended-solids loop, how long is the leak-check pressure held on the VP-240?",
+        "expected_doc": "WI-VP240-OIL-TR.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Kaçak kontrolü"
+        ],
+        "expected_facts": [
+          "9 dakika"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 53,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop > Leak check",
+            "score": 0.018032786885245903
+          },
+          {
+            "chunk_id": 54,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop > Monitoring and closeout",
+            "score": 0.017627567508582846
+          },
+          {
+            "chunk_id": 50,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > Kaçak kontrolü",
+            "score": 0.017541562004230567
+          },
+          {
+            "chunk_id": 52,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop",
+            "score": 0.01724373986669069
+          },
+          {
+            "chunk_id": 51,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > İzleme ve kapanış",
+            "score": 0.0170512760804769
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 276.85330000076647,
+          "generation_ms": 0.0,
+          "total_ms": 277.10149999984424
+        },
+        "scores": {
+          "hit_at_1": 0.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 0.3333333333333333,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0
+        }
+      },
+      {
+        "id": "hard-unanswerable-tr-01",
+        "category": "unanswerable",
+        "language": "tr",
+        "query": "TC-610 nemli kabin kontrolünde kabul edilen bağıl nem aralığı yüzde kaçtır?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 47,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Kabul kontrolleri",
+            "score": 0.018032786885245903
+          },
+          {
+            "chunk_id": 46,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği",
+            "score": 0.01765316914708771
+          },
+          {
+            "chunk_id": 48,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Dışa aktarma ve toparlanma",
+            "score": 0.017627567508582846
+          },
+          {
+            "chunk_id": 44,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture > Acceptance checks",
+            "score": 0.017264344262295082
+          },
+          {
+            "chunk_id": 43,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture",
+            "score": 0.016895754518705338
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 185.12989999999263,
+          "generation_ms": 0.0,
+          "total_ms": 185.33500000012282
+        },
+        "scores": {}
+      },
+      {
+        "id": "hard-unanswerable-tr-02",
+        "category": "unanswerable",
+        "language": "tr",
+        "query": "VP-240 temiz yağ devresinde kaçak kabul sınırı dakikada kaç mililitredir?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 50,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > Kaçak kontrolü",
+            "score": 0.018032786885245903
+          },
+          {
+            "chunk_id": 51,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > İzleme ve kapanış",
+            "score": 0.017768376520359598
+          },
+          {
+            "chunk_id": 49,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi",
+            "score": 0.017512360135310955
+          },
+          {
+            "chunk_id": 53,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop > Leak check",
+            "score": 0.017264344262295082
+          },
+          {
+            "chunk_id": 54,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop > Monitoring and closeout",
+            "score": 0.016666481304357498
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 168.91130000021803,
+          "generation_ms": 0.0,
+          "total_ms": 169.09409999971103
+        },
+        "scores": {}
+      },
+      {
+        "id": "hard-unanswerable-en-01",
+        "category": "unanswerable",
+        "language": "en",
+        "query": "What binary serial baud rate must the TC-610 use to export its dry-bench readings?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 44,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture > Acceptance checks",
+            "score": 0.017913802221047066
+          },
+          {
+            "chunk_id": 45,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture > Export and recovery",
+            "score": 0.017887361184558435
+          },
+          {
+            "chunk_id": 43,
+            "document_id": 9,
+            "filename": "TDS-TC610-BENCH-EN.md",
+            "page_number": null,
+            "section_title": "TC-610 — Temperature logger, dry bench fixture",
+            "score": 0.017512360135310955
+          },
+          {
+            "chunk_id": 48,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Dışa aktarma ve toparlanma",
+            "score": 0.0170512760804769
+          },
+          {
+            "chunk_id": 47,
+            "document_id": 10,
+            "filename": "TDS-TC610-CABINET-TR.md",
+            "page_number": null,
+            "section_title": "TC-610 — Sıcaklık kaydedici, nemli kabin düzeneği > Kabul kontrolleri",
+            "score": 0.017023959646910468
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 161.1283000002004,
+          "generation_ms": 0.0,
+          "total_ms": 161.47879999971337
+        },
+        "scores": {}
+      },
+      {
+        "id": "hard-unanswerable-en-02",
+        "category": "unanswerable",
+        "language": "en",
+        "query": "What maximum particle diameter may the VP-240 carry during the suspended-solids leak check?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": null,
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 53,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop > Leak check",
+            "score": 0.018032786885245903
+          },
+          {
+            "chunk_id": 54,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop > Monitoring and closeout",
+            "score": 0.017768376520359598
+          },
+          {
+            "chunk_id": 52,
+            "document_id": 12,
+            "filename": "WI-VP240-SLURRY-EN.md",
+            "page_number": null,
+            "section_title": "VP-240 — Circulation pump, suspended-solids test loop",
+            "score": 0.017512360135310955
+          },
+          {
+            "chunk_id": 50,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi > Kaçak kontrolü",
+            "score": 0.017264344262295082
+          },
+          {
+            "chunk_id": 49,
+            "document_id": 11,
+            "filename": "WI-VP240-OIL-TR.md",
+            "page_number": null,
+            "section_title": "VP-240 — Sirkülasyon pompası, temiz yağ deney devresi",
+            "score": 0.017023959646910468
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 165.98620000058872,
+          "generation_ms": 0.0,
+          "total_ms": 166.17430000042077
+        },
+        "scores": {}
+      }
+    ]
+  }
+}

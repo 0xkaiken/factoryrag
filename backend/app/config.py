@@ -18,6 +18,8 @@ class Settings(BaseSettings):
     rrf_k: int = Field(default=60, gt=0)
     hybrid_keyword_weight: float = Field(default=0.45, ge=0)
     hybrid_vector_weight: float = Field(default=0.55, ge=0)
+    hybrid_rerank: bool = False
+    hybrid_rerank_candidates: int = Field(default=12, ge=1, le=50)
     abstention_min_vector_score: float = Field(default=0.42, ge=-1, le=1)
     abstention_min_keyword_score: float = Field(default=0.05, ge=0)
     cors_origins: list[str] = Field(default_factory=lambda: ["http://localhost:5173"])
