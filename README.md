@@ -89,6 +89,8 @@ The ingester preserves page and section boundaries and prefixes chunks with docu
 
 When a question names exact part IDs, each ID must appear in the text or section heading of a retrieved passage that meets the score threshold for the selected mode. The document title also counts if it explicitly names the document's only indexed part ID. A metadata match alone, a matching standard, or a high score on an unrelated passage is not enough. Standards-only questions keep their existing behavior. An exact ID match is necessary, but does not prove that the passage answers the question.
 
+Part IDs and flammability ratings are distinguished by nearby words in queries and source text; ambiguous codes such as `V-2` can still be misclassified without clear context.
+
 The [focused benchmark](eval/dataset-part-id-gate.json) uses the original eight documents and 16 questions (8 Turkish, 8 English; 8 answerable and 8 unanswerable). It includes near-match IDs, comparisons where only one requested ID exists, and known parts with unsupported properties. The [before](eval/results/part-id-gate/before/report.md) and [after](eval/results/part-id-gate/after/report.md) runs used the same corpus, top-k 5, `bge-m3` and `qwen2.5:3b` on CPU.
 
 | Mode | Unanswerable refusal (before → after) | False refusal on answerable questions (before → after) |

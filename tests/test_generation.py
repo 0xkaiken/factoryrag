@@ -201,7 +201,14 @@ def test_matching_standard_does_not_replace_missing_part():
     llm.generate.assert_not_called()
 
 
-def test_standalone_flammability_rating_does_not_require_another_part():
+@pytest.mark.parametrize(
+    "question",
+    [
+        "is PA66-GF30-BK rated HB or V-0?",
+        "Is PA66-GF30-BK classified as V-0 or HB?",
+    ],
+)
+def test_standalone_flammability_rating_does_not_require_another_part(question):
     service, llm = _service(
         [
             _chunk(content="PA66-GF30-BK is a glass-fiber reinforced polyamide."),
@@ -209,7 +216,7 @@ def test_standalone_flammability_rating_does_not_require_another_part():
         ],
         "UL 94 HB [2]",
     )
-    result = service.query("is PA66-GF30-BK rated HB or V-0?")
+    result = service.query(question)
     assert result.answer == "UL 94 HB [2]"
     llm.generate.assert_called_once()
 

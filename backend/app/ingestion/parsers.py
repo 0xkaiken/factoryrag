@@ -2,6 +2,7 @@ import re
 from collections.abc import Iterable
 from dataclasses import dataclass
 from io import BytesIO
+from itertools import pairwise
 from pathlib import Path
 
 from docx import Document
@@ -24,14 +25,18 @@ _PRODUCT = re.compile(
     r"(?![\w/-])",
     re.IGNORECASE,
 )
-_UL94_CLASS = r"(?:HB|V-[012]|5V[AB])(?![\w-])"
-_RATING_SEPARATOR = r"(?:\s*[,/]\s*|\s+(?:or|and|veya|ya da|ve)\s+)"
-_UL94_RATING = re.compile(
-    rf"\b(?:UL[ \t]+94|rated(?:\s+as)?|rating|flammability|sınıfı?|alevlenebilirlik)"
-    rf"(?:\s*:\s*|\s+){_UL94_CLASS}(?:{_RATING_SEPARATOR}{_UL94_CLASS})*"
-    rf"|(?<![\w/-])HB(?:{_RATING_SEPARATOR}{_UL94_CLASS})+",
-    re.IGNORECASE,
+_UL94_V_CLASSES = frozenset({"v-0", "v-1", "v-2"})
+_UL94_CLASSES = _UL94_V_CLASSES | {"hb", "5va", "5vb"}
+_RATING_CUES = frozenset(
+    {
+        "classified", "rated", "rating", "flammability", "yanıcılık",
+        "alevlenebilirlik", "sınıf", "sınıfı",
+    }
 )
+_MODEL_CUES = frozenset({"model", "models", "modeli", "modelleri"})
+_MODEL_LIST_WORDS = _UL94_V_CLASSES | {"and", "or", "ve", "veya", "ya", "da"}
+_IDENTIFIER_CLAUSE = re.compile(r"[^.!?;\r\n]+")
+_IDENTIFIER_TOKEN = re.compile(r"\w+(?:-\w+)*")
 _MD_HEADING = re.compile(r"^ {0,3}(#{1,6})[ \t]+(.+?)\s*#*\s*$")
 _MD_FENCE = re.compile(r"^ {0,3}(\x60{3,}|~{3,})(.*)$")
 _MD_TABLE_RULE = re.compile(r"\|?\s*:?-{3,}:?(?:\s*\|\s*:?-{3,}:?)*\s*\|?")
@@ -64,17 +69,44 @@ class ParsedDocument:
     segments: list[ParsedSegment]
 
 
+def _rating_positions(text: str) -> set[int]:
+    positions = set()
+    for clause in _IDENTIFIER_CLAUSE.finditer(text):
+        matches = list(_IDENTIFIER_TOKEN.finditer(clause.group()))
+        tokens = [match.group().casefold() for match in matches]
+        classes = _UL94_CLASSES.intersection(tokens)
+        for index, token in enumerate(tokens):
+            if token not in _UL94_V_CLASSES:
+                continue
+            before = tokens[max(0, index - 4) : index]
+            if any(
+                word in _MODEL_CUES and all(item in _MODEL_LIST_WORDS for item in before[i + 1 :])
+                for i, word in enumerate(before)
+            ):
+                continue
+            nearby = tokens[max(0, index - 4) : index + 5]
+            if (
+                classes - {token}
+                or _RATING_CUES.intersection(nearby)
+                or ("ul", "94") in pairwise(nearby)
+            ):
+                positions.add(clause.start() + matches[index].start())
+    return positions
+
+
 def extract_identifiers(text: str) -> tuple[list[str], list[str]]:
     normalized = text.translate(_DASHES)
     standards = [
         re.sub(r"^AS\s+", "AS", " ".join(match.group().upper().split()))
         for match in _STANDARD.finditer(normalized)
     ]
-    product_text = _STANDARD.sub(" ", _UL94_RATING.sub(" ", normalized))
+    rating_positions = _rating_positions(normalized)
+    product_text = _STANDARD.sub(lambda match: " " * len(match.group()), normalized)
     products = [
         match.group().upper()
         for match in _PRODUCT.finditer(product_text)
         if any(char.isdigit() for char in match.group())
+        and match.start() not in rating_positions
         and not re.fullmatch(r"(?:EN|TR)-\d+", match.group(), flags=re.IGNORECASE)
         and not re.fullmatch(r"D[1-8](?:-D[1-8])+", match.group(), flags=re.IGNORECASE)
     ]

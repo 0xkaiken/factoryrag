@@ -34,6 +34,9 @@ def test_ul94_classes_are_not_part_identifiers():
     [
         ("What is the pressure limit for valve model V-2?", ["V-2"], []),
         ("Compare valve models V-1 or V-2", ["V-1", "V-2"], []),
+        ("V-2", ["V-2"], []),
+        ("Is XP-100 classified as V-0 or HB?", ["XP-100"], []),
+        ("XP-100: V-0 or HB?", ["XP-100"], []),
         ("Is PA66-GF30-BK rated as V-0 or V-2?", ["PA66-GF30-BK"], []),
         ("PA66-GF30-BK alevlenebilirlik sınıfı V-0 veya V-2", ["PA66-GF30-BK"], []),
         ("UL 94 V-0 or V-2 for valve model V-2?", ["V-2"], ["UL 94 V-0"]),
@@ -41,6 +44,22 @@ def test_ul94_classes_are_not_part_identifiers():
 )
 def test_ul94_class_tokens_are_ignored_only_in_rating_context(text, products, standards):
     assert extract_identifiers(text) == (products, standards)
+
+
+def test_flammability_table_rows_do_not_add_spurious_part_codes():
+    document = parse_document(
+        "TDS-XP100-EN.md",
+        data=(
+            b"# XP-100 Resin\n\n"
+            b"| Property | Value |\n"
+            b"| --- | --- |\n"
+            b"| Flammability | V-0 |\n"
+            b"| Pressure | 4 bar |\n"
+        ),
+    )
+    assert document.product_codes == ["XP-100"]
+    assert document.segments[0].is_table
+    assert "| Flammability | V-0 |" in document.segments[0].text
 
 
 @pytest.mark.parametrize(
