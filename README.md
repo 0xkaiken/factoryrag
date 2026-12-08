@@ -78,10 +78,10 @@ A separate CPU run on the original 32 questions and eight documents used the sam
 | Metric | keyword | vector | hybrid |
 | --- | ---: | ---: | ---: |
 | Location-based citation accuracy | 0.583 | 0.792 | 0.771 |
-| Claim citation support | 0.692 | 0.625 | 0.690 |
-| Supported fact recall | 0.375 | 0.465 | 0.521 |
+| Claim citation support | 0.885 | 0.850 | 0.810 |
+| Supported fact recall | 0.479 | 0.625 | 0.618 |
 
-Keyword had the lowest supported fact recall despite a slightly higher support rate among facts it mentioned. Run `fabrikarag eval --with-llm --output-dir eval/local-results/citation-support` to reproduce the measurement without replacing the dashboard report.
+Keyword had the highest support rate among facts it mentioned but the lowest supported fact recall. Run `fabrikarag eval --with-llm --output-dir eval/local-results/citation-support` to reproduce the measurement without replacing the dashboard report.
 
 ### By category
 

@@ -78,10 +78,10 @@ Orijinal 32 soru ve sekiz dokümanla, aynı modeller kullanılarak CPU üzerinde
 | Metrik | keyword | vector | hybrid |
 | --- | ---: | ---: | ---: |
 | Konuma dayalı atıf doğruluğu | 0.583 | 0.792 | 0.771 |
-| İddia düzeyinde atıf desteği | 0.692 | 0.625 | 0.690 |
-| Destekli bilgi geri çağırma | 0.375 | 0.465 | 0.521 |
+| İddia düzeyinde atıf desteği | 0.885 | 0.850 | 0.810 |
+| Destekli bilgi geri çağırma | 0.479 | 0.625 | 0.618 |
 
-Anahtar kelime modu, yanıtta belirttiği bilgilerde biraz daha yüksek destek oranına rağmen en düşük destekli bilgi geri çağırma oranına sahipti. Panel raporunu değiştirmeden ölçümü tekrarlamak için `fabrikarag eval --with-llm --output-dir eval/local-results/citation-support` komutunu çalıştırın.
+Anahtar kelime modu, yanıtta belirttiği bilgilerde en yüksek destek oranına sahipti, ancak destekli bilgi geri çağırma oranı en düşüktü. Panel raporunu değiştirmeden ölçümü tekrarlamak için `fabrikarag eval --with-llm --output-dir eval/local-results/citation-support` komutunu çalıştırın.
 
 ### Kategori bazında
 

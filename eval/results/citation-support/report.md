@@ -1,6 +1,6 @@
 # FabrikaRAG evaluation
 
-- Timestamp (UTC): 2026-12-08T21:33:06.432000+00:00
+- Timestamp (UTC): 2026-12-08T21:48:29.595662+00:00
 - Questions: 32 • top-k chunks: 5
 - Embedding model: bge-m3
 - Chat model: qwen2.5:3b (enabled)
@@ -28,17 +28,17 @@ Generation latency includes only calls that reached the model.
 | Citation Accuracy | 0.583 | 0.792 | 0.771 |
 | Answer Fact Recall | 0.542 | 0.750 | 0.764 |
 | Citation Verified Rate | 0.667 | 0.875 | 0.875 |
-| Claim Citation Support | 0.692 | 0.625 | 0.690 |
-| Supported Fact Recall | 0.375 | 0.465 | 0.521 |
-| Retrieval MEAN (ms) | 17.25 | 157.61 | 184.21 |
-| Retrieval P50 (ms) | 17.35 | 153.87 | 176.83 |
-| Retrieval P95 (ms) | 27.35 | 186.13 | 216.88 |
-| Generation MEAN (ms) | 4643.60 | 4367.33 | 3417.05 |
-| Generation P50 (ms) | 4139.47 | 4268.62 | 3399.63 |
-| Generation P95 (ms) | 8804.59 | 5817.00 | 8045.49 |
-| Total MEAN (ms) | 3935.66 | 3979.42 | 3174.54 |
-| Total P50 (ms) | 3942.98 | 4182.46 | 2877.03 |
-| Total P95 (ms) | 7678.88 | 5936.65 | 7460.65 |
+| Claim Citation Support | 0.885 | 0.850 | 0.810 |
+| Supported Fact Recall | 0.479 | 0.625 | 0.618 |
+| Retrieval MEAN (ms) | 15.11 | 846.69 | 181.98 |
+| Retrieval P50 (ms) | 15.28 | 148.46 | 179.53 |
+| Retrieval P95 (ms) | 21.75 | 193.32 | 223.31 |
+| Generation MEAN (ms) | 5576.43 | 4295.06 | 3346.46 |
+| Generation P50 (ms) | 3904.53 | 4117.58 | 3208.95 |
+| Generation P95 (ms) | 5370.10 | 5453.59 | 7860.35 |
+| Total MEAN (ms) | 4720.58 | 4605.28 | 3110.53 |
+| Total P50 (ms) | 3701.41 | 4092.54 | 2801.14 |
+| Total P95 (ms) | 5312.01 | 7397.90 | 7317.36 |
 
 ## Exact Code Standard
 
@@ -57,17 +57,17 @@ Generation latency includes only calls that reached the model.
 | Citation Accuracy | 1.000 | 0.875 | 0.875 |
 | Answer Fact Recall | 1.000 | 1.000 | 0.938 |
 | Citation Verified Rate | 1.000 | 1.000 | 1.000 |
-| Claim Citation Support | 0.812 | 0.688 | 0.875 |
-| Supported Fact Recall | 0.812 | 0.688 | 0.812 |
-| Retrieval MEAN (ms) | 17.86 | 155.09 | 205.72 |
-| Retrieval P50 (ms) | 15.55 | 150.40 | 183.27 |
-| Retrieval P95 (ms) | 29.63 | 173.51 | 314.33 |
-| Generation MEAN (ms) | 5113.79 | 4091.82 | 3293.97 |
-| Generation P50 (ms) | 4738.17 | 4170.73 | 3489.75 |
-| Generation P95 (ms) | 8521.57 | 5258.47 | 4976.30 |
-| Total MEAN (ms) | 5132.11 | 4247.38 | 3500.16 |
-| Total P50 (ms) | 4765.29 | 4332.34 | 3763.96 |
-| Total P95 (ms) | 8535.24 | 5415.00 | 5158.24 |
+| Claim Citation Support | 1.000 | 0.875 | 0.875 |
+| Supported Fact Recall | 1.000 | 0.875 | 0.812 |
+| Retrieval MEAN (ms) | 14.29 | 2924.78 | 176.24 |
+| Retrieval P50 (ms) | 14.11 | 157.80 | 172.66 |
+| Retrieval P95 (ms) | 16.80 | 14551.98 | 207.24 |
+| Generation MEAN (ms) | 9146.50 | 4126.70 | 3202.17 |
+| Generation P50 (ms) | 3867.39 | 4158.67 | 3496.34 |
+| Generation P95 (ms) | 31772.28 | 5438.49 | 4727.88 |
+| Total MEAN (ms) | 9161.28 | 7051.93 | 3378.86 |
+| Total P50 (ms) | 3881.99 | 4303.14 | 3684.48 |
+| Total P95 (ms) | 31786.55 | 19974.09 | 4915.18 |
 
 ## Semantic Paraphrase
 
@@ -86,17 +86,17 @@ Generation latency includes only calls that reached the model.
 | Citation Accuracy | 0.500 | 0.750 | 0.688 |
 | Answer Fact Recall | 0.500 | 0.646 | 0.708 |
 | Citation Verified Rate | 0.625 | 0.875 | 0.875 |
-| Claim Citation Support | 0.500 | 0.667 | 0.571 |
-| Supported Fact Recall | 0.250 | 0.396 | 0.396 |
-| Retrieval MEAN (ms) | 20.07 | 155.19 | 183.62 |
-| Retrieval P50 (ms) | 19.53 | 156.40 | 181.74 |
-| Retrieval P95 (ms) | 24.68 | 166.76 | 202.03 |
-| Generation MEAN (ms) | 4335.24 | 4938.73 | 4997.15 |
-| Generation P50 (ms) | 4003.51 | 4451.65 | 4789.21 |
-| Generation P95 (ms) | 5569.74 | 8393.56 | 9677.06 |
-| Total MEAN (ms) | 4355.49 | 5094.13 | 5180.99 |
-| Total P50 (ms) | 4025.18 | 4614.92 | 4968.46 |
-| Total P95 (ms) | 5589.74 | 8549.96 | 9853.58 |
+| Claim Citation Support | 0.750 | 0.833 | 0.714 |
+| Supported Fact Recall | 0.375 | 0.521 | 0.521 |
+| Retrieval MEAN (ms) | 18.89 | 153.05 | 195.42 |
+| Retrieval P50 (ms) | 19.09 | 146.61 | 196.40 |
+| Retrieval P95 (ms) | 21.95 | 180.06 | 222.97 |
+| Generation MEAN (ms) | 4235.57 | 4800.35 | 4860.39 |
+| Generation P50 (ms) | 3899.61 | 4294.60 | 4708.66 |
+| Generation P95 (ms) | 5354.40 | 8050.61 | 9195.46 |
+| Total MEAN (ms) | 4254.65 | 4953.64 | 5056.04 |
+| Total P50 (ms) | 3915.53 | 4470.51 | 4915.03 |
+| Total P95 (ms) | 5375.38 | 8193.45 | 9367.60 |
 
 ## Cross Lingual
 
@@ -115,17 +115,17 @@ Generation latency includes only calls that reached the model.
 | Citation Accuracy | 0.250 | 0.750 | 0.750 |
 | Answer Fact Recall | 0.125 | 0.604 | 0.646 |
 | Citation Verified Rate | 0.375 | 0.750 | 0.750 |
-| Claim Citation Support | 0.500 | 0.500 | 0.583 |
-| Supported Fact Recall | 0.062 | 0.312 | 0.354 |
-| Retrieval MEAN (ms) | 16.99 | 171.63 | 182.21 |
-| Retrieval P50 (ms) | 17.79 | 166.45 | 180.22 |
-| Retrieval P95 (ms) | 20.03 | 200.54 | 213.08 |
-| Generation MEAN (ms) | 5036.22 | 4377.77 | 1811.45 |
-| Generation P50 (ms) | 4243.91 | 4268.62 | 1472.15 |
-| Generation P95 (ms) | 9652.43 | 5772.40 | 3410.21 |
-| Total MEAN (ms) | 4423.81 | 4549.60 | 1993.85 |
-| Total P50 (ms) | 3819.20 | 4433.65 | 1652.54 |
-| Total P95 (ms) | 9343.24 | 5973.15 | 3591.77 |
+| Claim Citation Support | 0.500 | 0.833 | 0.833 |
+| Supported Fact Recall | 0.062 | 0.479 | 0.521 |
+| Retrieval MEAN (ms) | 17.55 | 160.94 | 180.52 |
+| Retrieval P50 (ms) | 18.01 | 155.16 | 177.62 |
+| Retrieval P95 (ms) | 21.13 | 184.67 | 208.99 |
+| Generation MEAN (ms) | 4143.10 | 4271.40 | 1808.22 |
+| Generation P50 (ms) | 4474.12 | 4225.04 | 1594.20 |
+| Generation P95 (ms) | 5011.00 | 5332.08 | 3287.17 |
+| Total MEAN (ms) | 3642.89 | 4432.52 | 1988.92 |
+| Total P50 (ms) | 3926.76 | 4384.67 | 1786.81 |
+| Total P95 (ms) | 5026.27 | 5497.72 | 3466.10 |
 
 ## Unanswerable
 
@@ -146,12 +146,12 @@ Generation latency includes only calls that reached the model.
 | Citation Verified Rate | — | — | — |
 | Claim Citation Support | — | — | — |
 | Supported Fact Recall | — | — | — |
-| Retrieval MEAN (ms) | 14.06 | 148.50 | 165.29 |
-| Retrieval P50 (ms) | 12.77 | 148.93 | 168.37 |
-| Retrieval P95 (ms) | 24.48 | 169.73 | 187.44 |
-| Generation MEAN (ms) | 3632.88 | 3754.64 | 3714.22 |
-| Generation P50 (ms) | 3437.55 | 3786.29 | 3785.99 |
-| Generation P95 (ms) | 4645.26 | 4641.74 | 4611.14 |
-| Total MEAN (ms) | 1831.22 | 2026.58 | 2023.15 |
-| Total P50 (ms) | 1457.82 | 1550.03 | 1464.03 |
-| Total P95 (ms) | 4471.42 | 4742.19 | 4660.32 |
+| Retrieval MEAN (ms) | 9.70 | 148.00 | 175.76 |
+| Retrieval P50 (ms) | 10.06 | 144.13 | 170.66 |
+| Retrieval P95 (ms) | 11.14 | 166.80 | 227.07 |
+| Generation MEAN (ms) | 3626.31 | 3668.53 | 3683.66 |
+| Generation P50 (ms) | 3470.18 | 3594.59 | 3864.71 |
+| Generation P95 (ms) | 4482.66 | 4593.27 | 4637.16 |
+| Total MEAN (ms) | 1823.50 | 1983.04 | 2018.30 |
+| Total P50 (ms) | 1501.46 | 1558.52 | 1369.77 |
+| Total P95 (ms) | 4356.94 | 4640.93 | 4738.98 |
