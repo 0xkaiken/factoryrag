@@ -273,6 +273,10 @@ class RAGService:
                 codes, _ = extract_identifiers(
                     f"{chunk.section_title or ''}\n{chunk.content}"
                 )
+                if len(chunk.product_codes) == 1:
+                    title_codes, _ = extract_identifiers(chunk.title)
+                    if title_codes == chunk.product_codes:
+                        codes.extend(title_codes)
                 passage_products.update(codes)
                 if qualifies:
                     qualified_products.update(codes)

@@ -87,7 +87,7 @@ flowchart TD
 
 ### Tam parça kodlarında yanıtlamama
 
-Soru tam parça kodları içeriyorsa her kod, seçilen arama modunun puan eşiğini geçen bir parçanın metninde veya bölüm başlığında bulunmalıdır. Kodun belge üst verisinde yer alması, bir standardın eşleşmesi veya ilgisiz bir parçanın yüksek puan alması yeterli değildir. Yalnızca standart içeren soruların davranışı değişmez. Tam kod eşleşmesi gereklidir, ancak bulunan parçanın soruyu yanıtladığını kanıtlamaz.
+Soru tam parça kodları içeriyorsa her kod, seçilen arama modunun puan eşiğini geçen bir parçanın metninde veya bölüm başlığında bulunmalıdır. Belge başlığı da belgenin dizine eklenmiş tek parça kodunu açıkça içeriyorsa kanıt sayılır. Yalnızca üst verinin veya bir standardın eşleşmesi ya da ilgisiz bir parçanın yüksek puan alması yeterli değildir. Yalnızca standart içeren soruların davranışı değişmez. Tam kod eşleşmesi gereklidir, ancak bulunan parçanın soruyu yanıtladığını kanıtlamaz.
 
 [Odaklı değerlendirme](eval/dataset-part-id-gate.json) ilk sekiz dokümanı ve 16 soruyu kullanır (8 Türkçe, 8 İngilizce; 8 yanıtlanabilir, 8 yanıtlanamaz). Benzer kodları, istenen kodlardan yalnızca birinin belgelerde bulunduğu karşılaştırmaları ve bilinen parçaların belgelenmemiş özelliklerini kapsar. [Değişiklik öncesi](eval/results/part-id-gate/before/report.md) ve [sonrası](eval/results/part-id-gate/after/report.md) ölçümlerde aynı dokümanlar, top-k 5, CPU üzerinde `bge-m3` ve `qwen2.5:3b` kullanıldı.
 

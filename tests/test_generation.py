@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 from unittest.mock import Mock
 
 import httpx
@@ -7,6 +8,7 @@ import pytest
 from backend.app.config import Settings
 from backend.app.generation.llm import LLMError, LLMProvider, OllamaLLMProvider
 from backend.app.generation.rag import RAGService, detect_query_language
+from backend.app.ingestion.parsers import parse_document
 from backend.app.retrieval.engine import (
     RetrievalEngine,
     RetrievalFilter,
@@ -132,6 +134,11 @@ def test_unknown_explicit_codes_abstain_before_generation_despite_high_scores(co
             "What is the limit for EPX-999?",
             False,
         ),
+        (
+            _chunk(title="EPX-999", product_codes=["EPX-420", "EPX-999"]),
+            "What is the limit for EPX-999?",
+            False,
+        ),
     ],
 )
 def test_part_codes_need_passage_evidence_but_standards_can_use_metadata(
@@ -142,6 +149,29 @@ def test_part_codes_need_passage_evidence_but_standards_can_use_metadata(
     assert result.citation_verified is accepted
     assert result.abstention_reason == (None if accepted else "unknown_code_or_standard")
     assert llm.generate.call_count == int(accepted)
+
+
+def test_single_epoxy_specification_passage_can_use_the_single_part_title():
+    corpus = Path(__file__).resolve().parents[1] / "data" / "documents"
+    document = parse_document(corpus / "TDS-EPX420-EN.pdf")
+    segment = next(s for s in document.segments if "28.5 MPa" in s.text)
+    assert "EPX-420" not in segment.text
+    service, llm = _service(
+        [_chunk(
+            title=document.title,
+            section_title=segment.section_title,
+            content=segment.text,
+            product_codes=document.product_codes,
+        )],
+        "28.5 MPa [1]",
+    )
+    result = service.query(
+        "What lap shear strength does EPX-420 report under ASTM D1002?",
+        RetrievalMode.KEYWORD,
+        top_k=1,
+    )
+    assert result.answer == "28.5 MPa [1]"
+    llm.generate.assert_called_once()
 
 
 @pytest.mark.parametrize(
