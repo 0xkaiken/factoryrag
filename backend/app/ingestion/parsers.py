@@ -24,7 +24,14 @@ _PRODUCT = re.compile(
     r"(?![\w/-])",
     re.IGNORECASE,
 )
-_UL94_V_CLASS = re.compile(r"V-[012]", re.IGNORECASE)
+_UL94_CLASS = r"(?:HB|V-[012]|5V[AB])(?![\w-])"
+_RATING_SEPARATOR = r"(?:\s*[,/]\s*|\s+(?:or|and|veya|ya da|ve)\s+)"
+_UL94_RATING = re.compile(
+    rf"\b(?:UL[ \t]+94|rated(?:\s+as)?|rating|flammability|sınıfı?|alevlenebilirlik)"
+    rf"(?:\s*:\s*|\s+){_UL94_CLASS}(?:{_RATING_SEPARATOR}{_UL94_CLASS})*"
+    rf"|(?<![\w/-])HB(?:{_RATING_SEPARATOR}{_UL94_CLASS})+",
+    re.IGNORECASE,
+)
 _MD_HEADING = re.compile(r"^ {0,3}(#{1,6})[ \t]+(.+?)\s*#*\s*$")
 _MD_FENCE = re.compile(r"^ {0,3}(\x60{3,}|~{3,})(.*)$")
 _MD_TABLE_RULE = re.compile(r"\|?\s*:?-{3,}:?(?:\s*\|\s*:?-{3,}:?)*\s*\|?")
@@ -63,11 +70,11 @@ def extract_identifiers(text: str) -> tuple[list[str], list[str]]:
         re.sub(r"^AS\s+", "AS", " ".join(match.group().upper().split()))
         for match in _STANDARD.finditer(normalized)
     ]
+    product_text = _STANDARD.sub(" ", _UL94_RATING.sub(" ", normalized))
     products = [
         match.group().upper()
-        for match in _PRODUCT.finditer(_STANDARD.sub(" ", normalized))
+        for match in _PRODUCT.finditer(product_text)
         if any(char.isdigit() for char in match.group())
-        and not _UL94_V_CLASS.fullmatch(match.group())
         and not re.fullmatch(r"(?:EN|TR)-\d+", match.group(), flags=re.IGNORECASE)
         and not re.fullmatch(r"D[1-8](?:-D[1-8])+", match.group(), flags=re.IGNORECASE)
     ]

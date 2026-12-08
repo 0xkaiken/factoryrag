@@ -30,6 +30,20 @@ def test_ul94_classes_are_not_part_identifiers():
 
 
 @pytest.mark.parametrize(
+    ("text", "products", "standards"),
+    [
+        ("What is the pressure limit for valve model V-2?", ["V-2"], []),
+        ("Compare valve models V-1 or V-2", ["V-1", "V-2"], []),
+        ("Is PA66-GF30-BK rated as V-0 or V-2?", ["PA66-GF30-BK"], []),
+        ("PA66-GF30-BK alevlenebilirlik sınıfı V-0 veya V-2", ["PA66-GF30-BK"], []),
+        ("UL 94 V-0 or V-2 for valve model V-2?", ["V-2"], ["UL 94 V-0"]),
+    ],
+)
+def test_ul94_class_tokens_are_ignored_only_in_rating_context(text, products, standards):
+    assert extract_identifiers(text) == (products, standards)
+
+
+@pytest.mark.parametrize(
     ("filename", "language", "doc_type", "pages", "code", "standards"),
     [
         ("TDS-EPX420-EN.pdf", "en", "tds", 3, "EPX-420", {"ASTM D1002"}),
