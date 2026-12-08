@@ -11,6 +11,7 @@ from backend.app.ingestion.chunker import chunk_document
 from backend.app.ingestion.parsers import (
     SUPPORTED_FORMATS,
     ParsedDocument,
+    PdfOcrLimitError,
     parse_document,
 )
 
@@ -21,6 +22,12 @@ class IngestResult:
     filename: str
     chunk_count: int
     skipped: bool
+
+
+@dataclass(frozen=True, slots=True)
+class IngestFailure:
+    filename: str
+    error: str
 
 
 def ingest_file(
@@ -128,10 +135,14 @@ def ingest_directory(
     force: bool = False,
     *,
     settings: Settings | None = None,
-) -> list[IngestResult]:
+) -> list[IngestResult | IngestFailure]:
     settings = settings or Settings()
-    return [
-        ingest_file(path, conn, embedder, force, settings=settings)
-        for path in sorted(Path(dir_path).iterdir())
-        if path.is_file() and path.suffix.lower() in SUPPORTED_FORMATS
-    ]
+    results: list[IngestResult | IngestFailure] = []
+    for path in sorted(Path(dir_path).iterdir()):
+        if not path.is_file() or path.suffix.lower() not in SUPPORTED_FORMATS:
+            continue
+        try:
+            results.append(ingest_file(path, conn, embedder, force, settings=settings))
+        except PdfOcrLimitError as error:
+            results.append(IngestFailure(path.name, str(error)))
+    return results

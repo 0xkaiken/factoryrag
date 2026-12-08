@@ -16,6 +16,7 @@ from backend.app.api.schemas import (
     CompareRequest,
     DocumentResponse,
     HealthResponse,
+    IngestFailureResponse,
     IngestResponse,
     QueryRequest,
     ReindexResponse,
@@ -26,7 +27,12 @@ from backend.app.ingestion.parsers import (
     PdfOcrLimitError,
     parse_document,
 )
-from backend.app.ingestion.pipeline import IngestResult, ingest_directory, ingest_file
+from backend.app.ingestion.pipeline import (
+    IngestFailure,
+    IngestResult,
+    ingest_directory,
+    ingest_file,
+)
 from backend.app.retrieval.engine import RetrievalEngine
 
 router = APIRouter(prefix="/api")
@@ -180,18 +186,25 @@ def upload(file: UploadFile, request: Request) -> IngestResponse:
 def reindex(request: Request) -> ReindexResponse:
     state = request.app.state
     results: dict[int, IngestResult] = {}
+    failures = []
     with state.pool.connection() as conn:
         for folder in (state.data_dir / "documents", state.data_dir / "uploads"):
             if folder.is_dir():
                 for result in ingest_directory(
                     folder, conn, state.embedder, force=True, settings=state.settings
                 ):
-                    results[result.document_id] = result
+                    if isinstance(result, IngestFailure):
+                        failures.append(
+                            IngestFailureResponse.model_validate(result, from_attributes=True)
+                        )
+                    else:
+                        results[result.document_id] = result
     return ReindexResponse(
         documents=[
             IngestResponse.model_validate(result, from_attributes=True)
             for result in results.values()
-        ]
+        ],
+        failures=failures,
     )
 
 

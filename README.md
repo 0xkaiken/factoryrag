@@ -127,7 +127,7 @@ npm run dev
 
 OCR is off by default. With `PDF_OCR=true`, ingestion uses local Tesseract (`tur+eng`) only on PDF pages with no extractable text. OCR chunks keep the original one-based PDF page numbers, even when blank pages are skipped. Pages with a text layer are not reprocessed, and OCR does not reconstruct headings or tables.
 
-Each document has a budget of 8 OCR page attempts by default (including blank pages). Set `PDF_OCR_MAX_PAGES` to change it. A PDF that exceeds the budget is rejected rather than partially indexed; split larger scans or increase the limit.
+Each document has a budget of 8 OCR page attempts by default (including blank pages). Set `PDF_OCR_MAX_PAGES` to change it. Uploads that exceed the limit are rejected, and batch reindexing reports the affected filenames and continues without partially indexing them. Split larger scans or increase the limit.
 
 - **Docker Compose:** Set `PDF_OCR=true` in `.env`, then run `docker compose up -d --build backend`. This also installs Tesseract and both language packs in the image.
 - **Local Python:** Install Tesseract on your `PATH` with the Turkish (`tur`) and English (`eng`) language data, run `python -m pip install -e '.[ocr]'`, and set `PDF_OCR=true` in `.env`. On Debian/Ubuntu, the packages are `tesseract-ocr tesseract-ocr-tur tesseract-ocr-eng`.

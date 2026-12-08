@@ -55,5 +55,11 @@ class IngestResponse(BaseModel):
     skipped: bool
 
 
+class IngestFailureResponse(BaseModel):
+    filename: str
+    error: str
+
+
 class ReindexResponse(BaseModel):
     documents: list[IngestResponse]
+    failures: list[IngestFailureResponse]
