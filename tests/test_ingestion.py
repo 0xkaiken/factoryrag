@@ -12,9 +12,21 @@ from backend.app.embeddings.provider import (
     OllamaEmbeddingProvider,
 )
 from backend.app.ingestion.chunker import chunk_document
-from backend.app.ingestion.parsers import ParsedDocument, ParsedSegment, parse_document
+from backend.app.ingestion.parsers import (
+    ParsedDocument,
+    ParsedSegment,
+    extract_identifiers,
+    parse_document,
+)
 
 CORPUS = Path(__file__).resolve().parents[1] / "data" / "documents"
+
+
+def test_ul94_classes_are_not_part_identifiers():
+    assert extract_identifiers("PA66-GF30-BK: HB, v‑0, V-1, V-2, V-20, or UL 94 V-0?") == (
+        ["PA66-GF30-BK", "V-20"],
+        ["UL 94 V-0"],
+    )
 
 
 @pytest.mark.parametrize(

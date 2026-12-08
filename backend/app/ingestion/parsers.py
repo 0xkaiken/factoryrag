@@ -24,6 +24,7 @@ _PRODUCT = re.compile(
     r"(?![\w/-])",
     re.IGNORECASE,
 )
+_UL94_V_CLASS = re.compile(r"V-[012]", re.IGNORECASE)
 _MD_HEADING = re.compile(r"^ {0,3}(#{1,6})[ \t]+(.+?)\s*#*\s*$")
 _MD_FENCE = re.compile(r"^ {0,3}(\x60{3,}|~{3,})(.*)$")
 _MD_TABLE_RULE = re.compile(r"\|?\s*:?-{3,}:?(?:\s*\|\s*:?-{3,}:?)*\s*\|?")
@@ -66,6 +67,7 @@ def extract_identifiers(text: str) -> tuple[list[str], list[str]]:
         match.group().upper()
         for match in _PRODUCT.finditer(_STANDARD.sub(" ", normalized))
         if any(char.isdigit() for char in match.group())
+        and not _UL94_V_CLASS.fullmatch(match.group())
         and not re.fullmatch(r"(?:EN|TR)-\d+", match.group(), flags=re.IGNORECASE)
         and not re.fullmatch(r"D[1-8](?:-D[1-8])+", match.group(), flags=re.IGNORECASE)
     ]
