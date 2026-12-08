@@ -273,6 +273,11 @@ def test_abbreviations_do_not_break_cited_numeric_qualifiers(abbreviation):
     ]
 
 
+def test_sentence_ending_in_abbreviation_does_not_inherit_next_numeric_claim_citation():
+    claims = _cited_clauses("+300 °C is the max. 2 hours is the hold time [2].")
+    assert claims == [(" 2 hours is the hold time", [2])]
+
+
 def test_fact_citations_do_not_share_markers_across_distinct_claims():
     question = next(item for item in load_dataset() if item.id == "cross-tr-01")
     fact, *remaining = question.expected_facts

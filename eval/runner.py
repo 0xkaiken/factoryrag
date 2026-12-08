@@ -182,9 +182,9 @@ def citation_accuracy(
 
 _CITATION_GROUP = re.compile(r"(?:\[-?\d+\][ \t]*)+")
 _CITATION_INDEX = re.compile(r"\[(-?\d+)\]")
-_CLAUSE_END = re.compile(
-    r"[;\r\n]|[!?](?=\s|$)|"
-    r"(?:(?<!\bmaks)(?<!\bmax)(?<!\bmin)\.|\.(?![ \t]+[+-]?\d))(?=\s|$)",
+_CLAUSE_END = re.compile(r"[;\r\n]|[.!?](?=\s|$)")
+_PARENTHETICAL_LIMIT = re.compile(
+    r"\([ \t]*(?:maks|max|min)(?P<period>\.)[ \t]+[+-]?\d[^()\r\n]*\)",
     re.IGNORECASE,
 )
 
@@ -196,6 +196,20 @@ class FactCitation(TypedDict):
     supporting_indices: list[int]
 
 
+def _split_clauses(text: str) -> list[str]:
+    qualifier_periods = {
+        match.start("period") for match in _PARENTHETICAL_LIMIT.finditer(text)
+    }
+    clauses = []
+    start = 0
+    for boundary in _CLAUSE_END.finditer(text):
+        if boundary.start() not in qualifier_periods:
+            clauses.append(text[start : boundary.start()])
+            start = boundary.end()
+    clauses.append(text[start:])
+    return clauses
+
+
 def _cited_clauses(answer: str) -> list[tuple[str, list[int]]]:
     clauses = []
     start = 0
@@ -204,10 +218,10 @@ def _cited_clauses(answer: str) -> list[tuple[str, list[int]]]:
         line_start = answer.rfind("\n", 0, group.start()) + 1
         if not answer[line_start : group.start()].strip():
             next_group = groups[position + 1].start() if position + 1 < len(groups) else len(answer)
-            clause = _CLAUSE_END.split(answer[group.end() : next_group], maxsplit=1)[0]
+            clause = _split_clauses(answer[group.end() : next_group])[0]
         else:
             prefix = answer[start : group.start()].rstrip(" \t.!?;")
-            clause = _CLAUSE_END.split(prefix)[-1]
+            clause = _split_clauses(prefix)[-1]
         indices = [int(index) for index in _CITATION_INDEX.findall(group[0])]
         clauses.append((clause, indices))
         start = group.end()
