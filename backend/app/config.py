@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     embedding_dim: int = Field(default=1024, gt=0, le=2000)
     chunk_size: int = Field(default=700, gt=0)
     chunk_overlap: int = Field(default=120, ge=0)
+    pdf_ocr: bool = False
     retrieval_top_k: int = Field(default=5, gt=0)
     rrf_k: int = Field(default=60, gt=0)
     hybrid_keyword_weight: float = Field(default=0.45, ge=0)

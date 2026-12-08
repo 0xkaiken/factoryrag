@@ -123,6 +123,15 @@ npm ci
 npm run dev
 ```
 
+### Optional OCR for scanned PDFs
+
+OCR is off by default. With `PDF_OCR=true`, ingestion uses local Tesseract (`tur+eng`) only on PDF pages with no extractable text. OCR chunks keep the original one-based PDF page numbers, even when blank pages are skipped. Pages with a text layer are not reprocessed, and OCR does not reconstruct headings or tables.
+
+- **Docker Compose:** Set `PDF_OCR=true` in `.env`, then run `docker compose up -d --build backend`. This also installs Tesseract and both language packs in the image.
+- **Local Python:** Install Tesseract on your `PATH` with the Turkish (`tur`) and English (`eng`) language data, run `python -m pip install -e '.[ocr]'`, and set `PDF_OCR=true` in `.env`. On Debian/Ubuntu, the packages are `tesseract-ocr tesseract-ocr-tur tesseract-ocr-eng`.
+
+Force reindexing of existing documents after enabling OCR (`fabrikarag ingest --force` for the corpus, or use the API reindex endpoint for uploads). To check real OCR with the scanned bilingual fixture, set `RUN_PDF_OCR_TEST=1` and run `python -m pytest tests/test_ingestion.py -k real_tesseract` in an environment with the OCR and dev extras installed. Normal tests do not require Tesseract.
+
 ### CLI
 
 ```sh

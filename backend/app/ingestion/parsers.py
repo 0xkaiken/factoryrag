@@ -8,6 +8,8 @@ from docx import Document
 from docx.table import Table
 from pypdf import PdfReader
 
+from backend.app.ingestion.ocr import ocr_pdf_page
+
 SUPPORTED_FORMATS = frozenset({".pdf", ".docx", ".md"})
 
 _DASHES = str.maketrans({"‐": "-", "‑": "-", "–": "-", "−": "-"})
@@ -122,7 +124,9 @@ def _paragraph(block: Iterable[str]) -> str:
     return "\n".join(line.rstrip() for line in block).strip()
 
 
-def _pdf(path: Path, data: bytes) -> tuple[str, int, list[ParsedSegment]]:
+def _pdf(
+    path: Path, data: bytes, *, ocr: bool
+) -> tuple[str, int, list[ParsedSegment]]:
     reader = PdfReader(BytesIO(data))
     title = reader.metadata.title if reader.metadata else None
     if not title or title.strip().lower() in {"untitled", "anonymous"}:
@@ -130,8 +134,13 @@ def _pdf(path: Path, data: bytes) -> tuple[str, int, list[ParsedSegment]]:
     segments = []
     section = None
     for page_number, page in enumerate(reader.pages, start=1):
+        extracted_text = page.extract_text() or ""
+        if ocr and not extracted_text.strip():
+            if text := ocr_pdf_page(data, page_number - 1).strip():
+                segments.append(ParsedSegment(text, page_number))
+            continue
         block = []
-        for raw_line in (page.extract_text() or "").splitlines():
+        for raw_line in extracted_text.splitlines():
             line = raw_line.strip()
             if _PDF_PAGE.fullmatch(line) or line.startswith("FabrikaRAG | "):
                 continue
@@ -245,15 +254,20 @@ def _markdown(path: Path, data: bytes) -> tuple[str, None, list[ParsedSegment]]:
     return title or (headings[0][1] if headings else path.stem), None, segments
 
 
-def parse_document(path: str | Path, *, data: bytes | None = None) -> ParsedDocument:
+def parse_document(
+    path: str | Path, *, data: bytes | None = None, pdf_ocr: bool = False
+) -> ParsedDocument:
     path = Path(path)
     suffix = path.suffix.lower()
-    parsers = {".pdf": _pdf, ".docx": _docx, ".md": _markdown}
-    if suffix not in parsers:
+    if suffix not in SUPPORTED_FORMATS:
         raise ValueError(f"Unsupported file format: {suffix or '(none)'}")
-    title, page_count, segments = parsers[suffix](
-        path, path.read_bytes() if data is None else data
-    )
+    data = path.read_bytes() if data is None else data
+    if suffix == ".pdf":
+        title, page_count, segments = _pdf(path, data, ocr=pdf_ocr)
+    elif suffix == ".docx":
+        title, page_count, segments = _docx(path, data)
+    else:
+        title, page_count, segments = _markdown(path, data)
     headings = dict.fromkeys(
         segment.section_title for segment in segments if segment.section_title
     )

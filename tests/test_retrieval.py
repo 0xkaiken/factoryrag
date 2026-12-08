@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+from unittest.mock import Mock
 from uuid import uuid4
 
 import psycopg
@@ -11,6 +12,7 @@ from backend.app.config import Settings
 from backend.app.db.connection import create_pool
 from backend.app.db.schema import init_db
 from backend.app.embeddings.provider import HashEmbeddingProvider
+from backend.app.ingestion import parsers
 from backend.app.ingestion.pipeline import ingest_directory, ingest_file
 from backend.app.retrieval.engine import (
     RetrievalEngine,
@@ -124,6 +126,26 @@ def database():
             admin.execute(
                 sql.SQL("DROP SCHEMA {} CASCADE").format(sql.Identifier(schema))
             )
+
+
+def test_ingestion_indexes_ocr_chunks_on_their_original_pages(database, monkeypatch):
+    conn, settings = database
+    monkeypatch.setenv("PDF_OCR", "true")
+    settings = Settings(database_url=settings.database_url, embedding_dim=settings.embedding_dim)
+    engine = Mock(side_effect=["Ölçüm sıcaklığı 23 derece.", "", "Pressure: 120 kPa."])
+    monkeypatch.setattr(parsers, "ocr_pdf_page", engine)
+    path = Path(__file__).with_name("fixtures") / "bilingual-scan.pdf"
+    result = ingest_file(path, conn, HashEmbeddingProvider(settings.embedding_dim), settings=settings)
+    assert result.chunk_count == 3
+    rows = conn.execute(
+        "SELECT page_number, content FROM chunks WHERE document_id = %s ORDER BY chunk_index",
+        (result.document_id,),
+    ).fetchall()
+    assert rows == [
+        (1, "This page uses embedded text."),
+        (2, "Ölçüm sıcaklığı 23 derece."),
+        (4, "Pressure: 120 kPa."),
+    ]
 
 
 def test_pgvector_ingestion_exact_keyword_vector_hybrid_and_filters(database, tmp_path):

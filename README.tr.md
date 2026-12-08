@@ -123,6 +123,15 @@ npm ci
 npm run dev
 ```
 
+### Taranmış PDF'ler için isteğe bağlı OCR
+
+OCR varsayılan olarak kapalıdır. `PDF_OCR=true` ile indeksleme, yalnızca çıkarılabilir metin içermeyen PDF sayfalarında yerel Tesseract'ı (`tur+eng`) kullanır. Boş sayfalar atlansa da OCR parçaları, PDF'deki 1'den başlayan özgün sayfa numaralarını korur. Metin katmanı olan sayfalar yeniden işlenmez; OCR başlık veya tablo yapısını yeniden oluşturmaz.
+
+- **Docker Compose:** `.env` dosyasında `PDF_OCR=true` ayarlayıp `docker compose up -d --build backend` çalıştırın. Böylece Tesseract ve iki dil paketi imaja da kurulur.
+- **Yerel Python:** Tesseract'ı Türkçe (`tur`) ve İngilizce (`eng`) dil verileriyle birlikte kurup `PATH` üzerinden erişilebilir yapın. `python -m pip install -e '.[ocr]'` çalıştırın ve `.env` dosyasında `PDF_OCR=true` ayarlayın. Debian/Ubuntu paketleri: `tesseract-ocr tesseract-ocr-tur tesseract-ocr-eng`.
+
+OCR'ı etkinleştirdikten sonra mevcut belgeleri yeniden indeksleyin (örnek belge kümesi için `fabrikarag ingest --force`, yüklenen belgeler için API'nin yeniden indeksleme uç noktası). İki dilli taranmış örnekle gerçek OCR'ı doğrulamak için OCR ve geliştirme ek bağımlılıklarının kurulu olduğu bir ortamda `RUN_PDF_OCR_TEST=1` ayarlayıp `python -m pytest tests/test_ingestion.py -k real_tesseract` çalıştırın. Normal testler Tesseract gerektirmez.
+
 ### Komut satırı
 
 ```sh

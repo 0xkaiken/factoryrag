@@ -51,7 +51,7 @@ def ingest_file(
                 duplicate[0], duplicate[1], cursor.fetchone()[0], skipped=True
             )
 
-        document = parse_document(path, data=data)
+        document = parse_document(path, data=data, pdf_ocr=settings.pdf_ocr)
         chunks = chunk_document(document, settings.chunk_size, settings.chunk_overlap)
         if not chunks:
             raise ValueError(f"No extractable content in {path.name}")
