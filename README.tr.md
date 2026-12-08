@@ -72,6 +72,7 @@ Konum doğruluğu, alıntı ilgili bilgiyi içermese bile doğru sayfaya yapıla
 - **Destekli bilgi geri çağırma:** hem yanıtta geçen hem de atıfla desteklenen referans bilgilerin tüm referans bilgilere oranı. Ortalama, yanıtlanabilir tüm sorular üzerinden alınır; eksik bilgiler ve yanlış retler puanı düşürür.
 
 Soru bazındaki JSON, her bilgi için `supported`, `unsupported` veya `not_found` durumunu, ilgili atıf numaralarını ve bunlardan destek sağlayanları kaydeder. Bu ölçüm, Türkçe ve İngilizce için elle tanımlanmış eşdeğer yanıt ifadeleriyle yapılan bir metin eşleştirmesidir; mantıksal çıkarımı veya etiketlenmemiş iddiaları denetlemez.
+Puanlayıcı, atıf işaretlerini iddialara bağlamak için cümleleri ve yan cümleleri sezgisel kurallarla ayırır.
 
 Orijinal 32 soru ve sekiz dokümanla, aynı modeller kullanılarak CPU üzerinde ilk beş parça için ayrı bir ölçüm yapıldı. [Tam rapor](eval/results/citation-support/report.md) ve [soru bazında JSON](eval/results/citation-support/latest.json).
 

@@ -265,12 +265,19 @@ def test_fact_citations_require_local_markers_and_fact_in_correct_full_chunk(
     ]
 
 
-@pytest.mark.parametrize("abbreviation", ["maks.", "max.", "min."])
-def test_abbreviations_do_not_break_cited_numeric_qualifiers(abbreviation):
-    claim = f"+300 °C ({abbreviation} 2 saat)"
-    assert _cited_clauses(f"Unrelated claim. {claim} [2]") == [
-        (f" {claim}", [2])
-    ]
+@pytest.mark.parametrize(
+    ("answer", "claim"),
+    [
+        ("+300 °C (maks. 2 saat) [2]", "+300 °C (maks. 2 saat)"),
+        ("+300 °C (max. 2 hours) [2]", "+300 °C (max. 2 hours)"),
+        ("+300 °C (min. 2 hours) [2]", "+300 °C (min. 2 hours)"),
+        ("+300 °C (maks. 2 saat [2])", "+300 °C (maks. 2 saat"),
+        ("+300 °C, maks. 2 saat [2]", "+300 °C, maks. 2 saat"),
+        ("Unrelated claim. Temperature is +300 °C [2]", " Temperature is +300 °C"),
+    ],
+)
+def test_abbreviations_do_not_break_cited_numeric_qualifiers(answer, claim):
+    assert _cited_clauses(answer) == [(claim, [2])]
 
 
 def test_sentence_ending_in_abbreviation_does_not_inherit_next_numeric_claim_citation():

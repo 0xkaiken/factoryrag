@@ -72,6 +72,7 @@ Location accuracy can give full credit to a citation on the right page even when
 - **Supported fact recall:** the share of all gold facts both mentioned and supported, averaged over all answerable questions. Omissions and false refusals count against it.
 
 The per-question JSON records each fact as `supported`, `unsupported`, or `not_found`, with the local marker indices and the subset that supported it. This is a lexical check with curated Turkish/English answer aliases, not an entailment judge or a check of claims outside the annotated facts.
+The scorer uses a sentence and clause splitting heuristic to attach markers to claims.
 
 A separate CPU run on the original 32 questions and eight documents used the same models and top-k 5. See the [report](eval/results/citation-support/report.md) and [per-question JSON](eval/results/citation-support/latest.json).
 
