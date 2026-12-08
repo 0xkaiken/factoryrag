@@ -199,9 +199,15 @@ class FactCitation(TypedDict):
 def _cited_clauses(answer: str) -> list[tuple[str, list[int]]]:
     clauses = []
     start = 0
-    for group in _CITATION_GROUP.finditer(answer):
-        prefix = answer[start : group.start()].rstrip(" \t.!?;")
-        clause = _CLAUSE_END.split(prefix)[-1]
+    groups = list(_CITATION_GROUP.finditer(answer))
+    for position, group in enumerate(groups):
+        line_start = answer.rfind("\n", 0, group.start()) + 1
+        if not answer[line_start : group.start()].strip():
+            next_group = groups[position + 1].start() if position + 1 < len(groups) else len(answer)
+            clause = _CLAUSE_END.split(answer[group.end() : next_group], maxsplit=1)[0]
+        else:
+            prefix = answer[start : group.start()].rstrip(" \t.!?;")
+            clause = _CLAUSE_END.split(prefix)[-1]
         indices = [int(index) for index in _CITATION_INDEX.findall(group[0])]
         clauses.append((clause, indices))
         start = group.end()

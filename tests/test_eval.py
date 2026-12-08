@@ -219,6 +219,10 @@ def _mock_chunk(question, segment, chunk_id):
     ("answer", "expected", "cited", "supporting"),
     [
         ("The value is 28,5 MPa. [2] [1]", "supported", [2, 1], [1]),
+        ("[2] [1] The value is 28.5 MPa.", "supported", [2, 1], [1]),
+        ("Previous claim.\n  [1] The value is 28.5 MPa.", "supported", [1], [1]),
+        ("[1] The material is epoxy. The value is 28.5 MPa.", "unsupported", [], []),
+        ("[1]\nThe value is 28.5 MPa.", "unsupported", [], []),
         ("The value is 28.5 MPa [2].", "unsupported", [2], []),
         ("The value is 28.5 MPa [3].", "unsupported", [3], []),
         ("The value is 28.5 MPa [99].", "unsupported", [99], []),
