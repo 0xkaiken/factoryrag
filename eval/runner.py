@@ -38,6 +38,18 @@ class EvaluationSplit(StrEnum):
     HARD = "hard"
 
 
+def _is_dashboard_output(destination: Path) -> bool:
+    path = destination.resolve()
+    if path in (DASHBOARD_OUTPUT.resolve(), DEFAULT_OUTPUT.resolve()):
+        return True
+    return (
+        path.name == "results"
+        and path.parent.name == "eval"
+        and (path.parents[1] / "backend/app/main.py").is_file()
+        and (path.parent / "dataset.json").is_file()
+    )
+
+
 def _evaluation_paths(
     split: EvaluationSplit | None,
     dataset_path: Path | str | None,
@@ -58,7 +70,7 @@ def _evaluation_paths(
     if output_dir is not None:
         destination = Path(output_dir)
     if (
-        destination.resolve() in (DASHBOARD_OUTPUT.resolve(), DEFAULT_OUTPUT.resolve())
+        _is_dashboard_output(destination)
         and set(modes) != set(RetrievalMode)
     ):
         raise ValueError(

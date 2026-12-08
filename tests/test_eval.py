@@ -445,7 +445,7 @@ def test_cli_rejects_combining_builtin_split_and_custom_dataset():
         app, ["eval", "--split", "hard", "--dataset", "custom.json"], color=False
     )
     assert response.exit_code == 2
-    assert "Choose either --split or --dataset, not both." in response.output
+    assert "Choose either --split or --dataset, not both." in Text.from_ansi(response.output).plain
 
 
 def test_cli_requires_separate_output_for_partial_smoke_runs():
@@ -453,13 +453,16 @@ def test_cli_requires_separate_output_for_partial_smoke_runs():
         app, ["eval", "--split", "smoke", "--mode", "vector"], color=False
     )
     assert response.exit_code == 2
-    assert "Use a separate --output-dir for a subset of modes" in response.output
+    assert "Use a separate --output-dir for a subset of modes" in Text.from_ansi(response.output).plain
 
 
-def test_cli_protects_dashboard_report_from_subdirectory(monkeypatch):
+def test_cli_protects_dashboard_report_from_subdirectory(monkeypatch, tmp_path):
     monkeypatch.chdir(CORPUS.parents[1] / "frontend")
+    monkeypatch.setattr(
+        "eval.runner.DASHBOARD_OUTPUT", tmp_path / "site-packages/eval/results"
+    )
     response = CliRunner().invoke(
         app, ["eval", "--mode", "vector", "--output-dir", "../eval/results"], color=False
     )
     assert response.exit_code == 2, response.output
-    assert "Use a separate --output-dir for a subset of modes" in response.output
+    assert "Use a separate --output-dir for a subset of modes" in Text.from_ansi(response.output).plain
