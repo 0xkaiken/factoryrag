@@ -3,6 +3,7 @@ import re
 import unicodedata
 from collections.abc import Sequence
 from datetime import UTC, datetime
+from enum import StrEnum
 from hashlib import sha256
 from math import ceil, floor
 from pathlib import Path
@@ -23,12 +24,59 @@ from backend.app.retrieval.engine import RetrievalEngine, RetrievalMode
 
 DEFAULT_DATASET = Path(__file__).with_name("dataset.json")
 DEFAULT_OUTPUT = Path("eval/results")
+DASHBOARD_OUTPUT = Path(__file__).resolve().parents[1] / DEFAULT_OUTPUT
 CATEGORIES = (
     "exact_code_standard",
     "semantic_paraphrase",
     "cross_lingual",
     "unanswerable",
 )
+
+
+class EvaluationSplit(StrEnum):
+    SMOKE = "smoke"
+    HARD = "hard"
+
+
+def _is_dashboard_output(destination: Path) -> bool:
+    path = destination.resolve()
+    if path in (DASHBOARD_OUTPUT.resolve(), DEFAULT_OUTPUT.resolve()):
+        return True
+    return (
+        path.name == "results"
+        and path.parent.name == "eval"
+        and (path.parents[1] / "backend/app/main.py").is_file()
+        and (path.parent / "dataset.json").is_file()
+    )
+
+
+def _evaluation_paths(
+    split: EvaluationSplit | None,
+    dataset_path: Path | str | None,
+    output_dir: Path | str | None,
+    modes: Sequence[RetrievalMode],
+) -> tuple[Path, Path, str]:
+    if dataset_path is not None:
+        if split is not None:
+            raise ValueError("Choose either --split or --dataset, not both.")
+        dataset, destination, label = Path(dataset_path), DEFAULT_OUTPUT, "custom"
+    elif split == EvaluationSplit.HARD:
+        dataset = DEFAULT_DATASET.with_name("dataset-hard.json")
+        destination = DEFAULT_OUTPUT / EvaluationSplit.HARD
+        label = EvaluationSplit.HARD.value
+    else:
+        dataset, destination = DEFAULT_DATASET, DEFAULT_OUTPUT
+        label = EvaluationSplit.SMOKE.value
+    if output_dir is not None:
+        destination = Path(output_dir)
+    if (
+        _is_dashboard_output(destination)
+        and set(modes) != set(RetrievalMode)
+    ):
+        raise ValueError(
+            "Use a separate --output-dir for a subset of modes; the dashboard needs all modes."
+        )
+    return dataset, destination, label
 
 
 class EvaluationQuestion(BaseModel):
@@ -365,6 +413,7 @@ def _report(data: dict) -> str:
         "# FabrikaRAG evaluation",
         "",
         f"- Timestamp (UTC): {metadata['timestamp']}",
+        f"- Split: {metadata['split']} (`{metadata['dataset']}`)",
         f"- Questions: {metadata['question_count']} • top-k chunks: {metadata['top_k']}",
         f"- Embedding model: {metadata['embedding_model']}",
         f"- Chat model: {metadata['chat_model']} ({'enabled' if metadata['with_llm'] else 'disabled'})",
@@ -398,7 +447,7 @@ def _report(data: dict) -> str:
                 f"## {label}",
                 "",
                 "| Metric | " + " | ".join(data["summary"]) + " |",
-                "| --- | ---: | ---: | ---: |",
+                "| --- |" + " ---: |" * len(summary),
             ]
         )
         for key, name in _DISPLAY.items():
@@ -419,7 +468,7 @@ def _report(data: dict) -> str:
                         + " |"
                     )
         lines.append("")
-    return "\n".join(lines) + "\n"
+    return "\n".join(lines).rstrip() + "\n"
 
 
 def _write(path: Path, text: str) -> None:
@@ -439,14 +488,20 @@ def _write(path: Path, text: str) -> None:
 def run_evaluation(
     service: RAGService,
     *,
-    dataset_path: Path | str = DEFAULT_DATASET,
-    output_dir: Path | str = DEFAULT_OUTPUT,
+    split: EvaluationSplit | None = None,
+    dataset_path: Path | str | None = None,
+    output_dir: Path | str | None = None,
+    modes: Sequence[RetrievalMode] = tuple(RetrievalMode),
     with_llm: bool = False,
     top_k: int = 5,
 ) -> dict:
     if top_k < 5:
         raise ValueError("top_k must be at least 5 to calculate Hit@5")
-    dataset_path = Path(dataset_path)
+    if not modes:
+        raise ValueError("Choose at least one retrieval mode")
+    dataset_path, destination, label = _evaluation_paths(
+        split, dataset_path, output_dir, modes
+    )
     raw = dataset_path.read_bytes()
     dataset = _decode_dataset(raw)
     settings = service.settings
@@ -454,6 +509,7 @@ def run_evaluation(
         "available": True,
         "metadata": {
             "timestamp": datetime.now(UTC).isoformat(),
+            "split": label,
             "dataset": dataset_path.name,
             "dataset_sha256": sha256(raw).hexdigest(),
             "question_count": len(dataset),
@@ -472,7 +528,7 @@ def run_evaluation(
         "categories": {},
         "per_question": {},
     }
-    for mode in RetrievalMode:
+    for mode in dict.fromkeys(modes):
         rows = [
             _score_question(
                 question,
@@ -490,7 +546,6 @@ def run_evaluation(
         }
         data["per_question"][mode.value] = rows
 
-    destination = Path(output_dir)
     destination.mkdir(parents=True, exist_ok=True)
     _write(destination / "report.md", _report(data))
     _write(
@@ -505,30 +560,48 @@ def main(
         bool,
         typer.Option(help="Generate answers and score citations and answer facts."),
     ] = False,
+    split: Annotated[
+        EvaluationSplit | None,
+        typer.Option(help="Built-in question split (defaults to smoke)."),
+    ] = None,
     dataset_path: Annotated[
-        Path, typer.Option("--dataset", help="Path to the evaluation questions.")
-    ] = DEFAULT_DATASET,
+        Path | None, typer.Option("--dataset", help="Path to custom evaluation questions.")
+    ] = None,
     output_dir: Annotated[
-        Path, typer.Option("--output-dir", help="Directory to write reports.")
-    ] = DEFAULT_OUTPUT,
+        Path | None, typer.Option("--output-dir", help="Override the split's report directory.")
+    ] = None,
+    mode: Annotated[
+        list[RetrievalMode] | None,
+        typer.Option("--mode", help="Select a retrieval mode. Repeat to compare modes; default: all."),
+    ] = None,
     top_k: Annotated[
         int, typer.Option(min=5, help="Number of retrieved chunks (at least 5).")
     ] = 5,
 ) -> None:
     """Benchmark keyword, vector, and hybrid retrieval against the evaluation dataset."""
+    modes = mode or tuple(RetrievalMode)
+    try:
+        dataset, destination, _ = _evaluation_paths(split, dataset_path, output_dir, modes)
+    except ValueError as error:
+        raise typer.BadParameter(str(error)) from error
     settings = Settings()
     embedder = OllamaEmbeddingProvider(settings)
     llm = OllamaLLMProvider(settings)
     with create_pool(settings) as pool, pool.connection() as conn:
         expected = {
             item.expected_doc
-            for item in load_dataset(dataset_path)
+            for item in load_dataset(dataset)
             if item.expected_doc
         }
         indexed = {row[0] for row in conn.execute("SELECT filename FROM documents")}
         if missing := sorted(expected - indexed):
+            ingest = (
+                "fabrikarag ingest --path data/documents/hard"
+                if split == EvaluationSplit.HARD
+                else "fabrikarag ingest"
+            )
             Console(stderr=True).print(
-                "Index the evaluation corpus with fabrikarag ingest first. Missing: "
+                f"Index the evaluation corpus with {ingest} first. Missing: "
                 + ", ".join(missing),
                 markup=False,
             )
@@ -536,13 +609,15 @@ def main(
         service = RAGService(RetrievalEngine(conn, embedder, settings), llm, settings)
         run_evaluation(
             service,
+            split=split,
             dataset_path=dataset_path,
             output_dir=output_dir,
+            modes=modes,
             with_llm=with_llm,
             top_k=top_k,
         )
     Console().print(
-        f"Evaluation written to {output_dir / 'latest.json'} and {output_dir / 'report.md'}.",
+        f"Evaluation written to {destination / 'latest.json'} and {destination / 'report.md'}.",
         markup=False,
     )
 

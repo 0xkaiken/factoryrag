@@ -35,7 +35,7 @@ The ingester preserves page and section boundaries and prefixes chunks with docu
 
 ## Benchmark
 
-**32 Turkish/English questions, top-k 5 chunks**, measured on CPU with `bge-m3` embeddings and `qwen2.5:3b` generation. See the [dataset](eval/dataset.json), [full report](eval/results/report.md), and [per-question JSON](eval/results/latest.json).
+The original **smoke split** has 32 Turkish/English questions and uses the eight original documents. The results below were measured on CPU at top-k 5 with `bge-m3` embeddings and `qwen2.5:3b` generation. See the [dataset](eval/dataset.json), [full report](eval/results/report.md), and [per-question JSON](eval/results/latest.json).
 
 ### Overall
 
@@ -85,6 +85,33 @@ The ingester preserves page and section boundaries and prefixes chunks with docu
 - **Retrieval is not grounding:** Hybrid Location Hit@3 was `1.000`, but citation accuracy was `0.771`. A candidate can be present while the model cites the wrong page or omits a fact. Use the source document to confirm critical manufacturing specifications.
 - **Abstention is imperfect:** all modes scored `0.875` unanswerable refusal rate. Each missed a refusal because the model did not emit the required marker. Generation latency covers only model calls; total latency also includes requests refused before generation. This small synthetic benchmark is a regression check, not a production-quality guarantee.
 
+### Hard split
+
+The [hard split](eval/dataset-hard.json) has 16 new questions, balanced across Turkish, English, and the same four categories. Four [synthetic documents](data/documents/hard) cover paired test conditions for two shared product codes. The distractor can match the identifier, units, or question language while giving the wrong value. All four unanswerable questions name indexed products but request settings or limits the corpus does not give.
+
+Baseline: 12 indexed documents, top-k 5, CPU, `bge-m3` embeddings, and `qwen2.5:3b` generation. See the [full report](eval/results/hard/report.md) and [per-question JSON](eval/results/hard/latest.json).
+
+| Metric | vector | hybrid |
+| --- | ---: | ---: |
+| Hit@1 | 0.500 | 0.500 |
+| MRR | 0.736 | 0.708 |
+| Location Hit@3 | 1.000 | 1.000 |
+| Citation accuracy | 0.792 | 0.875 |
+| Answer fact recall | 0.750 | 0.833 |
+| Unanswerable refusal rate | 0.500 | 0.500 |
+
+Both modes found the correct section in the top three for all 12 answerable questions, but both refused only two of the four unanswerable questions. Hybrid improved citation accuracy and answer fact recall on this run without improving the top-ranked document. The sample is too small to generalize that advantage.
+
+From a fresh local index, index the original documents first and then add the hard fixtures:
+
+```sh
+fabrikarag ingest
+fabrikarag ingest --path data/documents/hard
+fabrikarag eval --split hard --mode vector --mode hybrid --with-llm
+```
+
+For Compose, prefix each command with `docker compose exec backend`. The default hard output is `eval/results/hard/`; rerun with `--output-dir eval/local-results/hard` to leave any checked-in results untouched. Split selection changes the questions, not the indexed documents. To reproduce the original smoke setup, run it against the original eight documents only.
+
 ## Quickstart
 
 ### Docker Compose
@@ -132,7 +159,7 @@ fabrikarag eval --output-dir eval/local-results/retrieval
 fabrikarag eval --with-llm --output-dir eval/local-results/with-llm
 ```
 
-The output directories above keep new runs separate from the checked-in benchmark. Run `fabrikarag eval --with-llm` without an output override to replace the report shown in the Benchmark tab.
+The output directories above keep new runs separate from the checked-in benchmark. With no split specified, `fabrikarag eval --with-llm` runs the smoke split and replaces the report shown in the Benchmark tab. The dashboard expects all three modes; use a separate `--output-dir` when benchmarking only some modes on the smoke split.
 
 ## API
 

@@ -32,6 +32,7 @@ from backend.app.retrieval.engine import (
 from eval.runner import (
     CATEGORIES,
     EvaluationQuestion,
+    EvaluationSplit,
     abstention_accuracy,
     citation_accuracy,
     contains_fact,
@@ -120,6 +121,54 @@ def test_dataset_schema_rejects_source_without_pdf_page_and_duplicate_ids(tmp_pa
     path.write_text(json.dumps([record, record]), encoding="utf-8")
     with pytest.raises(ValueError, match="IDs must be unique"):
         load_dataset(path)
+
+
+def test_hard_split_is_balanced_and_has_plausible_same_identifier_distractors():
+    questions = load_dataset(CORPUS.parents[1] / "eval" / "dataset-hard.json")
+    smoke = load_dataset()
+    assert len(questions) == len({question.query for question in questions}) == 16
+    assert not {question.id for question in smoke} & {question.id for question in questions}
+    assert not {question.query for question in smoke} & {question.query for question in questions}
+    assert Counter(
+        (question.category, question.language) for question in questions
+    ) == {
+        (category, language): 2 for category in CATEGORIES for language in ("tr", "en")
+    }
+    documents = {
+        path.name: parse_document(path) for path in (CORPUS / "hard").glob("*.md")
+    }
+    assert {question.expected_doc for question in questions if question.answerable} == set(documents)
+    for question in questions:
+        codes = set(extract_query_codes(question.query))
+        assert detect_query_language(question.query) == question.language, question.id
+        if not question.answerable:
+            assert codes
+            assert sum(codes <= set(doc.product_codes) for doc in documents.values()) == 2
+            continue
+        source = documents[question.expected_doc]
+        if question.category == "semantic_paraphrase":
+            assert not codes
+        else:
+            assert codes and codes <= set(source.product_codes)
+        (distractor,) = [
+            doc for doc in documents.values()
+            if doc != source and set(source.product_codes) & set(doc.product_codes)
+        ]
+        if question.category == "cross_lingual":
+            assert distractor.language == question.language != source.language
+        locations = [
+            segment for segment in source.segments
+            if all(
+                _verbatim(key) in _verbatim(segment.section_title or "")
+                for key in question.expected_section_keywords
+            )
+        ]
+        assert locations
+        for fact in question.expected_facts:
+            assert any(contains_fact(segment.text, fact) for segment in locations), question.id
+            assert not any(
+                contains_fact(segment.text, fact) for segment in distractor.segments
+            ), question.id
 
 
 def test_retrieval_and_abstention_metrics_use_correct_ranks_and_denominators():
@@ -271,6 +320,7 @@ def test_runner_scores_all_cases_and_writes_reports_with_mocked_generation(
         RAGService(retriever, llm), output_dir=tmp_path, with_llm=with_llm
     )
     assert data["available"] is True
+    assert data["metadata"]["split"] == "smoke"
     assert data["metadata"]["with_llm"] is with_llm
     assert (
         datetime.fromisoformat(data["metadata"]["timestamp"])
@@ -310,6 +360,38 @@ def test_runner_scores_all_cases_and_writes_reports_with_mocked_generation(
     assert "| Metric | keyword | vector | hybrid |" in report
     assert "## Cross Lingual" in report and "| Retrieval P95 (ms)" in report
     assert ("Citation Accuracy" in report) is with_llm
+
+
+def test_runner_defaults_hard_reports_to_separate_directory_and_selects_modes(
+    tmp_path, monkeypatch,
+):
+    monkeypatch.chdir(tmp_path)
+    smoke = tmp_path / "eval/results/latest.json"
+    smoke.parent.mkdir(parents=True)
+    smoke.write_text("smoke", encoding="utf-8")
+    retriever = Mock(spec=RetrievalEngine)
+    retriever.search.return_value = []
+    data = run_evaluation(
+        RAGService(retriever, Mock(spec=LLMProvider)),
+        split=EvaluationSplit.HARD,
+        modes=(RetrievalMode.VECTOR, RetrievalMode.HYBRID),
+    )
+    assert data["metadata"]["split"] == "hard"
+    assert data["metadata"]["dataset"] == "dataset-hard.json"
+    assert data["metadata"]["question_count"] == 16
+    assert list(data["summary"]) == ["vector", "hybrid"]
+    assert retriever.search.call_count == 32
+    assert {call.args[1] for call in retriever.search.call_args_list} == {
+        RetrievalMode.VECTOR, RetrievalMode.HYBRID,
+    }
+    assert smoke.read_text(encoding="utf-8") == "smoke"
+    assert json.loads((smoke.parent / "hard/latest.json").read_text(encoding="utf-8")) == data
+    assert "| Metric | vector | hybrid |" in (
+        smoke.parent / "hard/report.md"
+    ).read_text(encoding="utf-8")
+    assert "| --- | ---: | ---: |" in (
+        smoke.parent / "hard/report.md"
+    ).read_text(encoding="utf-8").splitlines()
 
 
 def test_runner_uses_all_modes_through_pgvector_with_mocked_embedding_and_chat(
@@ -355,3 +437,32 @@ def test_cli_exposes_eval_options():
     assert response.exit_code == 0, response.output
     help_text = Text.from_ansi(response.output).plain
     assert "--with-llm" in help_text and "--output-dir" in help_text
+    assert "--split" in help_text and "--mode" in help_text
+
+
+def test_cli_rejects_combining_builtin_split_and_custom_dataset():
+    response = CliRunner().invoke(
+        app, ["eval", "--split", "hard", "--dataset", "custom.json"], color=False
+    )
+    assert response.exit_code == 2
+    assert "Choose either --split or --dataset, not both." in Text.from_ansi(response.output).plain
+
+
+def test_cli_requires_separate_output_for_partial_smoke_runs():
+    response = CliRunner().invoke(
+        app, ["eval", "--split", "smoke", "--mode", "vector"], color=False
+    )
+    assert response.exit_code == 2
+    assert "Use a separate --output-dir for a subset of modes" in Text.from_ansi(response.output).plain
+
+
+def test_cli_protects_dashboard_report_from_subdirectory(monkeypatch, tmp_path):
+    monkeypatch.chdir(CORPUS.parents[1] / "frontend")
+    monkeypatch.setattr(
+        "eval.runner.DASHBOARD_OUTPUT", tmp_path / "site-packages/eval/results"
+    )
+    response = CliRunner().invoke(
+        app, ["eval", "--mode", "vector", "--output-dir", "../eval/results"], color=False
+    )
+    assert response.exit_code == 2, response.output
+    assert "Use a separate --output-dir for a subset of modes" in Text.from_ansi(response.output).plain

@@ -35,7 +35,7 @@ flowchart TD
 
 ## Değerlendirme
 
-**32 Türkçe/İngilizce soru, top-k 5 parça**. Ölçümler CPU üzerinde `bge-m3` gömmeleri ve `qwen2.5:3b` yanıt üretimiyle yapıldı. [Veri seti](eval/dataset.json), [tam rapor](eval/results/report.md) ve [soru bazında JSON](eval/results/latest.json).
+Orijinal **temel test (smoke) seti**, sekiz orijinal dokümanı kullanır ve 32 Türkçe/İngilizce soru içerir. Aşağıdaki sonuçlar, CPU üzerinde ilk beş parça için `bge-m3` gömmeleri ve `qwen2.5:3b` yanıt üretimiyle ölçüldü. [Veri seti](eval/dataset.json), [tam rapor](eval/results/report.md) ve [soru bazında JSON](eval/results/latest.json).
 
 ### Genel sonuçlar
 
@@ -85,6 +85,33 @@ flowchart TD
 - **Doğru kaynağı bulmak, doğru atıf yapmak değildir:** Hibrit Konum Hit@3 skoru `1.000`, atıf doğruluğu ise `0.771`. Doğru parça bulunmuş olsa bile model farklı bir sayfaya atıf verebilir veya bir bilgiyi atlayabilir. Kritik üretim spesifikasyonlarını kaynak dokümandan doğrulayın.
 - **Yanıtlamama mekanizması kusursuz değil:** tüm modların yanıtlanamaz sorulardaki ret oranı `0.875`. Her modda model gerekli işareti üretmediği için bir yanıtlamama ölçüme yansımadı. Üretim süresi yalnızca modele ulaşan çağrıları kapsar; toplam süre üretim öncesinde reddedilen sorguları da kapsar. Bu küçük sentetik test bir regresyon ölçümüdür, üretim ortamı garantisi değildir.
 
+### Zor soru seti
+
+[Zor soru seti](eval/dataset-hard.json), Türkçe ve İngilizceye ve aynı dört kategoriye eşit dağıtılmış 16 yeni soru içerir. Dört [sentetik doküman](data/documents/hard), aynı iki ürün kodu için farklı test koşullarını ele alır. Yanıltıcı doküman, ürün kodu, ölçü birimi veya soru diliyle eşleşse bile yanlış değeri verebilir. Yanıtlanamayan dört sorunun tümü, indekslenmiş ürünler için dokümanlarda belirtilmeyen ayarları veya sınırları sorar.
+
+Başlangıç ölçümü: 12 indeksli doküman, ilk beş parça, CPU, `bge-m3` gömmeleri ve `qwen2.5:3b` yanıt üretimi. [Tam rapor](eval/results/hard/report.md) ve [soru bazında JSON](eval/results/hard/latest.json).
+
+| Metrik | vector | hybrid |
+| --- | ---: | ---: |
+| Hit@1 | 0.500 | 0.500 |
+| MRR | 0.736 | 0.708 |
+| Konum Hit@3 | 1.000 | 1.000 |
+| Atıf doğruluğu | 0.792 | 0.875 |
+| Yanıtta bilgi geri çağırma | 0.750 | 0.833 |
+| Yanıtlanamaz sorularda ret oranı | 0.500 | 0.500 |
+
+İki mod da yanıtlanabilir 12 sorunun tamamında doğru bölümü ilk üç parçada buldu, ancak yanıtlanamayan dört sorunun yalnızca ikisini reddetti. Bu ölçümde hibrit mod, ilk sıradaki doküman isabetini artırmadan atıf doğruluğunu ve yanıtta bilgi geri çağırmayı iyileştirdi. Bu farkı genellemek için örneklem çok küçük.
+
+Temiz bir yerel indekste önce orijinal dokümanları, ardından zor soru setinin dokümanlarını indeksleyin:
+
+```sh
+fabrikarag ingest
+fabrikarag ingest --path data/documents/hard
+fabrikarag eval --split hard --mode vector --mode hybrid --with-llm
+```
+
+Compose kullanıyorsanız her komutun başına `docker compose exec backend` ekleyin. Zor soru setinin varsayılan çıktı dizini `eval/results/hard/` olur. Depodaki sonuçları değiştirmeden yeniden ölçmek için `--output-dir eval/local-results/hard` ekleyin. Set seçimi yalnızca soruları değiştirir, indeksteki dokümanları değiştirmez. Orijinal temel testi yeniden üretmek için yalnızca ilk sekiz dokümanı indeksleyin.
+
 ## Hızlı başlangıç
 
 ### Docker Compose
@@ -132,7 +159,7 @@ fabrikarag eval --output-dir eval/local-results/retrieval
 fabrikarag eval --with-llm --output-dir eval/local-results/with-llm
 ```
 
-Yukarıdaki çıktı dizinleri yeni sonuçları depodaki ölçümden ayrı tutar. Benchmark sekmesinde gösterilen raporu yenilemek için `fabrikarag eval --with-llm` komutunu çıktı dizini belirtmeden çalıştırın.
+Yukarıdaki çıktı dizinleri yeni sonuçları depodaki ölçümden ayrı tutar. Set belirtilmediğinde `fabrikarag eval --with-llm` temel test setini çalıştırır ve Benchmark sekmesinde gösterilen raporu yeniler. Panel üç modu da bekler; temel testte yalnızca bazı modları ölçmek için ayrı bir `--output-dir` kullanın.
 
 ## API
 

@@ -34,4 +34,4 @@ fabrikarag = "backend.app.cli:app"
 include = ["backend", "backend.*", "eval"]
 
 [tool.setuptools.package-data]
-eval = ["dataset.json"]
+eval = ["dataset.json", "dataset-hard.json"]
