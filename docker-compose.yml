@@ -37,6 +37,8 @@ services:
       PDF_OCR: ${PDF_OCR:-false}
     ports:
       - "127.0.0.1:8000:8000"
+    volumes:
+      - backend_uploads:/app/data/uploads
     depends_on:
       postgres:
         condition: service_healthy
@@ -50,3 +52,4 @@ services:
 volumes:
   postgres_data:
   ollama_data:
+  backend_uploads:
