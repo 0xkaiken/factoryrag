@@ -1,9 +1,13 @@
 export class ApiError extends Error {
   readonly status: number
-  constructor(status: number, detail: string) {
-    super(detail)
+  readonly detail: unknown
+  constructor(status: number, detail: unknown) {
+    const message = typeof detail === 'string' ? detail
+      : detail && typeof detail === 'object' && 'message' in detail && typeof detail.message === 'string' ? detail.message : ''
+    super(message)
     this.name = 'ApiError'
     this.status = status
+    this.detail = detail
   }
 }
 
@@ -12,7 +16,7 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
   if (!response.ok) {
     const body: unknown = await response.json().catch(() => null)
     const detail = body && typeof body === 'object' && 'detail' in body ? body.detail : null
-    throw new ApiError(response.status, typeof detail === 'string' ? detail : '')
+    throw new ApiError(response.status, detail)
   }
   if (response.status === 204) return undefined as T
   return response.json() as Promise<T>

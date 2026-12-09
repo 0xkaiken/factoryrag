@@ -89,6 +89,11 @@ export interface IngestResult {
   skipped: boolean
 }
 
+export interface ReindexResult {
+  documents: IngestResult[]
+  failures?: { filename: string; error: string; ocr_max_pages?: number }[]
+}
+
 export interface ModeSummary {
   question_count: number
   hit_at_1: number | null

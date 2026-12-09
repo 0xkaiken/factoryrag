@@ -1,6 +1,7 @@
 import os
 import warnings
 from contextlib import contextmanager
+from pathlib import Path
 from unittest.mock import Mock
 from uuid import uuid4
 
@@ -13,6 +14,7 @@ from psycopg.conninfo import make_conninfo
 from backend.app.config import Settings
 from backend.app.embeddings.provider import EmbeddingProvider, HashEmbeddingProvider
 from backend.app.generation.llm import LLMError, LLMProvider
+from backend.app.ingestion import parsers
 from backend.app.main import create_app
 
 
@@ -156,6 +158,106 @@ def test_reindex_loads_the_corpus_and_llm_errors_are_reported(api, tmp_path):
     response = client.post("/api/query", json={"query": "Calipers", "mode": "keyword"})
     assert response.status_code == 502
     assert response.json() == {"detail": "Ollama chat request timed out"}
+
+
+def test_pdf_upload_runs_ocr_between_db_checkouts(api, monkeypatch):
+    client, _, _ = api
+    state = client.app.state
+    monkeypatch.setattr(state.settings, "pdf_ocr", True)
+    connection = state.pool.connection
+    events = []
+
+    @contextmanager
+    def checkout():
+        events.append("checkout")
+        with connection() as conn:
+            yield conn
+        events.append("release")
+
+    def read_page(_data, index):
+        assert events == ["checkout", "release"]
+        return "" if index == 2 else "Recovered text."
+
+    monkeypatch.setattr(state.pool, "connection", checkout)
+    engine = Mock(side_effect=read_page)
+    monkeypatch.setattr(parsers, "ocr_pdf_page", engine)
+    scan = Path(__file__).with_name("fixtures") / "bilingual-scan.pdf"
+    response = client.post(
+        "/api/documents/upload", files={"file": (scan.name, scan.read_bytes())}
+    )
+    assert response.status_code == 201
+    assert response.json()["chunk_count"] == 3
+    assert engine.call_count == 3
+    assert events == ["checkout", "release", "checkout", "release"]
+
+
+def test_reindex_reports_over_budget_file_and_continues(api, tmp_path, monkeypatch):
+    client, _, _ = api
+    settings = client.app.state.settings
+    monkeypatch.setattr(settings, "pdf_ocr", True)
+    monkeypatch.setattr(settings, "pdf_ocr_max_pages", 1)
+    engine = Mock(return_value="Recovered text.")
+    monkeypatch.setattr(parsers, "ocr_pdf_page", engine)
+    corpus = tmp_path / "documents"
+    corpus.mkdir()
+    scan = Path(__file__).with_name("fixtures") / "bilingual-scan.pdf"
+    (corpus / scan.name).write_bytes(scan.read_bytes())
+    (corpus / "z-later.md").write_text("# Later\n\nStill indexed.", encoding="utf-8")
+    response = client.post("/api/documents/reindex")
+    assert response.status_code == 200
+    result = response.json()
+    assert [document["filename"] for document in result["documents"]] == ["z-later.md"]
+    assert result["failures"] == [
+        {
+            "filename": scan.name,
+            "error": "PDF exceeds the OCR page limit (1)",
+            "ocr_max_pages": 1,
+        }
+    ]
+    engine.assert_called_once_with(scan.read_bytes(), 1)
+
+
+def test_pdf_upload_rejects_over_budget_without_indexing(api, tmp_path, monkeypatch):
+    client, _, embedder = api
+    settings = client.app.state.settings
+    monkeypatch.setattr(settings, "pdf_ocr", True)
+    monkeypatch.setattr(settings, "pdf_ocr_max_pages", 1)
+    engine = Mock(return_value="Recovered text.")
+    monkeypatch.setattr(parsers, "ocr_pdf_page", engine)
+    scan = Path(__file__).with_name("fixtures") / "bilingual-scan.pdf"
+    data = scan.read_bytes()
+    response = client.post("/api/documents/upload", files={"file": (scan.name, data)})
+    assert response.status_code == 422
+    assert response.json() == {
+        "detail": {
+            "code": "pdf_ocr_page_limit",
+            "params": {"max_pages": 1},
+            "message": "PDF exceeds the OCR page limit (1)",
+        }
+    }
+    engine.assert_called_once_with(data, 1)
+    embedder.embed.assert_not_called()
+    assert not (tmp_path / "uploads" / scan.name).exists()
+
+
+def test_pdf_upload_skips_existing_file_before_checking_ocr_budget(api, monkeypatch):
+    client, _, embedder = api
+    scan = Path(__file__).with_name("fixtures") / "bilingual-scan.pdf"
+    data = scan.read_bytes()
+    first = client.post("/api/documents/upload", files={"file": (scan.name, data)})
+    assert first.status_code == 201
+    settings = client.app.state.settings
+    monkeypatch.setattr(settings, "pdf_ocr", True)
+    monkeypatch.setattr(settings, "pdf_ocr_max_pages", 1)
+    engine = Mock()
+    monkeypatch.setattr(parsers, "ocr_pdf_page", engine)
+
+    for name in (scan.name, "duplicate.pdf"):
+        repeated = client.post("/api/documents/upload", files={"file": (name, data)})
+        assert repeated.status_code == 201
+        assert repeated.json() == {**first.json(), "skipped": True}
+    engine.assert_not_called()
+    assert embedder.embed.call_count == 1
 
 
 def test_unknown_code_abstains_through_api_without_calling_chat(api):

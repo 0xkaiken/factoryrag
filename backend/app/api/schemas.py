@@ -55,5 +55,12 @@ class IngestResponse(BaseModel):
     skipped: bool
 
 
+class IngestFailureResponse(BaseModel):
+    filename: str
+    error: str
+    ocr_max_pages: int
+
+
 class ReindexResponse(BaseModel):
     documents: list[IngestResponse]
+    failures: list[IngestFailureResponse]

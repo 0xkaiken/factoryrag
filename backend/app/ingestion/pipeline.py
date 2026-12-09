@@ -3,12 +3,17 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from pgvector import Vector
-from psycopg import Connection
+from psycopg import Connection, Cursor
 
 from backend.app.config import Settings
 from backend.app.embeddings.provider import EmbeddingProvider
 from backend.app.ingestion.chunker import chunk_document
-from backend.app.ingestion.parsers import SUPPORTED_FORMATS, parse_document
+from backend.app.ingestion.parsers import (
+    SUPPORTED_FORMATS,
+    ParsedDocument,
+    PdfOcrLimitError,
+    parse_document,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -19,6 +24,32 @@ class IngestResult:
     skipped: bool
 
 
+@dataclass(frozen=True, slots=True)
+class IngestFailure:
+    filename: str
+    error: str
+    ocr_max_pages: int
+
+
+def find_ingest_duplicate(
+    cursor: Cursor, filename: str, digest: str, *, force: bool = False
+) -> IngestResult | None:
+    for lock in sorted(
+        (f"fabrikarag:filename:{filename}", f"fabrikarag:sha256:{digest}")
+    ):
+        cursor.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))", (lock,))
+    cursor.execute("SELECT id, filename FROM documents WHERE sha256 = %s", (digest,))
+    duplicate = cursor.fetchone()
+    if duplicate and (not force or duplicate[1] != filename):
+        cursor.execute(
+            "SELECT count(*) FROM chunks WHERE document_id = %s", (duplicate[0],)
+        )
+        return IngestResult(
+            duplicate[0], duplicate[1], cursor.fetchone()[0], skipped=True
+        )
+    return None
+
+
 def ingest_file(
     path: str | Path,
     conn: Connection,
@@ -26,6 +57,7 @@ def ingest_file(
     force: bool = False,
     *,
     settings: Settings | None = None,
+    parsed: ParsedDocument | None = None,
 ) -> IngestResult:
     """Refresh a file by name; identical files with other names keep their canonical row."""
     path = Path(path)
@@ -33,25 +65,15 @@ def ingest_file(
     data = path.read_bytes()
     digest = hashlib.sha256(data).hexdigest()
     with conn.transaction(), conn.cursor() as cursor:
-        for lock in sorted(
-            (f"fabrikarag:filename:{path.name}", f"fabrikarag:sha256:{digest}")
-        ):
-            cursor.execute(
-                "SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))", (lock,)
-            )
-        cursor.execute(
-            "SELECT id, filename FROM documents WHERE sha256 = %s", (digest,)
-        )
-        duplicate = cursor.fetchone()
-        if duplicate and (not force or duplicate[1] != path.name):
-            cursor.execute(
-                "SELECT count(*) FROM chunks WHERE document_id = %s", (duplicate[0],)
-            )
-            return IngestResult(
-                duplicate[0], duplicate[1], cursor.fetchone()[0], skipped=True
-            )
+        if duplicate := find_ingest_duplicate(cursor, path.name, digest, force=force):
+            return duplicate
 
-        document = parse_document(path, data=data)
+        document = parsed
+        if document is None:
+            document = parse_document(
+                path, data=data, pdf_ocr=settings.pdf_ocr,
+                pdf_ocr_max_pages=settings.pdf_ocr_max_pages,
+            )
         chunks = chunk_document(document, settings.chunk_size, settings.chunk_overlap)
         if not chunks:
             raise ValueError(f"No extractable content in {path.name}")
@@ -118,10 +140,14 @@ def ingest_directory(
     force: bool = False,
     *,
     settings: Settings | None = None,
-) -> list[IngestResult]:
+) -> list[IngestResult | IngestFailure]:
     settings = settings or Settings()
-    return [
-        ingest_file(path, conn, embedder, force, settings=settings)
-        for path in sorted(Path(dir_path).iterdir())
-        if path.is_file() and path.suffix.lower() in SUPPORTED_FORMATS
-    ]
+    results: list[IngestResult | IngestFailure] = []
+    for path in sorted(Path(dir_path).iterdir()):
+        if not path.is_file() or path.suffix.lower() not in SUPPORTED_FORMATS:
+            continue
+        try:
+            results.append(ingest_file(path, conn, embedder, force, settings=settings))
+        except PdfOcrLimitError as error:
+            results.append(IngestFailure(path.name, str(error), error.max_pages))
+    return results

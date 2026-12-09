@@ -1,6 +1,8 @@
 import json
 import math
+import os
 from pathlib import Path
+from unittest.mock import Mock, call
 
 import httpx
 import pytest
@@ -11,6 +13,7 @@ from backend.app.embeddings.provider import (
     HashEmbeddingProvider,
     OllamaEmbeddingProvider,
 )
+from backend.app.ingestion import parsers
 from backend.app.ingestion.chunker import chunk_document
 from backend.app.ingestion.parsers import (
     ParsedDocument,
@@ -20,6 +23,7 @@ from backend.app.ingestion.parsers import (
 )
 
 CORPUS = Path(__file__).resolve().parents[1] / "data" / "documents"
+SCAN = Path(__file__).with_name("fixtures") / "bilingual-scan.pdf"
 
 
 def test_ul94_classes_are_not_part_identifiers():
@@ -165,6 +169,40 @@ def test_pdf_extracts_turkish_glyphs_and_page_sections():
     text = " ".join(segment.text + segment.section_title for segment in parsed.segments)
     assert set("ğşıİöüç") <= set(text)
     assert "\ufffd" not in text
+
+
+def test_pdf_ocr_runs_only_on_textless_pages_and_preserves_chunk_provenance(monkeypatch):
+    tr = "Ölçüm sıcaklığı 23 derece."
+    en = "Record the pressure at 120 kPa."
+    engine = Mock(side_effect=[tr, " \n", en])
+    monkeypatch.setattr(parsers, "ocr_pdf_page", engine)
+
+    data = SCAN.read_bytes()
+    no_ocr = parse_document(SCAN, data=data)
+    engine.assert_not_called()
+    assert [
+        (segment.page_number, segment.text) for segment in no_ocr.segments
+    ] == [(1, "This page uses embedded text.")]
+
+    parsed = parse_document(SCAN, data=data, pdf_ocr=True)
+    assert parsed.page_count == 4
+    assert engine.call_args_list == [call(data, 1), call(data, 2), call(data, 3)]
+    chunks = chunk_document(parsed, 220, 30)
+    assert [(chunk.page_number, chunk.content) for chunk in chunks] == [
+        (1, "This page uses embedded text."),
+        (2, tr),
+        (4, en),
+    ]
+
+
+@pytest.mark.skipif(os.environ.get("RUN_PDF_OCR_TEST") != "1", reason="requires Tesseract")
+def test_pdf_ocr_with_real_tesseract():
+    parsed = parse_document(SCAN, pdf_ocr=True)
+    assert parsed.page_count == 4
+    pages = {segment.page_number: segment.text for segment in parsed.segments}
+    assert pages.keys() == {1, 2, 4}
+    assert "Ölçüm sıcaklığı 23 derece" in pages[2]
+    assert "Record the pressure at 120 kPa" in pages[4]
 
 
 def test_docx_keeps_tables_in_body_order_and_under_correct_headings():

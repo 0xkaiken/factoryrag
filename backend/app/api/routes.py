@@ -1,3 +1,4 @@
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -16,13 +17,24 @@ from backend.app.api.schemas import (
     CompareRequest,
     DocumentResponse,
     HealthResponse,
+    IngestFailureResponse,
     IngestResponse,
     QueryRequest,
     ReindexResponse,
 )
 from backend.app.generation.rag import CompareResult, QueryResult, RAGService
-from backend.app.ingestion.parsers import SUPPORTED_FORMATS
-from backend.app.ingestion.pipeline import IngestResult, ingest_directory, ingest_file
+from backend.app.ingestion.parsers import (
+    SUPPORTED_FORMATS,
+    PdfOcrLimitError,
+    parse_document,
+)
+from backend.app.ingestion.pipeline import (
+    IngestFailure,
+    IngestResult,
+    find_ingest_duplicate,
+    ingest_directory,
+    ingest_file,
+)
 from backend.app.retrieval.engine import RetrievalEngine
 
 router = APIRouter(prefix="/api")
@@ -150,12 +162,36 @@ def upload(file: UploadFile, request: Request) -> IngestResponse:
                             status_code=413, detail="Maximum upload size is 25 MiB"
                         )
                     destination.write(block)
+            parsed = None
+            if state.settings.pdf_ocr and source.suffix.lower() == ".pdf":
+                data = source.read_bytes()
+                digest = hashlib.sha256(data).hexdigest()
+                with state.pool.connection() as conn, conn.transaction(), conn.cursor() as cursor:
+                    if duplicate := find_ingest_duplicate(cursor, filename, digest):
+                        if duplicate.filename == filename:
+                            source.replace(uploads / filename)
+                        return IngestResponse.model_validate(duplicate, from_attributes=True)
+                parsed = parse_document(
+                    source,
+                    data=data,
+                    pdf_ocr=True,
+                    pdf_ocr_max_pages=state.settings.pdf_ocr_max_pages,
+                )
             with state.pool.connection() as conn, conn.transaction():
                 result = ingest_file(
-                    source, conn, state.embedder, settings=state.settings
+                    source, conn, state.embedder, settings=state.settings, parsed=parsed
                 )
                 if result.filename == filename:
                     source.replace(uploads / filename)
+    except PdfOcrLimitError as error:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "code": "pdf_ocr_page_limit",
+                "params": {"max_pages": error.max_pages},
+                "message": str(error),
+            },
+        ) from error
     except (ValueError, PyPdfError, BadZipFile, PackageNotFoundError) as error:
         raise HTTPException(
             status_code=422, detail="Could not ingest the uploaded document"
@@ -167,18 +203,25 @@ def upload(file: UploadFile, request: Request) -> IngestResponse:
 def reindex(request: Request) -> ReindexResponse:
     state = request.app.state
     results: dict[int, IngestResult] = {}
+    failures = []
     with state.pool.connection() as conn:
         for folder in (state.data_dir / "documents", state.data_dir / "uploads"):
             if folder.is_dir():
                 for result in ingest_directory(
                     folder, conn, state.embedder, force=True, settings=state.settings
                 ):
-                    results[result.document_id] = result
+                    if isinstance(result, IngestFailure):
+                        failures.append(
+                            IngestFailureResponse.model_validate(result, from_attributes=True)
+                        )
+                    else:
+                        results[result.document_id] = result
     return ReindexResponse(
         documents=[
             IngestResponse.model_validate(result, from_attributes=True)
             for result in results.values()
-        ]
+        ],
+        failures=failures,
     )
 
 

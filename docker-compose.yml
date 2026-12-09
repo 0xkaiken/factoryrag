@@ -26,12 +26,15 @@ services:
     build:
       context: .
       dockerfile: backend/Dockerfile
+      args:
+        PDF_OCR: ${PDF_OCR:-false}
     env_file:
       - path: .env
         required: false
     environment:
       DATABASE_URL: postgresql://fabrikarag:fabrikarag@postgres:5432/fabrikarag
       OLLAMA_BASE_URL: http://ollama:11434
+      PDF_OCR: ${PDF_OCR:-false}
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:

@@ -12,7 +12,7 @@ from backend.app.db.schema import init_db as initialize_database
 from backend.app.embeddings.provider import OllamaEmbeddingProvider
 from backend.app.generation.llm import OllamaLLMProvider
 from backend.app.generation.rag import QueryResult, RAGService
-from backend.app.ingestion.pipeline import ingest_directory, ingest_file
+from backend.app.ingestion.pipeline import IngestFailure, ingest_directory, ingest_file
 from backend.app.retrieval.engine import RetrievalEngine, RetrievalFilter, RetrievalMode
 from eval.runner import main as evaluate
 
@@ -46,12 +46,17 @@ def ingest(path: Path = Path("data/documents"), force: bool = False) -> None:
             results = [ingest_file(path, conn, embedder, force, settings=settings)]
     table = Table("Document", "Chunks", "Status")
     for result in results:
+        if isinstance(result, IngestFailure):
+            table.add_row(Text(result.filename), "-", Text(result.error))
+            continue
         table.add_row(
             Text(result.filename),
             str(result.chunk_count),
             "Skipped" if result.skipped else "Indexed",
         )
     console.print(table)
+    if any(isinstance(result, IngestFailure) for result in results):
+        raise typer.Exit(1)
 
 
 def _service(conn, settings: Settings) -> RAGService:

@@ -2,10 +2,9 @@ import { CloudUpload, FileText, Files, RefreshCw, Trash2 } from 'lucide-react'
 import { useRef, useState, type DragEvent } from 'react'
 import { api, ApiError, validUpload } from '../api'
 import type { Labels } from '../i18n'
-import type { DocumentInfo, IngestResult } from '../types'
+import type { DocumentInfo, IngestResult, ReindexResult } from '../types'
 import { Badge, Busy, Empty, ErrorLine, useResource } from '../ui'
-
-type Notice = { text: string; error: boolean }
+import { failureNotice, reindexNotices, renderNotice, type Notice } from './documentNotices'
 
 export function Documents({ copy, onIndexChange }: { copy: Labels; onIndexChange: () => void }) {
   const docs = useResource<DocumentInfo[]>('/documents')
@@ -16,8 +15,6 @@ export function Documents({ copy, onIndexChange }: { copy: Labels; onIndexChange
   const [confirm, setConfirm] = useState<number | null>(null)
 
   function done() { docs.refresh(); onIndexChange() }
-  function failureText(failure: unknown) { return failure instanceof ApiError && failure.message ? failure.message : copy.error }
-
   async function upload(files: File[]) {
     if (!files.length || action) return
     setAction('upload')
@@ -26,20 +23,20 @@ export function Documents({ copy, onIndexChange }: { copy: Labels; onIndexChange
     try {
       for (const file of files) {
         if (!validUpload(file.name)) {
-          messages.push({ text: file.name + ' · ' + copy.unsupported, error: true })
+          messages.push({ kind: 'unsupported', filename: file.name })
           continue
         }
         const body = new FormData()
         body.append('file', file)
         try {
           const result = await api<IngestResult>('/documents/upload', { method: 'POST', body })
-          messages.push({ text: result.filename + ' · ' + (result.skipped ? copy.skipped : copy.indexed), error: false })
+          messages.push({ kind: result.skipped ? 'skipped' : 'indexed', filename: result.filename })
         } catch (failure) {
-          messages.push({ text: file.name + ' · ' + failureText(failure), error: true })
+          messages.push(failureNotice(failure instanceof ApiError ? failure : undefined, file.name))
         }
       }
       setNotices(messages)
-      if (messages.some((message) => !message.error)) done()
+      if (messages.some((message) => message.kind === 'indexed' || message.kind === 'skipped')) done()
     } finally {
       setAction(null)
     }
@@ -55,10 +52,10 @@ export function Documents({ copy, onIndexChange }: { copy: Labels; onIndexChange
     setAction('reindex')
     setNotices([])
     try {
-      const result = await api<{ documents: IngestResult[] }>('/documents/reindex', { method: 'POST' })
-      setNotices([{ text: copy.reindexed + ': ' + result.documents.length, error: false }])
+      const result = await api<ReindexResult>('/documents/reindex', { method: 'POST' })
+      setNotices(reindexNotices(result))
     } catch (failure) {
-      setNotices([{ text: failureText(failure), error: true }])
+      setNotices([failureNotice(failure instanceof ApiError ? failure : undefined)])
     } finally {
       done()
       setAction(null)
@@ -70,11 +67,11 @@ export function Documents({ copy, onIndexChange }: { copy: Labels; onIndexChange
     setNotices([])
     try {
       await api<void>('/documents/' + file.id, { method: 'DELETE' })
-      setNotices([{ text: copy.removed + ': ' + file.filename, error: false }])
+      setNotices([{ kind: 'removed', filename: file.filename }])
       setConfirm(null)
       done()
     } catch (failure) {
-      setNotices([{ text: failureText(failure), error: true }])
+      setNotices([failureNotice(failure instanceof ApiError ? failure : undefined)])
     } finally {
       setAction(null)
     }
@@ -104,7 +101,10 @@ export function Documents({ copy, onIndexChange }: { copy: Labels; onIndexChange
           <span className="muted text-sm">{copy.uploadHint}</span>
         </button>
         {notices.length > 0 && <ul className="notice-list" aria-live="polite">
-          {notices.map((notice, index) => <li key={index}>{notice.error ? <ErrorLine>{notice.text}</ErrorLine> : <p className="notice">{notice.text}</p>}</li>)}
+          {notices.map((notice, index) => {
+            const { text, error } = renderNotice(notice, copy)
+            return <li key={index}>{error ? <ErrorLine>{text}</ErrorLine> : <p className="notice">{text}</p>}</li>
+          })}
         </ul>}
       </div>
     </section>

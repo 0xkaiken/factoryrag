@@ -27,6 +27,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest", "pytest-asyncio", "ruff"]
 rerank = ["sentence-transformers>=5,<7"]
+ocr = ["pypdfium2>=4.30,<6", "pytesseract>=0.3.13,<0.4"]
 
 [project.scripts]
 fabrikarag = "backend.app.cli:app"
