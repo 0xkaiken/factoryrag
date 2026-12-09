@@ -1,0 +1,4173 @@
+{
+  "available": true,
+  "metadata": {
+    "timestamp": "2026-12-08T22:29:52.423203+00:00",
+    "dataset": "dataset-part-id-gate.json",
+    "dataset_sha256": "17071c1948dfe033d49ccb559845d2984852c52154d4329b2b50ae9229fdea2d",
+    "question_count": 16,
+    "top_k": 5,
+    "with_llm": true,
+    "embedding_model": "bge-m3",
+    "chat_model": "qwen2.5:3b",
+    "embedding_dim": 1024,
+    "abstention_min_vector_score": 0.42,
+    "abstention_min_keyword_score": 0.05,
+    "hybrid_keyword_weight": 0.45,
+    "hybrid_vector_weight": 0.55,
+    "rrf_k": 60
+  },
+  "summary": {
+    "keyword": {
+      "question_count": 16,
+      "answerable_count": 8,
+      "unanswerable_count": 8,
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "location_hit_at_3": 1.0,
+      "chunk_fact_recall_at_3": 0.875,
+      "citation_accuracy": 1.0,
+      "answer_fact_recall": 1.0,
+      "citation_verified_rate": 1.0,
+      "abstention_accuracy": 1.0,
+      "unanswerable_refusal_rate": 1.0,
+      "false_refusal_rate": 0.0,
+      "retrieval_latency_ms": {
+        "n": 16,
+        "mean": 14.181374999964191,
+        "p50": 10.38860000016939,
+        "p95": 31.732175000115603
+      },
+      "generation_latency_ms": {
+        "n": 10,
+        "mean": 10864.274149999983,
+        "p50": 6654.601400000047,
+        "p95": 31201.391730000076
+      },
+      "total_latency_ms": {
+        "n": 16,
+        "mean": 6805.029550000028,
+        "p50": 4142.437550000068,
+        "p95": 20717.268725000395
+      }
+    },
+    "vector": {
+      "question_count": 16,
+      "answerable_count": 8,
+      "unanswerable_count": 8,
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "location_hit_at_3": 1.0,
+      "chunk_fact_recall_at_3": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_fact_recall": 1.0,
+      "citation_verified_rate": 1.0,
+      "abstention_accuracy": 1.0,
+      "unanswerable_refusal_rate": 1.0,
+      "false_refusal_rate": 0.0,
+      "retrieval_latency_ms": {
+        "n": 16,
+        "mean": 172.17088124994007,
+        "p50": 171.02990000012142,
+        "p95": 212.18180000005304
+      },
+      "generation_latency_ms": {
+        "n": 10,
+        "mean": 3895.766579999872,
+        "p50": 4215.35724999967,
+        "p95": 4957.175939999752
+      },
+      "total_latency_ms": {
+        "n": 16,
+        "mean": 2607.7594249999834,
+        "p50": 3109.118899999885,
+        "p95": 5013.394874999449
+      }
+    },
+    "hybrid": {
+      "question_count": 16,
+      "answerable_count": 8,
+      "unanswerable_count": 8,
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "location_hit_at_3": 1.0,
+      "chunk_fact_recall_at_3": 1.0,
+      "citation_accuracy": 1.0,
+      "answer_fact_recall": 1.0,
+      "citation_verified_rate": 1.0,
+      "abstention_accuracy": 1.0,
+      "unanswerable_refusal_rate": 1.0,
+      "false_refusal_rate": 0.0,
+      "retrieval_latency_ms": {
+        "n": 16,
+        "mean": 175.04434375001665,
+        "p50": 171.17510000025504,
+        "p95": 206.87182500000745
+      },
+      "generation_latency_ms": {
+        "n": 10,
+        "mean": 2849.715819999983,
+        "p50": 3130.0256999998055,
+        "p95": 5053.566045000433
+      },
+      "total_latency_ms": {
+        "n": 16,
+        "mean": 1956.8414812499668,
+        "p50": 1035.8226499997727,
+        "p95": 5038.528174999783
+      }
+    }
+  },
+  "categories": {
+    "keyword": {
+      "exact_code_standard": {
+        "question_count": 8,
+        "answerable_count": 8,
+        "unanswerable_count": 0,
+        "hit_at_1": 1.0,
+        "hit_at_3": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "location_hit_at_3": 1.0,
+        "chunk_fact_recall_at_3": 0.875,
+        "citation_accuracy": 1.0,
+        "answer_fact_recall": 1.0,
+        "citation_verified_rate": 1.0,
+        "abstention_accuracy": 1.0,
+        "unanswerable_refusal_rate": null,
+        "false_refusal_rate": 0.0,
+        "retrieval_latency_ms": {
+          "n": 8,
+          "mean": 20.056762499848446,
+          "p50": 12.848099999700935,
+          "p95": 50.756775000309034
+        },
+        "generation_latency_ms": {
+          "n": 8,
+          "mean": 12472.883637500105,
+          "p50": 8025.188550000166,
+          "p95": 34706.956590000234
+        },
+        "total_latency_ms": {
+          "n": 8,
+          "mean": 12493.716575000008,
+          "p50": 8036.939050000001,
+          "p95": 34758.6250850003
+        }
+      },
+      "semantic_paraphrase": {
+        "question_count": 0,
+        "answerable_count": 0,
+        "unanswerable_count": 0,
+        "hit_at_1": null,
+        "hit_at_3": null,
+        "hit_at_5": null,
+        "mrr": null,
+        "location_hit_at_3": null,
+        "chunk_fact_recall_at_3": null,
+        "citation_accuracy": null,
+        "answer_fact_recall": null,
+        "citation_verified_rate": null,
+        "abstention_accuracy": null,
+        "unanswerable_refusal_rate": null,
+        "false_refusal_rate": null,
+        "retrieval_latency_ms": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        },
+        "generation_latency_ms": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        },
+        "total_latency_ms": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "cross_lingual": {
+        "question_count": 0,
+        "answerable_count": 0,
+        "unanswerable_count": 0,
+        "hit_at_1": null,
+        "hit_at_3": null,
+        "hit_at_5": null,
+        "mrr": null,
+        "location_hit_at_3": null,
+        "chunk_fact_recall_at_3": null,
+        "citation_accuracy": null,
+        "answer_fact_recall": null,
+        "citation_verified_rate": null,
+        "abstention_accuracy": null,
+        "unanswerable_refusal_rate": null,
+        "false_refusal_rate": null,
+        "retrieval_latency_ms": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        },
+        "generation_latency_ms": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        },
+        "total_latency_ms": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "unanswerable": {
+        "question_count": 8,
+        "answerable_count": 0,
+        "unanswerable_count": 8,
+        "hit_at_1": null,
+        "hit_at_3": null,
+        "hit_at_5": null,
+        "mrr": null,
+        "location_hit_at_3": null,
+        "chunk_fact_recall_at_3": null,
+        "citation_accuracy": null,
+        "answer_fact_recall": null,
+        "citation_verified_rate": null,
+        "abstention_accuracy": 1.0,
+        "unanswerable_refusal_rate": 1.0,
+        "false_refusal_rate": null,
+        "retrieval_latency_ms": {
+          "n": 8,
+          "mean": 8.305987500079937,
+          "p50": 7.60260000015478,
+          "p95": 10.699635000173657
+        },
+        "generation_latency_ms": {
+          "n": 2,
+          "mean": 4429.8361999994995,
+          "p50": 4429.8361999994995,
+          "p95": 4916.0630899995795
+        },
+        "total_latency_ms": {
+          "n": 8,
+          "mean": 1116.34252500005,
+          "p50": 9.880499999781023,
+          "p95": 4599.816290000171
+        }
+      }
+    },
+    "vector": {
+      "exact_code_standard": {
+        "question_count": 8,
+        "answerable_count": 8,
+        "unanswerable_count": 0,
+        "hit_at_1": 1.0,
+        "hit_at_3": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "location_hit_at_3": 1.0,
+        "chunk_fact_recall_at_3": 1.0,
+        "citation_accuracy": 1.0,
+        "answer_fact_recall": 1.0,
+        "citation_verified_rate": 1.0,
+        "abstention_accuracy": 1.0,
+        "unanswerable_refusal_rate": null,
+        "false_refusal_rate": 0.0,
+        "retrieval_latency_ms": {
+          "n": 8,
+          "mean": 177.20446249984434,
+          "p50": 174.20064999987517,
+          "p95": 233.64196999987138
+        },
+        "generation_latency_ms": {
+          "n": 8,
+          "mean": 3758.0204874998344,
+          "p50": 3823.4835999996903,
+          "p95": 4999.060419999705
+        },
+        "total_latency_ms": {
+          "n": 8,
+          "mean": 3936.0566874997858,
+          "p50": 3980.369249999967,
+          "p95": 5179.293074999532
+        }
+      },
+      "semantic_paraphrase": {
+        "question_count": 0,
+        "answerable_count": 0,
+        "unanswerable_count": 0,
+        "hit_at_1": null,
+        "hit_at_3": null,
+        "hit_at_5": null,
+        "mrr": null,
+        "location_hit_at_3": null,
+        "chunk_fact_recall_at_3": null,
+        "citation_accuracy": null,
+        "answer_fact_recall": null,
+        "citation_verified_rate": null,
+        "abstention_accuracy": null,
+        "unanswerable_refusal_rate": null,
+        "false_refusal_rate": null,
+        "retrieval_latency_ms": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        },
+        "generation_latency_ms": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        },
+        "total_latency_ms": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "cross_lingual": {
+        "question_count": 0,
+        "answerable_count": 0,
+        "unanswerable_count": 0,
+        "hit_at_1": null,
+        "hit_at_3": null,
+        "hit_at_5": null,
+        "mrr": null,
+        "location_hit_at_3": null,
+        "chunk_fact_recall_at_3": null,
+        "citation_accuracy": null,
+        "answer_fact_recall": null,
+        "citation_verified_rate": null,
+        "abstention_accuracy": null,
+        "unanswerable_refusal_rate": null,
+        "false_refusal_rate": null,
+        "retrieval_latency_ms": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        },
+        "generation_latency_ms": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        },
+        "total_latency_ms": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "unanswerable": {
+        "question_count": 8,
+        "answerable_count": 0,
+        "unanswerable_count": 8,
+        "hit_at_1": null,
+        "hit_at_3": null,
+        "hit_at_5": null,
+        "mrr": null,
+        "location_hit_at_3": null,
+        "chunk_fact_recall_at_3": null,
+        "citation_accuracy": null,
+        "answer_fact_recall": null,
+        "citation_verified_rate": null,
+        "abstention_accuracy": 1.0,
+        "unanswerable_refusal_rate": 1.0,
+        "false_refusal_rate": null,
+        "retrieval_latency_ms": {
+          "n": 8,
+          "mean": 167.1373000000358,
+          "p50": 165.91965000043274,
+          "p95": 192.93919999990976
+        },
+        "generation_latency_ms": {
+          "n": 2,
+          "mean": 4446.750950000023,
+          "p50": 4446.750950000023,
+          "p95": 4529.631455000435
+        },
+        "total_latency_ms": {
+          "n": 8,
+          "mean": 1279.462162500181,
+          "p50": 183.08855000032054,
+          "p95": 4622.685544999877
+        }
+      }
+    },
+    "hybrid": {
+      "exact_code_standard": {
+        "question_count": 8,
+        "answerable_count": 8,
+        "unanswerable_count": 0,
+        "hit_at_1": 1.0,
+        "hit_at_3": 1.0,
+        "hit_at_5": 1.0,
+        "mrr": 1.0,
+        "location_hit_at_3": 1.0,
+        "chunk_fact_recall_at_3": 1.0,
+        "citation_accuracy": 1.0,
+        "answer_fact_recall": 1.0,
+        "citation_verified_rate": 1.0,
+        "abstention_accuracy": 1.0,
+        "unanswerable_refusal_rate": null,
+        "false_refusal_rate": 0.0,
+        "retrieval_latency_ms": {
+          "n": 8,
+          "mean": 169.51047499992455,
+          "p50": 165.4692500001147,
+          "p95": 197.43909499998153
+        },
+        "generation_latency_ms": {
+          "n": 8,
+          "mean": 2350.0241999998934,
+          "p50": 1699.3589999997312,
+          "p95": 4543.904414999815
+        },
+        "total_latency_ms": {
+          "n": 8,
+          "mean": 2520.334012499916,
+          "p50": 1871.374850000393,
+          "p95": 4711.541144999637
+        }
+      },
+      "semantic_paraphrase": {
+        "question_count": 0,
+        "answerable_count": 0,
+        "unanswerable_count": 0,
+        "hit_at_1": null,
+        "hit_at_3": null,
+        "hit_at_5": null,
+        "mrr": null,
+        "location_hit_at_3": null,
+        "chunk_fact_recall_at_3": null,
+        "citation_accuracy": null,
+        "answer_fact_recall": null,
+        "citation_verified_rate": null,
+        "abstention_accuracy": null,
+        "unanswerable_refusal_rate": null,
+        "false_refusal_rate": null,
+        "retrieval_latency_ms": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        },
+        "generation_latency_ms": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        },
+        "total_latency_ms": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "cross_lingual": {
+        "question_count": 0,
+        "answerable_count": 0,
+        "unanswerable_count": 0,
+        "hit_at_1": null,
+        "hit_at_3": null,
+        "hit_at_5": null,
+        "mrr": null,
+        "location_hit_at_3": null,
+        "chunk_fact_recall_at_3": null,
+        "citation_accuracy": null,
+        "answer_fact_recall": null,
+        "citation_verified_rate": null,
+        "abstention_accuracy": null,
+        "unanswerable_refusal_rate": null,
+        "false_refusal_rate": null,
+        "retrieval_latency_ms": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        },
+        "generation_latency_ms": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        },
+        "total_latency_ms": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null
+        }
+      },
+      "unanswerable": {
+        "question_count": 8,
+        "answerable_count": 0,
+        "unanswerable_count": 8,
+        "hit_at_1": null,
+        "hit_at_3": null,
+        "hit_at_5": null,
+        "mrr": null,
+        "location_hit_at_3": null,
+        "chunk_fact_recall_at_3": null,
+        "citation_accuracy": null,
+        "answer_fact_recall": null,
+        "citation_verified_rate": null,
+        "abstention_accuracy": 1.0,
+        "unanswerable_refusal_rate": 1.0,
+        "false_refusal_rate": null,
+        "retrieval_latency_ms": {
+          "n": 8,
+          "mean": 180.57821250010875,
+          "p50": 175.8167500001946,
+          "p95": 208.5820900003455
+        },
+        "generation_latency_ms": {
+          "n": 2,
+          "mean": 4848.482300000342,
+          "p50": 4848.482300000342,
+          "p95": 5274.906620000684
+        },
+        "total_latency_ms": {
+          "n": 8,
+          "mean": 1393.3489500000178,
+          "p50": 202.21440000022994,
+          "p95": 5159.036454999932
+        }
+      }
+    }
+  },
+  "per_question": {
+    "keyword": [
+      {
+        "id": "part-answerable-tr-01",
+        "category": "exact_code_standard",
+        "language": "tr",
+        "query": "SIL-750-RD için kısa süreli pik sıcaklık kaç derecedir ve en fazla kaç saat sürer?",
+        "expected_doc": "TDS-SIL750-TR.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Ürün tanımı ve termal sınırlar"
+        ],
+        "expected_facts": [
+          "+300 °C",
+          "2 saat"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": "[1] SIL-750-RD için kısa süreli pik sıcaklığı +300 °C (maks. 2 saat) dir. [1]",
+        "citation_verified": true,
+        "citations": [
+          {
+            "index": 1,
+            "chunk_id": 28,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 2.420000071525574
+          }
+        ],
+        "chunks": [
+          {
+            "chunk_id": 28,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 2.420000071525574
+          },
+          {
+            "chunk_id": 30,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 2. Fiziksel özellikler",
+            "score": 2.020000035762787
+          },
+          {
+            "chunk_id": 27,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 2.0
+          },
+          {
+            "chunk_id": 29,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 1.9933333706855774
+          },
+          {
+            "chunk_id": 26,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi",
+            "score": 1.800000011920929
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 67.40330000047834,
+          "generation_ms": 46976.433600000746,
+          "total_ms": 47044.81190000024
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0,
+          "citation_accuracy": 1.0,
+          "answer_fact_recall": 1.0,
+          "citation_verified_rate": 1.0
+        }
+      },
+      {
+        "id": "part-answerable-tr-02",
+        "category": "exact_code_standard",
+        "language": "tr",
+        "query": "EPX-420 için ASTM D1002 deneyindeki bindirme kesme dayanımı kaç MPa?",
+        "expected_doc": "TDS-EPX420-EN.pdf",
+        "expected_page": 2,
+        "expected_section_keywords": [
+          "Thermal and mechanical properties"
+        ],
+        "expected_facts": [
+          "28.5 MPa"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": "28.5 MPa [1]",
+        "citation_verified": true,
+        "citations": [
+          {
+            "index": 1,
+            "chunk_id": 20,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 2.069999988079071
+          }
+        ],
+        "chunks": [
+          {
+            "chunk_id": 20,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 2.069999988079071
+          },
+          {
+            "chunk_id": 18,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 1,
+            "section_title": "Product description and mixing",
+            "score": 1.850000023841858
+          },
+          {
+            "chunk_id": 17,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 1,
+            "section_title": null,
+            "score": 1.75
+          },
+          {
+            "chunk_id": 19,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Product description and mixing",
+            "score": 1.75
+          },
+          {
+            "chunk_id": 21,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 3,
+            "section_title": "Thermal and mechanical properties",
+            "score": 1.75
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 11.736099999325234,
+          "generation_ms": 3473.9588000002186,
+          "total_ms": 3486.431799999991
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0,
+          "citation_accuracy": 1.0,
+          "answer_fact_recall": 1.0,
+          "citation_verified_rate": 1.0
+        }
+      },
+      {
+        "id": "part-answerable-tr-03",
+        "category": "exact_code_standard",
+        "language": "tr",
+        "query": "AL-6061-T6 levhanın tipik Brinell sertliği nedir?",
+        "expected_doc": "TDS-AL6061T6-EN.pdf",
+        "expected_page": 1,
+        "expected_section_keywords": [
+          "Plate identification and mechanical properties"
+        ],
+        "expected_facts": [
+          "95 HB"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": "[1] AL-6061-T6 Aluminum Alloy Plate'nin tipik Brinell sertliği 95 HB'dir. [1]",
+        "citation_verified": true,
+        "citations": [
+          {
+            "index": 1,
+            "chunk_id": 15,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 1,
+            "section_title": "Plate identification and mechanical properties",
+            "score": 1.800000011920929
+          }
+        ],
+        "chunks": [
+          {
+            "chunk_id": 15,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 1,
+            "section_title": "Plate identification and mechanical properties",
+            "score": 1.800000011920929
+          },
+          {
+            "chunk_id": 16,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 2,
+            "section_title": "Service, finishing and joining",
+            "score": 0.75
+          },
+          {
+            "chunk_id": 24,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 2,
+            "section_title": "Mekanik özellikler ve alevlenebilirlik",
+            "score": 0.22000000149011611
+          },
+          {
+            "chunk_id": 28,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.22000000149011611
+          },
+          {
+            "chunk_id": 30,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 2. Fiziksel özellikler",
+            "score": 0.22000000149011611
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 8.571800000026997,
+          "generation_ms": 11004.94080000044,
+          "total_ms": 11014.357899999595
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0,
+          "citation_accuracy": 1.0,
+          "answer_fact_recall": 1.0,
+          "citation_verified_rate": 1.0
+        }
+      },
+      {
+        "id": "part-answerable-tr-04",
+        "category": "exact_code_standard",
+        "language": "tr",
+        "query": "PA66-GF30-BK için sürekli kullanımda izin verilen sıcaklık aralığını belirtir misin?",
+        "expected_doc": "TDS-PA66GF30-TR.pdf",
+        "expected_page": 1,
+        "expected_section_keywords": [
+          "Ürün tanımı ve kullanım sınırları"
+        ],
+        "expected_facts": [
+          "-30 °C ile +140 °C"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": "[1] PA66-GF30-BK, sürekli çalışma sıcaklığı -30 °C ile +140 °C arasında izin verilmiştir.",
+        "citation_verified": true,
+        "citations": [
+          {
+            "index": 1,
+            "chunk_id": 23,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 1,
+            "section_title": "Ürün tanımı ve kullanım sınırları",
+            "score": 2.720000023841858
+          }
+        ],
+        "chunks": [
+          {
+            "chunk_id": 23,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 1,
+            "section_title": "Ürün tanımı ve kullanım sınırları",
+            "score": 2.720000023841858
+          },
+          {
+            "chunk_id": 25,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 3,
+            "section_title": "İşleme koşulları ve depolama",
+            "score": 1.0566666555404662
+          },
+          {
+            "chunk_id": 24,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 2,
+            "section_title": "Mekanik özellikler ve alevlenebilirlik",
+            "score": 0.949999988079071
+          },
+          {
+            "chunk_id": 28,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.5200000059604645
+          },
+          {
+            "chunk_id": 29,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.29333333790302274
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 19.84179999999469,
+          "generation_ms": 11920.784999999341,
+          "total_ms": 11941.421000000446
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0,
+          "citation_accuracy": 1.0,
+          "answer_fact_recall": 1.0,
+          "citation_verified_rate": 1.0
+        }
+      },
+      {
+        "id": "part-answerable-en-01",
+        "category": "exact_code_standard",
+        "language": "en",
+        "query": "What continuous service temperature range is specified for EPX‑420?",
+        "expected_doc": "TDS-EPX420-EN.pdf",
+        "expected_page": 2,
+        "expected_section_keywords": [
+          "Thermal and mechanical properties"
+        ],
+        "expected_facts": [
+          "-40 °C to +180 °C"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": "-40 °C to +180 °C [5]",
+        "citation_verified": true,
+        "citations": [
+          {
+            "index": 5,
+            "chunk_id": 20,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 1.170000011920929
+          }
+        ],
+        "chunks": [
+          {
+            "chunk_id": 18,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 1,
+            "section_title": "Product description and mixing",
+            "score": 1.4000000059604645
+          },
+          {
+            "chunk_id": 17,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 1,
+            "section_title": null,
+            "score": 1.300000011920929
+          },
+          {
+            "chunk_id": 19,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Product description and mixing",
+            "score": 1.300000011920929
+          },
+          {
+            "chunk_id": 21,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 3,
+            "section_title": "Thermal and mechanical properties",
+            "score": 1.300000011920929
+          },
+          {
+            "chunk_id": 20,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 1.170000011920929
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 13.783099999272963,
+          "generation_ms": 4370.517100000143,
+          "total_ms": 4384.99739999952
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 0.0,
+          "citation_accuracy": 1.0,
+          "answer_fact_recall": 1.0,
+          "citation_verified_rate": 1.0
+        }
+      },
+      {
+        "id": "part-answerable-en-02",
+        "category": "exact_code_standard",
+        "language": "en",
+        "query": "What typical yield strength is specified for AL-6061-T6?",
+        "expected_doc": "TDS-AL6061T6-EN.pdf",
+        "expected_page": 1,
+        "expected_section_keywords": [
+          "Plate identification and mechanical properties"
+        ],
+        "expected_facts": [
+          "276 MPa"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": "[1] 276 MPa [1]",
+        "citation_verified": true,
+        "citations": [
+          {
+            "index": 1,
+            "chunk_id": 15,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 1,
+            "section_title": "Plate identification and mechanical properties",
+            "score": 2.320000047683716
+          }
+        ],
+        "chunks": [
+          {
+            "chunk_id": 15,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 1,
+            "section_title": "Plate identification and mechanical properties",
+            "score": 2.320000047683716
+          },
+          {
+            "chunk_id": 16,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 2,
+            "section_title": "Service, finishing and joining",
+            "score": 1.0699999880790712
+          },
+          {
+            "chunk_id": 20,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.42000001192092895
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 11.913100000128907,
+          "generation_ms": 7323.146100000486,
+          "total_ms": 7335.74359999966
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0,
+          "citation_accuracy": 1.0,
+          "answer_fact_recall": 1.0,
+          "citation_verified_rate": 1.0
+        }
+      },
+      {
+        "id": "part-answerable-en-03",
+        "category": "exact_code_standard",
+        "language": "en",
+        "query": "What fire classification does the technical sheet give for PA66-GF30-BK?",
+        "expected_doc": "TDS-PA66GF30-TR.pdf",
+        "expected_page": 2,
+        "expected_section_keywords": [
+          "Mekanik özellikler ve alevlenebilirlik"
+        ],
+        "expected_facts": [
+          "UL 94 HB"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": "UL 94 HB [2]",
+        "citation_verified": true,
+        "citations": [
+          {
+            "index": 2,
+            "chunk_id": 24,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 2,
+            "section_title": "Mekanik özellikler ve alevlenebilirlik",
+            "score": 0.949999988079071
+          }
+        ],
+        "chunks": [
+          {
+            "chunk_id": 23,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 1,
+            "section_title": "Ürün tanımı ve kullanım sınırları",
+            "score": 2.200000047683716
+          },
+          {
+            "chunk_id": 24,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 2,
+            "section_title": "Mekanik özellikler ve alevlenebilirlik",
+            "score": 0.949999988079071
+          },
+          {
+            "chunk_id": 25,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 3,
+            "section_title": "İşleme koşulları ve depolama",
+            "score": 0.949999988079071
+          },
+          {
+            "chunk_id": 22,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 3,
+            "section_title": "Surface preparation, storage and safety",
+            "score": 0.22000000149011611
+          },
+          {
+            "chunk_id": 11,
+            "document_id": 2,
+            "filename": "SOP-CAL-102-EN.md",
+            "page_number": null,
+            "section_title": "SOP-CAL-102 — Metrology & Calibration Control > 2. Calibration intervals",
+            "score": 0.07200000286102294
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 16.946699999607517,
+          "generation_ms": 5986.056699999608,
+          "total_ms": 6003.834500000266
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0,
+          "citation_accuracy": 1.0,
+          "answer_fact_recall": 1.0,
+          "citation_verified_rate": 1.0
+        }
+      },
+      {
+        "id": "part-answerable-en-04",
+        "category": "exact_code_standard",
+        "language": "en",
+        "query": "What Shore A hardness is specified for SIL-750-RD?",
+        "expected_doc": "TDS-SIL750-TR.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Fiziksel özellikler"
+        ],
+        "expected_facts": [
+          "55 ± 5"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": "[1] Shore A sertlik: 55 ± 5 [1]",
+        "citation_verified": true,
+        "citations": [
+          {
+            "index": 1,
+            "chunk_id": 30,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 2. Fiziksel özellikler",
+            "score": 1.8199999880790712
+          }
+        ],
+        "chunks": [
+          {
+            "chunk_id": 30,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 2. Fiziksel özellikler",
+            "score": 1.8199999880790712
+          },
+          {
+            "chunk_id": 27,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 1.800000011920929
+          },
+          {
+            "chunk_id": 26,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi",
+            "score": 1.600000023841858
+          },
+          {
+            "chunk_id": 28,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 1.600000023841858
+          },
+          {
+            "chunk_id": 29,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 1.600000023841858
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 10.258199999952922,
+          "generation_ms": 8727.230999999847,
+          "total_ms": 8738.134500000342
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0,
+          "citation_accuracy": 1.0,
+          "answer_fact_recall": 1.0,
+          "citation_verified_rate": 1.0
+        }
+      },
+      {
+        "id": "part-unanswerable-tr-01",
+        "category": "unanswerable",
+        "language": "tr",
+        "query": "EPX-420 ve EPX-421 için ayrı ayrı sürekli çalışma sıcaklığı aralıkları nedir?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": true,
+        "abstention_reason": "unknown_code_or_standard",
+        "answer": "Sorudaki ürün kodunu veya standardı indekslenen belgelerde doğrulayamadım.",
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 18,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 1,
+            "section_title": "Product description and mixing",
+            "score": 1.4000000059604645
+          },
+          {
+            "chunk_id": 17,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 1,
+            "section_title": null,
+            "score": 1.300000011920929
+          },
+          {
+            "chunk_id": 19,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Product description and mixing",
+            "score": 1.300000011920929
+          },
+          {
+            "chunk_id": 21,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 3,
+            "section_title": "Thermal and mechanical properties",
+            "score": 1.300000011920929
+          },
+          {
+            "chunk_id": 23,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 1,
+            "section_title": "Ürün tanımı ve kullanım sınırları",
+            "score": 0.5200000059604645
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 10.796900000059395,
+          "generation_ms": 0.0,
+          "total_ms": 11.280300000180432
+        },
+        "scores": {}
+      },
+      {
+        "id": "part-unanswerable-tr-02",
+        "category": "unanswerable",
+        "language": "tr",
+        "query": "SIL-750-RD ve SIL-751-RD için izin verilen pik sıcaklık kaç derecedir?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": true,
+        "abstention_reason": "unknown_code_or_standard",
+        "answer": "Sorudaki ürün kodunu veya standardı indekslenen belgelerde doğrulayamadım.",
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 28,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 2.12
+          },
+          {
+            "chunk_id": 27,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 2.0
+          },
+          {
+            "chunk_id": 29,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 1.9933333706855774
+          },
+          {
+            "chunk_id": 26,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi",
+            "score": 1.800000011920929
+          },
+          {
+            "chunk_id": 30,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 2. Fiziksel özellikler",
+            "score": 1.800000011920929
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 7.168400000409747,
+          "generation_ms": 0.0,
+          "total_ms": 7.6467999997476
+        },
+        "scores": {}
+      },
+      {
+        "id": "part-unanswerable-tr-03",
+        "category": "unanswerable",
+        "language": "tr",
+        "query": "PA66-GF30-BKX için sürekli çalışma sıcaklığı aralığı nedir?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": true,
+        "abstention_reason": "unknown_code_or_standard",
+        "answer": "Sorudaki ürün kodunu veya standardı indekslenen belgelerde doğrulayamadım.",
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 23,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 1,
+            "section_title": "Ürün tanımı ve kullanım sınırları",
+            "score": 1.5199999761581422
+          },
+          {
+            "chunk_id": 25,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 3,
+            "section_title": "İşleme koşulları ve depolama",
+            "score": 0.920000011920929
+          },
+          {
+            "chunk_id": 24,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 2,
+            "section_title": "Mekanik özellikler ve alevlenebilirlik",
+            "score": 0.6000000238418579
+          },
+          {
+            "chunk_id": 28,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.42000001192092895
+          },
+          {
+            "chunk_id": 29,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.32000000298023223
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 7.1259999995163525,
+          "generation_ms": 0.0,
+          "total_ms": 7.7651999999943655
+        },
+        "scores": {}
+      },
+      {
+        "id": "part-unanswerable-tr-04",
+        "category": "unanswerable",
+        "language": "tr",
+        "query": "AL-6061-T6 levhanın garantisi kaç yıl sürer?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": true,
+        "abstention_reason": "insufficient_evidence",
+        "answer": "İndekslenen belgelerde bu soruyu yanıtlamak için yeterli kanıt bulamadım.",
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 15,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 1,
+            "section_title": "Plate identification and mechanical properties",
+            "score": 1.800000011920929
+          },
+          {
+            "chunk_id": 16,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 2,
+            "section_title": "Service, finishing and joining",
+            "score": 0.75
+          },
+          {
+            "chunk_id": 28,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.0999999976158142
+          },
+          {
+            "chunk_id": 8,
+            "document_id": 1,
+            "filename": "QP-851-TR.docx",
+            "page_number": null,
+            "section_title": "4. Tedarikçi 8D takibi",
+            "score": 0.0800000023841858
+          },
+          {
+            "chunk_id": 23,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 1,
+            "section_title": "Ürün tanımı ve kullanım sınırları",
+            "score": 0.0800000023841858
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 9.67060000039055,
+          "generation_ms": 3889.5840999994107,
+          "total_ms": 3899.8777000006157
+        },
+        "scores": {}
+      },
+      {
+        "id": "part-unanswerable-en-01",
+        "category": "unanswerable",
+        "language": "en",
+        "query": "Compare the yield strengths of AL-6061-T6 and AL-6061-T7. Give the value for each part.",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": true,
+        "abstention_reason": "unknown_code_or_standard",
+        "answer": "I could not verify the product code or standard in the indexed documents.",
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 15,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 1,
+            "section_title": "Plate identification and mechanical properties",
+            "score": 2.020000035762787
+          },
+          {
+            "chunk_id": 16,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 2,
+            "section_title": "Service, finishing and joining",
+            "score": 0.8460000014305115
+          },
+          {
+            "chunk_id": 18,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 1,
+            "section_title": "Product description and mixing",
+            "score": 0.42000001192092895
+          },
+          {
+            "chunk_id": 10,
+            "document_id": 2,
+            "filename": "SOP-CAL-102-EN.md",
+            "page_number": null,
+            "section_title": "SOP-CAL-102 — Metrology & Calibration Control > 1. Scope and instrument control",
+            "score": 0.22000000149011611
+          },
+          {
+            "chunk_id": 20,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.0999999976158142
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 10.519000000385859,
+          "generation_ms": 0.0,
+          "total_ms": 11.31119999990915
+        },
+        "scores": {}
+      },
+      {
+        "id": "part-unanswerable-en-02",
+        "category": "unanswerable",
+        "language": "en",
+        "query": "What are the respective continuous temperature limits of PA66-GF30-BK and PA66-GF31-BK?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": true,
+        "abstention_reason": "unknown_code_or_standard",
+        "answer": "I could not verify the product code or standard in the indexed documents.",
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 23,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 1,
+            "section_title": "Ürün tanımı ve kullanım sınırları",
+            "score": 2.200000047683716
+          },
+          {
+            "chunk_id": 24,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 2,
+            "section_title": "Mekanik özellikler ve alevlenebilirlik",
+            "score": 0.949999988079071
+          },
+          {
+            "chunk_id": 25,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 3,
+            "section_title": "İşleme koşulları ve depolama",
+            "score": 0.949999988079071
+          },
+          {
+            "chunk_id": 20,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.5200000059604645
+          },
+          {
+            "chunk_id": 16,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 2,
+            "section_title": "Service, finishing and joining",
+            "score": 0.32000000298023223
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 6.987099999605562,
+          "generation_ms": 0.0,
+          "total_ms": 7.6720000006389455
+        },
+        "scores": {}
+      },
+      {
+        "id": "part-unanswerable-en-03",
+        "category": "unanswerable",
+        "language": "en",
+        "query": "What lap shear strength is specified for EPX-420A under ASTM D1002?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": true,
+        "abstention_reason": "unknown_code_or_standard",
+        "answer": "I could not verify the product code or standard in the indexed documents.",
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 20,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 2.12
+          },
+          {
+            "chunk_id": 18,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 1,
+            "section_title": "Product description and mixing",
+            "score": 0.8500000238418579
+          },
+          {
+            "chunk_id": 17,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 1,
+            "section_title": null,
+            "score": 0.75
+          },
+          {
+            "chunk_id": 19,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Product description and mixing",
+            "score": 0.75
+          },
+          {
+            "chunk_id": 21,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 3,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.75
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 8.036799999899813,
+          "generation_ms": 0.0,
+          "total_ms": 8.480699999381613
+        },
+        "scores": {}
+      },
+      {
+        "id": "part-unanswerable-en-04",
+        "category": "unanswerable",
+        "language": "en",
+        "query": "What is the manufacturer’s minimum order quantity for SIL-750-RD?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": true,
+        "abstention_reason": "insufficient_evidence",
+        "answer": "I could not find enough evidence in the indexed documents to answer this question.",
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 27,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 1.800000011920929
+          },
+          {
+            "chunk_id": 26,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi",
+            "score": 1.600000023841858
+          },
+          {
+            "chunk_id": 28,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 1.600000023841858
+          },
+          {
+            "chunk_id": 29,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 1.600000023841858
+          },
+          {
+            "chunk_id": 30,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 2. Fiziksel özellikler",
+            "score": 1.600000023841858
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 6.143100000372215,
+          "generation_ms": 4970.088299999588,
+          "total_ms": 4976.7062999999325
+        },
+        "scores": {}
+      }
+    ],
+    "vector": [
+      {
+        "id": "part-answerable-tr-01",
+        "category": "exact_code_standard",
+        "language": "tr",
+        "query": "SIL-750-RD için kısa süreli pik sıcaklık kaç derecedir ve en fazla kaç saat sürer?",
+        "expected_doc": "TDS-SIL750-TR.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Ürün tanımı ve termal sınırlar"
+        ],
+        "expected_facts": [
+          "+300 °C",
+          "2 saat"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": "+300 °C (maks. 2 saat) [1]",
+        "citation_verified": true,
+        "citations": [
+          {
+            "index": 1,
+            "chunk_id": 28,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.729009422751247
+          }
+        ],
+        "chunks": [
+          {
+            "chunk_id": 28,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.729009422751247
+          },
+          {
+            "chunk_id": 30,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 2. Fiziksel özellikler",
+            "score": 0.6767089945002797
+          },
+          {
+            "chunk_id": 29,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.6702077388763619
+          },
+          {
+            "chunk_id": 27,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.6330120503327947
+          },
+          {
+            "chunk_id": 26,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi",
+            "score": 0.6030029360954392
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 260.02909999988333,
+          "generation_ms": 2513.035399999353,
+          "total_ms": 2773.736799999824
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0,
+          "citation_accuracy": 1.0,
+          "answer_fact_recall": 1.0,
+          "citation_verified_rate": 1.0
+        }
+      },
+      {
+        "id": "part-answerable-tr-02",
+        "category": "exact_code_standard",
+        "language": "tr",
+        "query": "EPX-420 için ASTM D1002 deneyindeki bindirme kesme dayanımı kaç MPa?",
+        "expected_doc": "TDS-EPX420-EN.pdf",
+        "expected_page": 2,
+        "expected_section_keywords": [
+          "Thermal and mechanical properties"
+        ],
+        "expected_facts": [
+          "28.5 MPa"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": "[1] EPX-420 High-Temp Structural Epoxy Adhesive ASTM D1002 deneyindeki bindirme kesme dayanımı 28.5 MPa'dır. [1]",
+        "citation_verified": true,
+        "citations": [
+          {
+            "index": 1,
+            "chunk_id": 20,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.610306912477734
+          }
+        ],
+        "chunks": [
+          {
+            "chunk_id": 20,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.610306912477734
+          },
+          {
+            "chunk_id": 18,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 1,
+            "section_title": "Product description and mixing",
+            "score": 0.5846247122811904
+          },
+          {
+            "chunk_id": 19,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Product description and mixing",
+            "score": 0.5396432914688934
+          },
+          {
+            "chunk_id": 21,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 3,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.539531753230798
+          },
+          {
+            "chunk_id": 17,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 1,
+            "section_title": null,
+            "score": 0.5320718490864893
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 170.54319999988365,
+          "generation_ms": 3570.9141999996064,
+          "total_ms": 3742.1573000001445
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0,
+          "citation_accuracy": 1.0,
+          "answer_fact_recall": 1.0,
+          "citation_verified_rate": 1.0
+        }
+      },
+      {
+        "id": "part-answerable-tr-03",
+        "category": "exact_code_standard",
+        "language": "tr",
+        "query": "AL-6061-T6 levhanın tipik Brinell sertliği nedir?",
+        "expected_doc": "TDS-AL6061T6-EN.pdf",
+        "expected_page": 1,
+        "expected_section_keywords": [
+          "Plate identification and mechanical properties"
+        ],
+        "expected_facts": [
+          "95 HB"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": "[1] AL-6061-T6 aluminum alloy plate hardness is 95 HB. [1]",
+        "citation_verified": true,
+        "citations": [
+          {
+            "index": 1,
+            "chunk_id": 15,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 1,
+            "section_title": "Plate identification and mechanical properties",
+            "score": 0.629853160346469
+          }
+        ],
+        "chunks": [
+          {
+            "chunk_id": 15,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 1,
+            "section_title": "Plate identification and mechanical properties",
+            "score": 0.629853160346469
+          },
+          {
+            "chunk_id": 16,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 2,
+            "section_title": "Service, finishing and joining",
+            "score": 0.5881602413559328
+          },
+          {
+            "chunk_id": 24,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 2,
+            "section_title": "Mekanik özellikler ve alevlenebilirlik",
+            "score": 0.4782941626486371
+          },
+          {
+            "chunk_id": 39,
+            "document_id": 8,
+            "filename": "WI-WLD-209-TR.md",
+            "page_number": null,
+            "section_title": "WI-WLD-209 — TIG Kaynak Parametreleri ve Görsel Muayene > 1. Kapsam ve hazırlık",
+            "score": 0.466737288230339
+          },
+          {
+            "chunk_id": 30,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 2. Fiziksel özellikler",
+            "score": 0.45808928472974597
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 181.94390000007843,
+          "generation_ms": 4726.8113000000085,
+          "total_ms": 4909.708499999397
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0,
+          "citation_accuracy": 1.0,
+          "answer_fact_recall": 1.0,
+          "citation_verified_rate": 1.0
+        }
+      },
+      {
+        "id": "part-answerable-tr-04",
+        "category": "exact_code_standard",
+        "language": "tr",
+        "query": "PA66-GF30-BK için sürekli kullanımda izin verilen sıcaklık aralığını belirtir misin?",
+        "expected_doc": "TDS-PA66GF30-TR.pdf",
+        "expected_page": 1,
+        "expected_section_keywords": [
+          "Ürün tanımı ve kullanım sınırları"
+        ],
+        "expected_facts": [
+          "-30 °C ile +140 °C"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": "PA66-GF30-BK için sürekli kullanımda izin verilen sıcaklık aralığı -30 °C ile +140 °C arasında olup [1] kaydedilen bilgiler üzerinden elde edilebilir.",
+        "citation_verified": true,
+        "citations": [
+          {
+            "index": 1,
+            "chunk_id": 23,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 1,
+            "section_title": "Ürün tanımı ve kullanım sınırları",
+            "score": 0.7453703202861114
+          }
+        ],
+        "chunks": [
+          {
+            "chunk_id": 23,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 1,
+            "section_title": "Ürün tanımı ve kullanım sınırları",
+            "score": 0.7453703202861114
+          },
+          {
+            "chunk_id": 25,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 3,
+            "section_title": "İşleme koşulları ve depolama",
+            "score": 0.6609357211743488
+          },
+          {
+            "chunk_id": 24,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 2,
+            "section_title": "Mekanik özellikler ve alevlenebilirlik",
+            "score": 0.6071416139603739
+          },
+          {
+            "chunk_id": 16,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 2,
+            "section_title": "Service, finishing and joining",
+            "score": 0.5623635575338577
+          },
+          {
+            "chunk_id": 20,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.5588682679409182
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 177.85809999986668,
+          "generation_ms": 5145.656099999542,
+          "total_ms": 5324.453999999605
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0,
+          "citation_accuracy": 1.0,
+          "answer_fact_recall": 1.0,
+          "citation_verified_rate": 1.0
+        }
+      },
+      {
+        "id": "part-answerable-en-01",
+        "category": "exact_code_standard",
+        "language": "en",
+        "query": "What continuous service temperature range is specified for EPX‑420?",
+        "expected_doc": "TDS-EPX420-EN.pdf",
+        "expected_page": 2,
+        "expected_section_keywords": [
+          "Thermal and mechanical properties"
+        ],
+        "expected_facts": [
+          "-40 °C to +180 °C"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": "-40 °C to +180 °C [1]",
+        "citation_verified": true,
+        "citations": [
+          {
+            "index": 1,
+            "chunk_id": 20,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.7032433198271564
+          }
+        ],
+        "chunks": [
+          {
+            "chunk_id": 20,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.7032433198271564
+          },
+          {
+            "chunk_id": 18,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 1,
+            "section_title": "Product description and mixing",
+            "score": 0.6376475527707812
+          },
+          {
+            "chunk_id": 21,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 3,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.603905450599498
+          },
+          {
+            "chunk_id": 17,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 1,
+            "section_title": null,
+            "score": 0.5923080930343616
+          },
+          {
+            "chunk_id": 22,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 3,
+            "section_title": "Surface preparation, storage and safety",
+            "score": 0.5874058500045568
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 141.6931999992812,
+          "generation_ms": 4076.0529999997743,
+          "total_ms": 4218.5811999997895
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0,
+          "citation_accuracy": 1.0,
+          "answer_fact_recall": 1.0,
+          "citation_verified_rate": 1.0
+        }
+      },
+      {
+        "id": "part-answerable-en-02",
+        "category": "exact_code_standard",
+        "language": "en",
+        "query": "What typical yield strength is specified for AL-6061-T6?",
+        "expected_doc": "TDS-AL6061T6-EN.pdf",
+        "expected_page": 1,
+        "expected_section_keywords": [
+          "Plate identification and mechanical properties"
+        ],
+        "expected_facts": [
+          "276 MPa"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": "276 MPa [1]",
+        "citation_verified": true,
+        "citations": [
+          {
+            "index": 1,
+            "chunk_id": 15,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 1,
+            "section_title": "Plate identification and mechanical properties",
+            "score": 0.7004341068212977
+          }
+        ],
+        "chunks": [
+          {
+            "chunk_id": 15,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 1,
+            "section_title": "Plate identification and mechanical properties",
+            "score": 0.7004341068212977
+          },
+          {
+            "chunk_id": 16,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 2,
+            "section_title": "Service, finishing and joining",
+            "score": 0.6209261705699418
+          },
+          {
+            "chunk_id": 24,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 2,
+            "section_title": "Mekanik özellikler ve alevlenebilirlik",
+            "score": 0.49278598765827186
+          },
+          {
+            "chunk_id": 20,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.4785787165164981
+          },
+          {
+            "chunk_id": 40,
+            "document_id": 8,
+            "filename": "WI-WLD-209-TR.md",
+            "page_number": null,
+            "section_title": "WI-WLD-209 — TIG Kaynak Parametreleri ve Görsel Muayene > 2. Proses parametreleri",
+            "score": 0.4609949612024523
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 145.75330000025133,
+          "generation_ms": 3297.829300000558,
+          "total_ms": 3444.5009999999456
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0,
+          "citation_accuracy": 1.0,
+          "answer_fact_recall": 1.0,
+          "citation_verified_rate": 1.0
+        }
+      },
+      {
+        "id": "part-answerable-en-03",
+        "category": "exact_code_standard",
+        "language": "en",
+        "query": "What fire classification does the technical sheet give for PA66-GF30-BK?",
+        "expected_doc": "TDS-PA66GF30-TR.pdf",
+        "expected_page": 2,
+        "expected_section_keywords": [
+          "Mekanik özellikler ve alevlenebilirlik"
+        ],
+        "expected_facts": [
+          "UL 94 HB"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": "UL 94 HB [2]",
+        "citation_verified": true,
+        "citations": [
+          {
+            "index": 2,
+            "chunk_id": 24,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 2,
+            "section_title": "Mekanik özellikler ve alevlenebilirlik",
+            "score": 0.5621497237934101
+          }
+        ],
+        "chunks": [
+          {
+            "chunk_id": 23,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 1,
+            "section_title": "Ürün tanımı ve kullanım sınırları",
+            "score": 0.6159486407866391
+          },
+          {
+            "chunk_id": 24,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 2,
+            "section_title": "Mekanik özellikler ve alevlenebilirlik",
+            "score": 0.5621497237934101
+          },
+          {
+            "chunk_id": 25,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 3,
+            "section_title": "İşleme koşulları ve depolama",
+            "score": 0.5075470680897868
+          },
+          {
+            "chunk_id": 16,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 2,
+            "section_title": "Service, finishing and joining",
+            "score": 0.4547637647824446
+          },
+          {
+            "chunk_id": 15,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 1,
+            "section_title": "Plate identification and mechanical properties",
+            "score": 0.43512981767194747
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 184.63729999984935,
+          "generation_ms": 2368.206199999804,
+          "total_ms": 2553.703599999608
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0,
+          "citation_accuracy": 1.0,
+          "answer_fact_recall": 1.0,
+          "citation_verified_rate": 1.0
+        }
+      },
+      {
+        "id": "part-answerable-en-04",
+        "category": "exact_code_standard",
+        "language": "en",
+        "query": "What Shore A hardness is specified for SIL-750-RD?",
+        "expected_doc": "TDS-SIL750-TR.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Fiziksel özellikler"
+        ],
+        "expected_facts": [
+          "55 ± 5"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": "[1] The Shore A hardness specified for SIL-750-RD is 55 ± 5 [1].",
+        "citation_verified": true,
+        "citations": [
+          {
+            "index": 1,
+            "chunk_id": 30,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 2. Fiziksel özellikler",
+            "score": 0.6660954755260419
+          }
+        ],
+        "chunks": [
+          {
+            "chunk_id": 30,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 2. Fiziksel özellikler",
+            "score": 0.6660954755260419
+          },
+          {
+            "chunk_id": 26,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi",
+            "score": 0.5594243573970904
+          },
+          {
+            "chunk_id": 27,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.5541917415971612
+          },
+          {
+            "chunk_id": 28,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.5440726170604803
+          },
+          {
+            "chunk_id": 29,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.5239608855294163
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 155.17759999966074,
+          "generation_ms": 4365.658400000029,
+          "total_ms": 4521.611099999973
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0,
+          "citation_accuracy": 1.0,
+          "answer_fact_recall": 1.0,
+          "citation_verified_rate": 1.0
+        }
+      },
+      {
+        "id": "part-unanswerable-tr-01",
+        "category": "unanswerable",
+        "language": "tr",
+        "query": "EPX-420 ve EPX-421 için ayrı ayrı sürekli çalışma sıcaklığı aralıkları nedir?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": true,
+        "abstention_reason": "unknown_code_or_standard",
+        "answer": "Sorudaki ürün kodunu veya standardı indekslenen belgelerde doğrulayamadım.",
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 20,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.6437171889459321
+          },
+          {
+            "chunk_id": 18,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 1,
+            "section_title": "Product description and mixing",
+            "score": 0.6216160308652094
+          },
+          {
+            "chunk_id": 21,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 3,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.5790124896500255
+          },
+          {
+            "chunk_id": 19,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Product description and mixing",
+            "score": 0.5733232327305432
+          },
+          {
+            "chunk_id": 17,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 1,
+            "section_title": null,
+            "score": 0.5704732619287399
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 145.39779999995517,
+          "generation_ms": 0.0,
+          "total_ms": 145.89640000031068
+        },
+        "scores": {}
+      },
+      {
+        "id": "part-unanswerable-tr-02",
+        "category": "unanswerable",
+        "language": "tr",
+        "query": "SIL-750-RD ve SIL-751-RD için izin verilen pik sıcaklık kaç derecedir?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": true,
+        "abstention_reason": "unknown_code_or_standard",
+        "answer": "Sorudaki ürün kodunu veya standardı indekslenen belgelerde doğrulayamadım.",
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 28,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.6998204976373915
+          },
+          {
+            "chunk_id": 29,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.6841173925119894
+          },
+          {
+            "chunk_id": 27,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.6483341069022457
+          },
+          {
+            "chunk_id": 30,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 2. Fiziksel özellikler",
+            "score": 0.6405257890414983
+          },
+          {
+            "chunk_id": 26,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi",
+            "score": 0.6163396284276648
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 171.51660000035918,
+          "generation_ms": 0.0,
+          "total_ms": 172.00899999988906
+        },
+        "scores": {}
+      },
+      {
+        "id": "part-unanswerable-tr-03",
+        "category": "unanswerable",
+        "language": "tr",
+        "query": "PA66-GF30-BKX için sürekli çalışma sıcaklığı aralığı nedir?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": true,
+        "abstention_reason": "unknown_code_or_standard",
+        "answer": "Sorudaki ürün kodunu veya standardı indekslenen belgelerde doğrulayamadım.",
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 23,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 1,
+            "section_title": "Ürün tanımı ve kullanım sınırları",
+            "score": 0.6874946225418015
+          },
+          {
+            "chunk_id": 25,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 3,
+            "section_title": "İşleme koşulları ve depolama",
+            "score": 0.6169794430149033
+          },
+          {
+            "chunk_id": 20,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.5783743420169944
+          },
+          {
+            "chunk_id": 24,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 2,
+            "section_title": "Mekanik özellikler ve alevlenebilirlik",
+            "score": 0.5592579649552532
+          },
+          {
+            "chunk_id": 16,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 2,
+            "section_title": "Service, finishing and joining",
+            "score": 0.5279807167041963
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 177.85120000007737,
+          "generation_ms": 0.0,
+          "total_ms": 178.60790000031557
+        },
+        "scores": {}
+      },
+      {
+        "id": "part-unanswerable-tr-04",
+        "category": "unanswerable",
+        "language": "tr",
+        "query": "AL-6061-T6 levhanın garantisi kaç yıl sürer?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": true,
+        "abstention_reason": "insufficient_evidence",
+        "answer": "İndekslenen belgelerde bu soruyu yanıtlamak için yeterli kanıt bulamadım.",
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 15,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 1,
+            "section_title": "Plate identification and mechanical properties",
+            "score": 0.640908780693833
+          },
+          {
+            "chunk_id": 16,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 2,
+            "section_title": "Service, finishing and joining",
+            "score": 0.6194353530771803
+          },
+          {
+            "chunk_id": 22,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 3,
+            "section_title": "Surface preparation, storage and safety",
+            "score": 0.47770245933039357
+          },
+          {
+            "chunk_id": 20,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.45812296368158734
+          },
+          {
+            "chunk_id": 23,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 1,
+            "section_title": "Ürün tanımı ve kullanım sınırları",
+            "score": 0.44852612671402703
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 140.77369999995426,
+          "generation_ms": 4538.840400000481,
+          "total_ms": 4680.364599999848
+        },
+        "scores": {}
+      },
+      {
+        "id": "part-unanswerable-en-01",
+        "category": "unanswerable",
+        "language": "en",
+        "query": "Compare the yield strengths of AL-6061-T6 and AL-6061-T7. Give the value for each part.",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": true,
+        "abstention_reason": "unknown_code_or_standard",
+        "answer": "I could not verify the product code or standard in the indexed documents.",
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 15,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 1,
+            "section_title": "Plate identification and mechanical properties",
+            "score": 0.6668594281339988
+          },
+          {
+            "chunk_id": 16,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 2,
+            "section_title": "Service, finishing and joining",
+            "score": 0.5828621040069311
+          },
+          {
+            "chunk_id": 24,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 2,
+            "section_title": "Mekanik özellikler ve alevlenebilirlik",
+            "score": 0.45538845392403327
+          },
+          {
+            "chunk_id": 30,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 2. Fiziksel özellikler",
+            "score": 0.446356772350613
+          },
+          {
+            "chunk_id": 40,
+            "document_id": 8,
+            "filename": "WI-WLD-209-TR.md",
+            "page_number": null,
+            "section_title": "WI-WLD-209 — TIG Kaynak Parametreleri ve Görsel Muayene > 2. Proses parametreleri",
+            "score": 0.4289453283743907
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 158.18099999978585,
+          "generation_ms": 0.0,
+          "total_ms": 158.90420000050653
+        },
+        "scores": {}
+      },
+      {
+        "id": "part-unanswerable-en-02",
+        "category": "unanswerable",
+        "language": "en",
+        "query": "What are the respective continuous temperature limits of PA66-GF30-BK and PA66-GF31-BK?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": true,
+        "abstention_reason": "unknown_code_or_standard",
+        "answer": "I could not verify the product code or standard in the indexed documents.",
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 23,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 1,
+            "section_title": "Ürün tanımı ve kullanım sınırları",
+            "score": 0.6594445876116299
+          },
+          {
+            "chunk_id": 25,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 3,
+            "section_title": "İşleme koşulları ve depolama",
+            "score": 0.5591080784797708
+          },
+          {
+            "chunk_id": 24,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 2,
+            "section_title": "Mekanik özellikler ve alevlenebilirlik",
+            "score": 0.5476159566917667
+          },
+          {
+            "chunk_id": 20,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.48631698056257
+          },
+          {
+            "chunk_id": 16,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 2,
+            "section_title": "Service, finishing and joining",
+            "score": 0.4770897003519313
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 186.8226999995386,
+          "generation_ms": 0.0,
+          "total_ms": 187.5692000003255
+        },
+        "scores": {}
+      },
+      {
+        "id": "part-unanswerable-en-03",
+        "category": "unanswerable",
+        "language": "en",
+        "query": "What lap shear strength is specified for EPX-420A under ASTM D1002?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": true,
+        "abstention_reason": "unknown_code_or_standard",
+        "answer": "I could not verify the product code or standard in the indexed documents.",
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 20,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.6620194517362457
+          },
+          {
+            "chunk_id": 21,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 3,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.5644974525864428
+          },
+          {
+            "chunk_id": 19,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Product description and mixing",
+            "score": 0.5615664051095997
+          },
+          {
+            "chunk_id": 18,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 1,
+            "section_title": "Product description and mixing",
+            "score": 0.5550098550343325
+          },
+          {
+            "chunk_id": 17,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 1,
+            "section_title": null,
+            "score": 0.5483676310462228
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 196.23270000010962,
+          "generation_ms": 0.0,
+          "total_ms": 196.77870000032271
+        },
+        "scores": {}
+      },
+      {
+        "id": "part-unanswerable-en-04",
+        "category": "unanswerable",
+        "language": "en",
+        "query": "What is the manufacturer’s minimum order quantity for SIL-750-RD?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": true,
+        "abstention_reason": "insufficient_evidence",
+        "answer": "I could not find enough evidence in the indexed documents to answer this question.",
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 27,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.6059342405561049
+          },
+          {
+            "chunk_id": 28,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.5968528318133131
+          },
+          {
+            "chunk_id": 30,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 2. Fiziksel özellikler",
+            "score": 0.5893304944039438
+          },
+          {
+            "chunk_id": 26,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi",
+            "score": 0.5785668004821392
+          },
+          {
+            "chunk_id": 29,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.5541280306807101
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 160.3227000005063,
+          "generation_ms": 4354.661499999565,
+          "total_ms": 4515.56729999993
+        },
+        "scores": {}
+      }
+    ],
+    "hybrid": [
+      {
+        "id": "part-answerable-tr-01",
+        "category": "exact_code_standard",
+        "language": "tr",
+        "query": "SIL-750-RD için kısa süreli pik sıcaklık kaç derecedir ve en fazla kaç saat sürer?",
+        "expected_doc": "TDS-SIL750-TR.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Ürün tanımı ve termal sınırlar"
+        ],
+        "expected_facts": [
+          "+300 °C",
+          "2 saat"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": "+300 °C (maks. 2 saat) [1]",
+        "citation_verified": true,
+        "citations": [
+          {
+            "index": 1,
+            "chunk_id": 28,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.018032786885245903
+          }
+        ],
+        "chunks": [
+          {
+            "chunk_id": 28,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.018032786885245903
+          },
+          {
+            "chunk_id": 30,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 2. Fiziksel özellikler",
+            "score": 0.017768376520359598
+          },
+          {
+            "chunk_id": 29,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.017400752992453812
+          },
+          {
+            "chunk_id": 27,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.017375951405152225
+          },
+          {
+            "chunk_id": 26,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi",
+            "score": 0.017023959646910468
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 205.7740999998714,
+          "generation_ms": 1049.0779000001567,
+          "total_ms": 1255.4645999998684
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0,
+          "citation_accuracy": 1.0,
+          "answer_fact_recall": 1.0,
+          "citation_verified_rate": 1.0
+        }
+      },
+      {
+        "id": "part-answerable-tr-02",
+        "category": "exact_code_standard",
+        "language": "tr",
+        "query": "EPX-420 için ASTM D1002 deneyindeki bindirme kesme dayanımı kaç MPa?",
+        "expected_doc": "TDS-EPX420-EN.pdf",
+        "expected_page": 2,
+        "expected_section_keywords": [
+          "Thermal and mechanical properties"
+        ],
+        "expected_facts": [
+          "28.5 MPa"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": "28.5 MPa [1]",
+        "citation_verified": true,
+        "citations": [
+          {
+            "index": 1,
+            "chunk_id": 20,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.018032786885245903
+          }
+        ],
+        "chunks": [
+          {
+            "chunk_id": 20,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.018032786885245903
+          },
+          {
+            "chunk_id": 18,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 1,
+            "section_title": "Product description and mixing",
+            "score": 0.017768376520359598
+          },
+          {
+            "chunk_id": 19,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Product description and mixing",
+            "score": 0.017400752992453812
+          },
+          {
+            "chunk_id": 17,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 1,
+            "section_title": null,
+            "score": 0.01724373986669069
+          },
+          {
+            "chunk_id": 21,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 3,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.017156171185372007
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 181.95980000018608,
+          "generation_ms": 1268.4337000000596,
+          "total_ms": 1451.1881000007634
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0,
+          "citation_accuracy": 1.0,
+          "answer_fact_recall": 1.0,
+          "citation_verified_rate": 1.0
+        }
+      },
+      {
+        "id": "part-answerable-tr-03",
+        "category": "exact_code_standard",
+        "language": "tr",
+        "query": "AL-6061-T6 levhanın tipik Brinell sertliği nedir?",
+        "expected_doc": "TDS-AL6061T6-EN.pdf",
+        "expected_page": 1,
+        "expected_section_keywords": [
+          "Plate identification and mechanical properties"
+        ],
+        "expected_facts": [
+          "95 HB"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": "[1] [1] AL-6061-T6 aluminum alloy plate hardness is 95 HB.",
+        "citation_verified": true,
+        "citations": [
+          {
+            "index": 1,
+            "chunk_id": 15,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 1,
+            "section_title": "Plate identification and mechanical properties",
+            "score": 0.018032786885245903
+          }
+        ],
+        "chunks": [
+          {
+            "chunk_id": 15,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 1,
+            "section_title": "Plate identification and mechanical properties",
+            "score": 0.018032786885245903
+          },
+          {
+            "chunk_id": 16,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 2,
+            "section_title": "Service, finishing and joining",
+            "score": 0.017768376520359598
+          },
+          {
+            "chunk_id": 24,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 2,
+            "section_title": "Mekanik özellikler ve alevlenebilirlik",
+            "score": 0.00873015873015873
+          },
+          {
+            "chunk_id": 39,
+            "document_id": 8,
+            "filename": "WI-WLD-209-TR.md",
+            "page_number": null,
+            "section_title": "WI-WLD-209 — TIG Kaynak Parametreleri ve Görsel Muayene > 1. Kapsam ve hazırlık",
+            "score": 0.00859375
+          },
+          {
+            "chunk_id": 30,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 2. Fiziksel özellikler",
+            "score": 0.008461538461538463
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 178.61139999968145,
+          "generation_ms": 4207.344099999318,
+          "total_ms": 4386.828899999273
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0,
+          "citation_accuracy": 1.0,
+          "answer_fact_recall": 1.0,
+          "citation_verified_rate": 1.0
+        }
+      },
+      {
+        "id": "part-answerable-tr-04",
+        "category": "exact_code_standard",
+        "language": "tr",
+        "query": "PA66-GF30-BK için sürekli kullanımda izin verilen sıcaklık aralığını belirtir misin?",
+        "expected_doc": "TDS-PA66GF30-TR.pdf",
+        "expected_page": 1,
+        "expected_section_keywords": [
+          "Ürün tanımı ve kullanım sınırları"
+        ],
+        "expected_facts": [
+          "-30 °C ile +140 °C"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": "PA66-GF30-BK için sürekli kullanımda izin verilen sıcaklık aralığı -30 °C ile +140 °C arasında olmalıdır [1].",
+        "citation_verified": true,
+        "citations": [
+          {
+            "index": 1,
+            "chunk_id": 23,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 1,
+            "section_title": "Ürün tanımı ve kullanım sınırları",
+            "score": 0.018032786885245903
+          }
+        ],
+        "chunks": [
+          {
+            "chunk_id": 23,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 1,
+            "section_title": "Ürün tanımı ve kullanım sınırları",
+            "score": 0.018032786885245903
+          },
+          {
+            "chunk_id": 25,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 3,
+            "section_title": "İşleme koşulları ve depolama",
+            "score": 0.017768376520359598
+          },
+          {
+            "chunk_id": 24,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 2,
+            "section_title": "Mekanik özellikler ve alevlenebilirlik",
+            "score": 0.017512360135310955
+          },
+          {
+            "chunk_id": 16,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 2,
+            "section_title": "Service, finishing and joining",
+            "score": 0.00859375
+          },
+          {
+            "chunk_id": 20,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.008461538461538463
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 160.32199999972363,
+          "generation_ms": 2130.2842999994027,
+          "total_ms": 2291.5616000000227
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0,
+          "citation_accuracy": 1.0,
+          "answer_fact_recall": 1.0,
+          "citation_verified_rate": 1.0
+        }
+      },
+      {
+        "id": "part-answerable-en-01",
+        "category": "exact_code_standard",
+        "language": "en",
+        "query": "What continuous service temperature range is specified for EPX‑420?",
+        "expected_doc": "TDS-EPX420-EN.pdf",
+        "expected_page": 2,
+        "expected_section_keywords": [
+          "Thermal and mechanical properties"
+        ],
+        "expected_facts": [
+          "-40 °C to +180 °C"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": "-40 °C to +180 °C [2]",
+        "citation_verified": true,
+        "citations": [
+          {
+            "index": 2,
+            "chunk_id": 20,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.017578814627994956
+          }
+        ],
+        "chunks": [
+          {
+            "chunk_id": 18,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 1,
+            "section_title": "Product description and mixing",
+            "score": 0.017887361184558435
+          },
+          {
+            "chunk_id": 20,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.017578814627994956
+          },
+          {
+            "chunk_id": 17,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 1,
+            "section_title": null,
+            "score": 0.017491158778424117
+          },
+          {
+            "chunk_id": 21,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 3,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.017400752992453812
+          },
+          {
+            "chunk_id": 19,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Product description and mixing",
+            "score": 0.01711553473848556
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 151.16609999950015,
+          "generation_ms": 4129.767100000208,
+          "total_ms": 4281.6069000000425
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0,
+          "citation_accuracy": 1.0,
+          "answer_fact_recall": 1.0,
+          "citation_verified_rate": 1.0
+        }
+      },
+      {
+        "id": "part-answerable-en-02",
+        "category": "exact_code_standard",
+        "language": "en",
+        "query": "What typical yield strength is specified for AL-6061-T6?",
+        "expected_doc": "TDS-AL6061T6-EN.pdf",
+        "expected_page": 1,
+        "expected_section_keywords": [
+          "Plate identification and mechanical properties"
+        ],
+        "expected_facts": [
+          "276 MPa"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": "276 MPa [1]",
+        "citation_verified": true,
+        "citations": [
+          {
+            "index": 1,
+            "chunk_id": 15,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 1,
+            "section_title": "Plate identification and mechanical properties",
+            "score": 0.018032786885245903
+          }
+        ],
+        "chunks": [
+          {
+            "chunk_id": 15,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 1,
+            "section_title": "Plate identification and mechanical properties",
+            "score": 0.018032786885245903
+          },
+          {
+            "chunk_id": 16,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 2,
+            "section_title": "Service, finishing and joining",
+            "score": 0.017768376520359598
+          },
+          {
+            "chunk_id": 24,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 2,
+            "section_title": "Mekanik özellikler ve alevlenebilirlik",
+            "score": 0.00873015873015873
+          },
+          {
+            "chunk_id": 20,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.00859375
+          },
+          {
+            "chunk_id": 40,
+            "document_id": 8,
+            "filename": "WI-WLD-209-TR.md",
+            "page_number": null,
+            "section_title": "WI-WLD-209 — TIG Kaynak Parametreleri ve Görsel Muayene > 2. Proses parametreleri",
+            "score": 0.008461538461538463
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 170.31820000011066,
+          "generation_ms": 622.2294999997757,
+          "total_ms": 793.4550999998464
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0,
+          "citation_accuracy": 1.0,
+          "answer_fact_recall": 1.0,
+          "citation_verified_rate": 1.0
+        }
+      },
+      {
+        "id": "part-answerable-en-03",
+        "category": "exact_code_standard",
+        "language": "en",
+        "query": "What fire classification does the technical sheet give for PA66-GF30-BK?",
+        "expected_doc": "TDS-PA66GF30-TR.pdf",
+        "expected_page": 2,
+        "expected_section_keywords": [
+          "Mekanik özellikler ve alevlenebilirlik"
+        ],
+        "expected_facts": [
+          "UL 94 HB"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": "UL 94 HB [2]",
+        "citation_verified": true,
+        "citations": [
+          {
+            "index": 2,
+            "chunk_id": 24,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 2,
+            "section_title": "Mekanik özellikler ve alevlenebilirlik",
+            "score": 0.017768376520359598
+          }
+        ],
+        "chunks": [
+          {
+            "chunk_id": 23,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 1,
+            "section_title": "Ürün tanımı ve kullanım sınırları",
+            "score": 0.018032786885245903
+          },
+          {
+            "chunk_id": 24,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 2,
+            "section_title": "Mekanik özellikler ve alevlenebilirlik",
+            "score": 0.017768376520359598
+          },
+          {
+            "chunk_id": 25,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 3,
+            "section_title": "İşleme koşulları ve depolama",
+            "score": 0.017512360135310955
+          },
+          {
+            "chunk_id": 16,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 2,
+            "section_title": "Service, finishing and joining",
+            "score": 0.00859375
+          },
+          {
+            "chunk_id": 15,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 1,
+            "section_title": "Plate identification and mechanical properties",
+            "score": 0.008461538461538463
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 147.31190000020433,
+          "generation_ms": 667.9278000001432,
+          "total_ms": 816.180699999677
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0,
+          "citation_accuracy": 1.0,
+          "answer_fact_recall": 1.0,
+          "citation_verified_rate": 1.0
+        }
+      },
+      {
+        "id": "part-answerable-en-04",
+        "category": "exact_code_standard",
+        "language": "en",
+        "query": "What Shore A hardness is specified for SIL-750-RD?",
+        "expected_doc": "TDS-SIL750-TR.md",
+        "expected_page": null,
+        "expected_section_keywords": [
+          "Fiziksel özellikler"
+        ],
+        "expected_facts": [
+          "55 ± 5"
+        ],
+        "expected_abstention": false,
+        "abstained": false,
+        "abstention_reason": null,
+        "answer": "[1] The Shore A hardness specified for SIL-750-RD is 55 ± 5 [1].",
+        "citation_verified": true,
+        "citations": [
+          {
+            "index": 1,
+            "chunk_id": 30,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 2. Fiziksel özellikler",
+            "score": 0.018032786885245903
+          }
+        ],
+        "chunks": [
+          {
+            "chunk_id": 30,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 2. Fiziksel özellikler",
+            "score": 0.018032786885245903
+          },
+          {
+            "chunk_id": 26,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi",
+            "score": 0.01765316914708771
+          },
+          {
+            "chunk_id": 27,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.017627567508582846
+          },
+          {
+            "chunk_id": 28,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.017264344262295082
+          },
+          {
+            "chunk_id": 29,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.017023959646910468
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 160.62030000011873,
+          "generation_ms": 4725.129200000083,
+          "total_ms": 4886.3861999998335
+        },
+        "scores": {
+          "hit_at_1": 1.0,
+          "hit_at_3": 1.0,
+          "hit_at_5": 1.0,
+          "mrr": 1.0,
+          "location_hit_at_3": 1.0,
+          "chunk_fact_recall_at_3": 1.0,
+          "citation_accuracy": 1.0,
+          "answer_fact_recall": 1.0,
+          "citation_verified_rate": 1.0
+        }
+      },
+      {
+        "id": "part-unanswerable-tr-01",
+        "category": "unanswerable",
+        "language": "tr",
+        "query": "EPX-420 ve EPX-421 için ayrı ayrı sürekli çalışma sıcaklığı aralıkları nedir?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": true,
+        "abstention_reason": "unknown_code_or_standard",
+        "answer": "Sorudaki ürün kodunu veya standardı indekslenen belgelerde doğrulayamadım.",
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 18,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 1,
+            "section_title": "Product description and mixing",
+            "score": 0.017067689053410894
+          },
+          {
+            "chunk_id": 20,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.016759142496847415
+          },
+          {
+            "chunk_id": 21,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 3,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.01658108086130627
+          },
+          {
+            "chunk_id": 19,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Product description and mixing",
+            "score": 0.016556279274004684
+          },
+          {
+            "chunk_id": 17,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 1,
+            "section_title": null,
+            "score": 0.016539275108815036
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 197.55269999950542,
+          "generation_ms": 0.0,
+          "total_ms": 198.27910000003612
+        },
+        "scores": {}
+      },
+      {
+        "id": "part-unanswerable-tr-02",
+        "category": "unanswerable",
+        "language": "tr",
+        "query": "SIL-750-RD ve SIL-751-RD için izin verilen pik sıcaklık kaç derecedir?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": true,
+        "abstention_reason": "unknown_code_or_standard",
+        "answer": "Sorudaki ürün kodunu veya standardı indekslenen belgelerde doğrulayamadım.",
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 28,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.01721311475409836
+          },
+          {
+            "chunk_id": 29,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.01683349701594017
+          },
+          {
+            "chunk_id": 27,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.016807895377435305
+          },
+          {
+            "chunk_id": 30,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 2. Fiziksel özellikler",
+            "score": 0.016336499054224466
+          },
+          {
+            "chunk_id": 26,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi",
+            "score": 0.016312460592686005
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 153.86390000003303,
+          "generation_ms": 0.0,
+          "total_ms": 154.37560000009398
+        },
+        "scores": {}
+      },
+      {
+        "id": "part-unanswerable-tr-03",
+        "category": "unanswerable",
+        "language": "tr",
+        "query": "PA66-GF30-BKX için sürekli çalışma sıcaklığı aralığı nedir?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": true,
+        "abstention_reason": "unknown_code_or_standard",
+        "answer": "Sorudaki ürün kodunu veya standardı indekslenen belgelerde doğrulayamadım.",
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 23,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 1,
+            "section_title": "Ürün tanımı ve kullanım sınırları",
+            "score": 0.01639344262295082
+          },
+          {
+            "chunk_id": 25,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 3,
+            "section_title": "İşleme koşulları ve depolama",
+            "score": 0.008870967741935484
+          },
+          {
+            "chunk_id": 20,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.00873015873015873
+          },
+          {
+            "chunk_id": 24,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 2,
+            "section_title": "Mekanik özellikler ve alevlenebilirlik",
+            "score": 0.00859375
+          },
+          {
+            "chunk_id": 16,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 2,
+            "section_title": "Service, finishing and joining",
+            "score": 0.008461538461538463
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 210.1650000004156,
+          "generation_ms": 0.0,
+          "total_ms": 210.88239999971847
+        },
+        "scores": {}
+      },
+      {
+        "id": "part-unanswerable-tr-04",
+        "category": "unanswerable",
+        "language": "tr",
+        "query": "AL-6061-T6 levhanın garantisi kaç yıl sürer?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": true,
+        "abstention_reason": "insufficient_evidence",
+        "answer": "İndekslenen belgelerde bu soruyu yanıtlamak için yeterli kanıt bulamadım.",
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 15,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 1,
+            "section_title": "Plate identification and mechanical properties",
+            "score": 0.018032786885245903
+          },
+          {
+            "chunk_id": 16,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 2,
+            "section_title": "Service, finishing and joining",
+            "score": 0.017768376520359598
+          },
+          {
+            "chunk_id": 22,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 3,
+            "section_title": "Surface preparation, storage and safety",
+            "score": 0.00873015873015873
+          },
+          {
+            "chunk_id": 20,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.00859375
+          },
+          {
+            "chunk_id": 23,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 1,
+            "section_title": "Ürün tanımı ve kullanım sınırları",
+            "score": 0.008461538461538463
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 159.78369999993447,
+          "generation_ms": 4374.677499999962,
+          "total_ms": 4535.18940000049
+        },
+        "scores": {}
+      },
+      {
+        "id": "part-unanswerable-en-01",
+        "category": "unanswerable",
+        "language": "en",
+        "query": "Compare the yield strengths of AL-6061-T6 and AL-6061-T7. Give the value for each part.",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": true,
+        "abstention_reason": "unknown_code_or_standard",
+        "answer": "I could not verify the product code or standard in the indexed documents.",
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 15,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 1,
+            "section_title": "Plate identification and mechanical properties",
+            "score": 0.01721311475409836
+          },
+          {
+            "chunk_id": 16,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 2,
+            "section_title": "Service, finishing and joining",
+            "score": 0.016948704389212057
+          },
+          {
+            "chunk_id": 24,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 2,
+            "section_title": "Mekanik özellikler ve alevlenebilirlik",
+            "score": 0.00873015873015873
+          },
+          {
+            "chunk_id": 30,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 2. Fiziksel özellikler",
+            "score": 0.00859375
+          },
+          {
+            "chunk_id": 40,
+            "document_id": 8,
+            "filename": "WI-WLD-209-TR.md",
+            "page_number": null,
+            "section_title": "WI-WLD-209 — TIG Kaynak Parametreleri ve Görsel Muayene > 2. Proses parametreleri",
+            "score": 0.008461538461538463
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 179.60149999998976,
+          "generation_ms": 0.0,
+          "total_ms": 180.2362999997058
+        },
+        "scores": {}
+      },
+      {
+        "id": "part-unanswerable-en-02",
+        "category": "unanswerable",
+        "language": "en",
+        "query": "What are the respective continuous temperature limits of PA66-GF30-BK and PA66-GF31-BK?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": true,
+        "abstention_reason": "unknown_code_or_standard",
+        "answer": "I could not verify the product code or standard in the indexed documents.",
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 23,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 1,
+            "section_title": "Ürün tanımı ve kullanım sınırları",
+            "score": 0.01721311475409836
+          },
+          {
+            "chunk_id": 25,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 3,
+            "section_title": "İşleme koşulları ve depolama",
+            "score": 0.01683349701594017
+          },
+          {
+            "chunk_id": 24,
+            "document_id": 5,
+            "filename": "TDS-PA66GF30-TR.pdf",
+            "page_number": 2,
+            "section_title": "Mekanik özellikler ve alevlenebilirlik",
+            "score": 0.016807895377435305
+          },
+          {
+            "chunk_id": 20,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.00859375
+          },
+          {
+            "chunk_id": 16,
+            "document_id": 3,
+            "filename": "TDS-AL6061T6-EN.pdf",
+            "page_number": 2,
+            "section_title": "Service, finishing and joining",
+            "score": 0.008461538461538463
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 165.984500000377,
+          "generation_ms": 0.0,
+          "total_ms": 166.7250000000422
+        },
+        "scores": {}
+      },
+      {
+        "id": "part-unanswerable-en-03",
+        "category": "unanswerable",
+        "language": "en",
+        "query": "What lap shear strength is specified for EPX-420A under ASTM D1002?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": true,
+        "abstention_reason": "unknown_code_or_standard",
+        "answer": "I could not verify the product code or standard in the indexed documents.",
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 20,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.01721311475409836
+          },
+          {
+            "chunk_id": 18,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 1,
+            "section_title": "Product description and mixing",
+            "score": 0.016671486647276575
+          },
+          {
+            "chunk_id": 21,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 3,
+            "section_title": "Thermal and mechanical properties",
+            "score": 0.016613716796159948
+          },
+          {
+            "chunk_id": 19,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 2,
+            "section_title": "Product description and mixing",
+            "score": 0.01658108086130627
+          },
+          {
+            "chunk_id": 17,
+            "document_id": 4,
+            "filename": "TDS-EPX420-EN.pdf",
+            "page_number": 1,
+            "section_title": null,
+            "score": 0.016424067735543148
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 205.64240000021528,
+          "generation_ms": 0.0,
+          "total_ms": 206.14970000042376
+        },
+        "scores": {}
+      },
+      {
+        "id": "part-unanswerable-en-04",
+        "category": "unanswerable",
+        "language": "en",
+        "query": "What is the manufacturer’s minimum order quantity for SIL-750-RD?",
+        "expected_doc": null,
+        "expected_page": null,
+        "expected_section_keywords": [],
+        "expected_facts": [],
+        "expected_abstention": true,
+        "abstained": true,
+        "abstention_reason": "insufficient_evidence",
+        "answer": "I could not find enough evidence in the indexed documents to answer this question.",
+        "citation_verified": false,
+        "citations": [],
+        "chunks": [
+          {
+            "chunk_id": 27,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.018032786885245903
+          },
+          {
+            "chunk_id": 28,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.01765316914708771
+          },
+          {
+            "chunk_id": 26,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi",
+            "score": 0.017491158778424117
+          },
+          {
+            "chunk_id": 30,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 2. Fiziksel özellikler",
+            "score": 0.017292579915530737
+          },
+          {
+            "chunk_id": 29,
+            "document_id": 6,
+            "filename": "TDS-SIL750-TR.md",
+            "page_number": null,
+            "section_title": "SIL-750-RD — Yüksek Sıcaklık Silikon Conta Malzemesi > 1. Ürün tanımı ve termal sınırlar",
+            "score": 0.017132132723833546
+          }
+        ],
+        "latency_ms": {
+          "retrieval_ms": 172.03200000039942,
+          "generation_ms": 5322.287100000722,
+          "total_ms": 5494.954099999632
+        },
+        "scores": {}
+      }
+    ]
+  }
+}

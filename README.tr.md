@@ -35,7 +35,7 @@ flowchart TD
 
 ## Değerlendirme
 
-Orijinal **temel test (smoke) seti**, sekiz orijinal dokümanı kullanır ve 32 Türkçe/İngilizce soru içerir. Aşağıdaki sonuçlar, CPU üzerinde ilk beş parça için `bge-m3` gömmeleri ve `qwen2.5:3b` yanıt üretimiyle ölçüldü. [Veri seti](eval/dataset.json), [tam rapor](eval/results/report.md) ve [soru bazında JSON](eval/results/latest.json).
+Önceki **temel test (smoke) seti**, sekiz orijinal dokümanı kullanır ve 32 Türkçe/İngilizce soru içerir. Aşağıdaki sonuçlar, CPU üzerinde ilk beş parça için `bge-m3` gömmeleri ve `qwen2.5:3b` yanıt üretimiyle ölçüldü. [Veri seti](eval/dataset.json), [tam rapor](eval/results/report.md) ve [soru bazında JSON](eval/results/latest.json).
 
 ### Genel sonuçlar
 
@@ -157,6 +157,28 @@ HYBRID_RERANK=true fabrikarag eval --split hard --mode hybrid --output-dir eval/
 ```
 
 Yeniden sıralama komutu tek başına çalıştırıldığında ilk sorgunun süresine modelin yüklenmesi de dahildir. Windows'ta CPU üzerinde çalışan PyTorch, güncel Microsoft Visual C++ Redistributable paketini gerektirebilir.
+
+### Tam parça kodlarında yanıtlamama
+
+Soru tam parça kodları içeriyorsa her kod, seçilen arama modunun puan eşiğini geçen bir parçanın metninde veya bölüm başlığında bulunmalıdır. Belge başlığı da belgenin dizine eklenmiş tek parça kodunu açıkça içeriyorsa kanıt sayılır. Yalnızca üst verinin veya bir standardın eşleşmesi ya da ilgisiz bir parçanın yüksek puan alması yeterli değildir. Yalnızca standart içeren soruların davranışı değişmez. Tam kod eşleşmesi gereklidir, ancak bulunan parçanın soruyu yanıtladığını kanıtlamaz.
+
+Parça kodları ile yanıcılık sınıfları, sorguda ve kaynak metinde yakınlarındaki sözcüklere göre ayırt edilir; açık bağlam yoksa `V-2` gibi belirsiz kodlar yanlış sınıflandırılabilir.
+
+[Odaklı değerlendirme](eval/dataset-part-id-gate.json) ilk sekiz dokümanı ve 16 soruyu kullanır (8 Türkçe, 8 İngilizce; 8 yanıtlanabilir, 8 yanıtlanamaz). Benzer kodları, istenen kodlardan yalnızca birinin belgelerde bulunduğu karşılaştırmaları ve bilinen parçaların belgelenmemiş özelliklerini kapsar. [Değişiklik öncesi](eval/results/part-id-gate/before/report.md) ve [sonrası](eval/results/part-id-gate/after/report.md) ölçümlerde aynı dokümanlar, top-k 5, CPU üzerinde `bge-m3` ve `qwen2.5:3b` kullanıldı.
+
+| Mod | Yanıtlanamaz sorularda ret (önce → sonra) | Yanıtlanabilir sorularda yanlış ret (önce → sonra) |
+| --- | ---: | ---: |
+| Anahtar kelime | %62,5 → %100 | %0 → %0 |
+| Vektör | %62,5 → %100 | %0 → %0 |
+| Hibrit | %50 → %100 | %12,5 → %0 |
+
+Yanıt üretimi kapalıyken üç modda da yanıtlanamaz sorulardaki ret sayısı 1/8'den 6/8'e çıktı; yanlış ret 0/8'de kaldı. Önceki temel ölçümde Hibrit modun tek yanlış reddi modelden kaynaklandı. Bu küçük örneklem bir regresyon kontrolüdür; üretim ortamındaki doğruluğu tahmin etmez.
+
+Gösterge panelindeki önceki sonuçları korumak için ayrı çalıştırın:
+
+```sh
+fabrikarag eval --with-llm --dataset eval/dataset-part-id-gate.json --output-dir eval/local-results/part-id-gate
+```
 
 ## Hızlı başlangıç
 

@@ -21,7 +21,7 @@ from backend.app.db.schema import init_db
 from backend.app.embeddings.provider import EmbeddingProvider, HashEmbeddingProvider
 from backend.app.generation.llm import LLMProvider
 from backend.app.generation.rag import Citation, RAGService, detect_query_language
-from backend.app.ingestion.parsers import parse_document
+from backend.app.ingestion.parsers import extract_identifiers, parse_document
 from backend.app.ingestion.pipeline import ingest_directory
 from backend.app.retrieval.engine import (
     RetrievalEngine,
@@ -47,10 +47,47 @@ from eval.runner import (
 )
 
 CORPUS = Path(__file__).resolve().parents[1] / "data" / "documents"
+PART_ID_DATASET = Path(__file__).resolve().parents[1] / "eval" / "dataset-part-id-gate.json"
 
 
 def _verbatim(text):
     return " ".join(text.casefold().split())
+
+
+def test_part_id_benchmark_covers_partial_matches_and_uses_verified_facts():
+    questions = load_dataset(PART_ID_DATASET)
+    assert len(questions) == len({question.query for question in questions}) == 16
+    assert Counter((question.answerable, question.language) for question in questions) == {
+        (answerable, language): 4
+        for answerable in (True, False)
+        for language in ("en", "tr")
+    }
+    documents = {
+        path.name: parse_document(path) for path in CORPUS.iterdir() if path.is_file()
+    }
+    known = {code for doc in documents.values() for code in doc.product_codes}
+    partial = Counter()
+    for question in questions:
+        products = set(extract_identifiers(question.query)[0])
+        assert products, question.id
+        if not question.answerable:
+            if products & known and products - known:
+                partial[question.language] += 1
+            continue
+        doc = documents[question.expected_doc]
+        assert products.issubset(doc.product_codes), question.id
+        location = [
+            segment.text
+            for segment in doc.segments
+            if segment.page_number == question.expected_page
+            and all(
+                _verbatim(key) in _verbatim(segment.section_title or "")
+                for key in question.expected_section_keywords
+            )
+        ]
+        for fact in question.expected_facts:
+            assert any(contains_fact(text, fact) for text in location), (question.id, fact)
+    assert partial == {"en": 2, "tr": 2}
 
 
 def test_dataset_is_balanced_and_every_fact_matches_the_verified_source_location():
@@ -406,11 +443,19 @@ def test_runner_scores_all_cases_and_writes_reports_with_mocked_generation(
                 "standards": doc.standards,
             }
         )
-        return (
+        ranked = (
             [distractor, correct]
             if mode == RetrievalMode.VECTOR
             else [correct, distractor]
         )
+        products = set(extract_identifiers(query)[0])
+        if products and not products.issubset(extract_identifiers(segment.text)[0]):
+            identifier_segment = next(
+                item for item in doc.segments
+                if products.issubset(extract_identifiers(item.text)[0])
+            )
+            ranked.append(_mock_chunk(question, identifier_segment, 3))
+        return ranked
 
     def generate(_, prompt):
         question = by_query[prompt.rpartition("\n\nQuestion: ")[2]]

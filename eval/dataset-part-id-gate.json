@@ -1,0 +1,92 @@
+[
+  {
+    "id": "part-answerable-tr-01", "category": "exact_code_standard", "language": "tr",
+    "query": "SIL-750-RD için kısa süreli pik sıcaklık kaç derecedir ve en fazla kaç saat sürer?",
+    "expected_doc": "TDS-SIL750-TR.md",
+    "expected_section_keywords": ["Ürün tanımı ve termal sınırlar"],
+    "expected_facts": ["+300 °C", "2 saat"]
+  },
+  {
+    "id": "part-answerable-tr-02", "category": "exact_code_standard", "language": "tr",
+    "query": "EPX-420 için ASTM D1002 deneyindeki bindirme kesme dayanımı kaç MPa?",
+    "expected_doc": "TDS-EPX420-EN.pdf", "expected_page": 2,
+    "expected_section_keywords": ["Thermal and mechanical properties"],
+    "expected_facts": ["28.5 MPa"]
+  },
+  {
+    "id": "part-answerable-tr-03", "category": "exact_code_standard", "language": "tr",
+    "query": "AL-6061-T6 levhanın tipik Brinell sertliği nedir?",
+    "expected_doc": "TDS-AL6061T6-EN.pdf", "expected_page": 1,
+    "expected_section_keywords": ["Plate identification and mechanical properties"],
+    "expected_facts": ["95 HB"]
+  },
+  {
+    "id": "part-answerable-tr-04", "category": "exact_code_standard", "language": "tr",
+    "query": "PA66-GF30-BK için sürekli kullanımda izin verilen sıcaklık aralığını belirtir misin?",
+    "expected_doc": "TDS-PA66GF30-TR.pdf", "expected_page": 1,
+    "expected_section_keywords": ["Ürün tanımı ve kullanım sınırları"],
+    "expected_facts": ["-30 °C ile +140 °C"],
+    "fact_aliases": {"-30 °C ile +140 °C": ["-30 °C – +140 °C", "-30 ile +140 °C"]}
+  },
+  {
+    "id": "part-answerable-en-01", "category": "exact_code_standard", "language": "en",
+    "query": "What continuous service temperature range is specified for EPX‑420?",
+    "expected_doc": "TDS-EPX420-EN.pdf", "expected_page": 2,
+    "expected_section_keywords": ["Thermal and mechanical properties"],
+    "expected_facts": ["-40 °C to +180 °C"],
+    "fact_aliases": {"-40 °C to +180 °C": ["-40 °C – +180 °C", "-40 to +180 °C"]}
+  },
+  {
+    "id": "part-answerable-en-02", "category": "exact_code_standard", "language": "en",
+    "query": "What typical yield strength is specified for AL-6061-T6?",
+    "expected_doc": "TDS-AL6061T6-EN.pdf", "expected_page": 1,
+    "expected_section_keywords": ["Plate identification and mechanical properties"],
+    "expected_facts": ["276 MPa"]
+  },
+  {
+    "id": "part-answerable-en-03", "category": "exact_code_standard", "language": "en",
+    "query": "What fire classification does the technical sheet give for PA66-GF30-BK?",
+    "expected_doc": "TDS-PA66GF30-TR.pdf", "expected_page": 2,
+    "expected_section_keywords": ["Mekanik özellikler ve alevlenebilirlik"],
+    "expected_facts": ["UL 94 HB"]
+  },
+  {
+    "id": "part-answerable-en-04", "category": "exact_code_standard", "language": "en",
+    "query": "What Shore A hardness is specified for SIL-750-RD?",
+    "expected_doc": "TDS-SIL750-TR.md",
+    "expected_section_keywords": ["Fiziksel özellikler"],
+    "expected_facts": ["55 ± 5"]
+  },
+  {
+    "id": "part-unanswerable-tr-01", "category": "unanswerable", "language": "tr",
+    "query": "EPX-420 ve EPX-421 için ayrı ayrı sürekli çalışma sıcaklığı aralıkları nedir?"
+  },
+  {
+    "id": "part-unanswerable-tr-02", "category": "unanswerable", "language": "tr",
+    "query": "SIL-750-RD ve SIL-751-RD için izin verilen pik sıcaklık kaç derecedir?"
+  },
+  {
+    "id": "part-unanswerable-tr-03", "category": "unanswerable", "language": "tr",
+    "query": "PA66-GF30-BKX için sürekli çalışma sıcaklığı aralığı nedir?"
+  },
+  {
+    "id": "part-unanswerable-tr-04", "category": "unanswerable", "language": "tr",
+    "query": "AL-6061-T6 levhanın garantisi kaç yıl sürer?"
+  },
+  {
+    "id": "part-unanswerable-en-01", "category": "unanswerable", "language": "en",
+    "query": "Compare the yield strengths of AL-6061-T6 and AL-6061-T7. Give the value for each part."
+  },
+  {
+    "id": "part-unanswerable-en-02", "category": "unanswerable", "language": "en",
+    "query": "What are the respective continuous temperature limits of PA66-GF30-BK and PA66-GF31-BK?"
+  },
+  {
+    "id": "part-unanswerable-en-03", "category": "unanswerable", "language": "en",
+    "query": "What lap shear strength is specified for EPX-420A under ASTM D1002?"
+  },
+  {
+    "id": "part-unanswerable-en-04", "category": "unanswerable", "language": "en",
+    "query": "What is the manufacturer’s minimum order quantity for SIL-750-RD?"
+  }
+]
