@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+from unittest.mock import Mock
 from uuid import uuid4
 
 import psycopg
@@ -20,6 +21,7 @@ from backend.app.retrieval.engine import (
     extract_query_codes,
     fuse_rrf,
 )
+from backend.app.retrieval.reranker import Reranker
 
 CORPUS = Path(__file__).resolve().parents[1] / "data" / "documents"
 
@@ -99,6 +101,56 @@ def test_rrf_exact_bonus_is_small_and_only_rewards_query_codes():
     assert fused[0].matched_codes == ["EPX-420"]
     assert fused[1].matched_codes == []
     assert fuse_rrf([], []) == []
+
+
+@pytest.mark.parametrize(
+    ("mode", "enabled", "top_k", "expected"),
+    [
+        (RetrievalMode.HYBRID, False, 2, [1, 2]),
+        (RetrievalMode.KEYWORD, True, 2, [1, 2]),
+        (RetrievalMode.VECTOR, True, 2, [1, 2]),
+        (RetrievalMode.HYBRID, True, 2, [3, 1]),
+        (RetrievalMode.HYBRID, True, 4, [3, 1, 2, 4]),
+    ],
+)
+def test_reranking_is_opt_in_and_limited_to_the_hybrid_prefix(
+    monkeypatch, mode, enabled, top_k, expected
+):
+    hits = [
+        _hit(i, keyword=0.4, vector=0.8).model_copy(
+            update={"contextual_text": f"passage {i}"}
+        )
+        for i in range(1, 5)
+    ]
+    reranker = Mock(spec=Reranker)
+    reranker.score.return_value = [0.1, 0.1, 0.9]
+    settings = Settings(hybrid_rerank=enabled, hybrid_rerank_candidates=3)
+    engine = RetrievalEngine(Mock(), Mock(), settings, reranker=reranker)
+    monkeypatch.setattr(engine, "_query_vector", lambda _: "[1]")
+    monkeypatch.setattr(engine, "_ranked", lambda _, params, leg: hits[:params["limit"]])
+
+    result = engine.search("What is the service limit?", mode, top_k)
+
+    assert [hit.chunk_id for hit in result] == expected
+    if enabled and mode == RetrievalMode.HYBRID:
+        reranker.score.assert_called_once_with(
+            "What is the service limit?", ["passage 1", "passage 2", "passage 3"]
+        )
+        baseline = {hit.chunk_id: hit for hit in fuse_rrf(hits, hits)}
+        assert all(hit == baseline[hit.chunk_id] for hit in result)
+    else:
+        reranker.score.assert_not_called()
+
+
+@pytest.mark.parametrize("scores", [[], [float("nan")]])
+def test_reranker_must_return_one_finite_score_per_candidate(monkeypatch, scores):
+    reranker = Mock(spec=Reranker)
+    reranker.score.return_value = scores
+    engine = RetrievalEngine(Mock(), Mock(), Settings(hybrid_rerank=True), reranker=reranker)
+    monkeypatch.setattr(engine, "_query_vector", lambda _: "[1]")
+    monkeypatch.setattr(engine, "_ranked", lambda *_: [_hit(1, keyword=0.4, vector=0.8)])
+    with pytest.raises(ValueError, match="one finite score per candidate"):
+        engine.search_hybrid("Service limit")
 
 
 @pytest.fixture

@@ -377,6 +377,7 @@ def test_runner_defaults_hard_reports_to_separate_directory_and_selects_modes(
         modes=(RetrievalMode.VECTOR, RetrievalMode.HYBRID),
     )
     assert data["metadata"]["split"] == "hard"
+    assert "hybrid_reranker" not in data["metadata"]
     assert data["metadata"]["dataset"] == "dataset-hard.json"
     assert data["metadata"]["question_count"] == 16
     assert list(data["summary"]) == ["vector", "hybrid"]
@@ -392,6 +393,22 @@ def test_runner_defaults_hard_reports_to_separate_directory_and_selects_modes(
     assert "| --- | ---: | ---: |" in (
         smoke.parent / "hard/report.md"
     ).read_text(encoding="utf-8").splitlines()
+
+
+def test_runner_labels_reranked_hybrid_reports(tmp_path):
+    retriever = Mock(spec=RetrievalEngine)
+    retriever.search.return_value = []
+    settings = Settings(hybrid_rerank=True, hybrid_rerank_candidates=8)
+    data = run_evaluation(
+        RAGService(retriever, Mock(spec=LLMProvider), settings),
+        split=EvaluationSplit.HARD,
+        modes=(RetrievalMode.HYBRID,),
+        output_dir=tmp_path,
+    )
+    assert data["metadata"]["hybrid_reranker"]["candidates"] == 8
+    report = (tmp_path / "report.md").read_text(encoding="utf-8")
+    assert "Hybrid reranker: BAAI/bge-reranker-v2-m3" in report
+    assert "up to 8 candidates" in report
 
 
 def test_runner_uses_all_modes_through_pgvector_with_mocked_embedding_and_chat(

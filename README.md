@@ -112,6 +112,32 @@ fabrikarag eval --split hard --mode vector --mode hybrid --with-llm
 
 For Compose, prefix each command with `docker compose exec backend`. The default hard output is `eval/results/hard/`; rerun with `--output-dir eval/local-results/hard` to leave any checked-in results untouched. Split selection changes the questions, not the indexed documents. To reproduce the original smoke setup, run it against the original eight documents only.
 
+### Optional multilingual reranking
+
+Hybrid search can rerank the first 12 RRF candidates with the multilingual [BAAI/bge-reranker-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3) cross-encoder on CPU. The model scores each question–passage pair, including the passage's indexed context. Ties retain RRF order, and results beyond the candidate pool remain in RRF order. The returned scores still describe the original retrieval; reranking changes order, not the evidence thresholds. Keyword and vector modes are unchanged.
+
+In a local Python environment, install `pip install -e '.[rerank]'` and set `HYBRID_RERANK=true` in `.env` or the process environment. Optionally set `HYBRID_RERANK_CANDIDATES` (1–50; default 12). The first enabled hybrid query downloads approximately 2.3 GB of model weights and loads them once per process. Leave the flag unset for the default install, including the standard Compose image.
+
+On the hard split (16 questions, 12 indexed documents, top-k 5, `bge-m3` embeddings, CPU, no generation), the [baseline](eval/results/reranker/baseline/report.md) and [reranked](eval/results/reranker/reranked/report.md) runs warmed both models before measuring:
+
+| Metric | Vector | RRF | RRF + rerank |
+| --- | ---: | ---: | ---: |
+| Hit@1 | 0.500 | 0.500 | 0.583 |
+| MRR | 0.736 | 0.708 | 0.792 |
+| Location Hit@3 | 1.000 | 1.000 | 1.000 |
+| Retrieval P95 | 416 ms | 346 ms | 2,025 ms |
+
+Reranking put one more correct document first than RRF (7/12 vs. 6/12), without improving top-three location recall. It cost about 5.9× RRF's P95 on this run, so it remains off by default. This small split is a regression benchmark, not a production-quality estimate.
+
+To compare both configurations after indexing the 12 hard-split documents (POSIX shell):
+
+```sh
+HYBRID_RERANK=false fabrikarag eval --split hard --mode vector --mode hybrid --output-dir eval/local-results/reranker/baseline
+HYBRID_RERANK=true fabrikarag eval --split hard --mode hybrid --output-dir eval/local-results/reranker/reranked
+```
+
+The standalone reranked command includes model startup in its first measured query. On Windows, CPU PyTorch may require the current Microsoft Visual C++ Redistributable.
+
 ## Quickstart
 
 ### Docker Compose

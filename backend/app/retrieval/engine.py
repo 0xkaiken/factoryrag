@@ -1,6 +1,7 @@
 import re
 from collections.abc import Sequence
 from enum import StrEnum
+from math import isfinite
 
 from pgvector import Vector
 from psycopg import Connection
@@ -10,6 +11,7 @@ from pydantic import BaseModel, Field
 from backend.app.config import Settings
 from backend.app.embeddings.provider import EmbeddingProvider
 from backend.app.ingestion.parsers import extract_identifiers
+from backend.app.retrieval.reranker import CrossEncoderReranker, Reranker
 
 
 class RetrievalMode(StrEnum):
@@ -243,10 +245,13 @@ class RetrievalEngine:
         conn: Connection,
         embedder: EmbeddingProvider,
         settings: Settings | None = None,
+        *,
+        reranker: Reranker | None = None,
     ) -> None:
         self.conn = conn
         self.embedder = embedder
         self.settings = settings or Settings()
+        self.reranker = reranker if reranker is not None else CrossEncoderReranker()
 
     def _parameters(
         self, query: str, top_k: int | None, filters: RetrievalFilter | None
@@ -322,7 +327,10 @@ class RetrievalEngine:
         if not query.strip():
             return []
         limit = parameters["limit"]
-        parameters["limit"] = max(limit * 4, 20)
+        pool_size = (
+            self.settings.hybrid_rerank_candidates if self.settings.hybrid_rerank else 0
+        )
+        parameters["limit"] = max(limit * 4, 20, pool_size)
         parameters["vector"] = self._query_vector(query)
         vector = self._ranked(_VECTOR_SQL, parameters, "vector")
         parameters["hybrid"] = True
@@ -335,15 +343,23 @@ class RetrievalEngine:
             if parameters["tsquery"] or parameters["codes"]
             else []
         )
-        return fuse_rrf(
+        fused = fuse_rrf(
             keyword,
             vector,
-            top_k=limit,
+            top_k=max(limit, pool_size),
             rrf_k=self.settings.rrf_k,
             keyword_weight=self.settings.hybrid_keyword_weight,
             vector_weight=self.settings.hybrid_vector_weight,
             query_codes=parameters["codes"],
         )
+        if pool_size and fused:
+            pool = fused[:pool_size]
+            scores = self.reranker.score(query, [hit.contextual_text for hit in pool])
+            if len(scores) != len(pool) or not all(map(isfinite, scores)):
+                raise ValueError("Reranker must return one finite score per candidate")
+            leading = sorted(zip(scores, pool, strict=True), key=lambda pair: -pair[0])
+            fused[:pool_size] = [hit for _, hit in leading]
+        return fused[:limit]
 
     def search(
         self,
