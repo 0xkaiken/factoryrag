@@ -33,9 +33,12 @@ from eval.runner import (
     CATEGORIES,
     EvaluationQuestion,
     EvaluationSplit,
+    _cited_clauses,
+    _score_question,
     abstention_accuracy,
     citation_accuracy,
     contains_fact,
+    fact_citations,
     hit_at_k,
     load_dataset,
     percentile,
@@ -261,6 +264,111 @@ def _mock_chunk(question, segment, chunk_id):
     )
 
 
+@pytest.mark.parametrize(
+    ("answer", "expected", "cited", "supporting"),
+    [
+        ("The value is 28,5 MPa. [2] [1]", "supported", [2, 1], [1]),
+        ("[2] [1] The value is 28.5 MPa.", "supported", [2, 1], [1]),
+        ("Previous claim.\n  [1] The value is 28.5 MPa.", "supported", [1], [1]),
+        ("[1] The material is epoxy. The value is 28.5 MPa.", "unsupported", [], []),
+        ("[1]\nThe value is 28.5 MPa.", "unsupported", [], []),
+        ("The value is 28.5 MPa [2].", "unsupported", [2], []),
+        ("The value is 28.5 MPa [3].", "unsupported", [3], []),
+        ("The value is 28.5 MPa [99].", "unsupported", [99], []),
+        ("The value is 28.5 MPa. The material is epoxy [1].", "unsupported", [], []),
+        ("The value is 28.5 MPa; the material is epoxy [1].", "unsupported", [], []),
+        ("The value is 28.5 MPa.\n[1]", "unsupported", [], []),
+        ("The value is 128.5 MPa [1].", "not_found", [], []),
+    ],
+)
+def test_fact_citations_require_local_markers_and_fact_in_correct_full_chunk(
+    answer, expected, cited, supporting
+):
+    question = next(item for item in load_dataset() if item.id == "exact-en-01")
+    doc = parse_document(CORPUS / question.expected_doc)
+    segment = next(item for item in doc.segments if contains_fact(item.text, "28.5 MPa"))
+    chunk = _mock_chunk(question, segment, 1).model_copy(
+        update={"content": "Background information. " * 30 + segment.text}
+    )
+    same_page_without_fact = chunk.model_copy(
+        update={"chunk_id": 2, "content": "The value is 28.6 MPa."}
+    )
+    wrong_page_with_fact = chunk.model_copy(update={"chunk_id": 3, "page_number": 1})
+    retriever = Mock(spec=RetrievalEngine)
+    retriever.search.return_value = [chunk, same_page_without_fact, wrong_page_with_fact]
+    llm = Mock(spec=LLMProvider)
+    llm.generate.return_value = answer
+    result = RAGService(retriever, llm).query("What is the lap shear strength?")
+    if cited == [2]:
+        assert citation_accuracy(question, result.citations) == 1
+        assert result.citation_verified
+    if supporting:
+        assert not contains_fact(result.citations[-1].snippet, "28.5 MPa")
+    assert fact_citations(question, result) == [
+        {
+            "fact": "28.5 MPa",
+            "status": expected,
+            "cited_indices": cited,
+            "supporting_indices": supporting,
+        }
+    ]
+
+
+@pytest.mark.parametrize(
+    ("answer", "claim"),
+    [
+        ("+300 °C (maks. 2 saat) [2]", "+300 °C (maks. 2 saat)"),
+        ("+300 °C (max. 2 hours) [2]", "+300 °C (max. 2 hours)"),
+        ("+300 °C (min. 2 hours) [2]", "+300 °C (min. 2 hours)"),
+        ("+300 °C (maks. 2 saat [2])", "+300 °C (maks. 2 saat"),
+        ("+300 °C, maks. 2 saat [2]", "+300 °C, maks. 2 saat"),
+        ("Unrelated claim. Temperature is +300 °C [2]", " Temperature is +300 °C"),
+    ],
+)
+def test_abbreviations_do_not_break_cited_numeric_qualifiers(answer, claim):
+    assert _cited_clauses(answer) == [(claim, [2])]
+
+
+def test_sentence_ending_in_abbreviation_does_not_inherit_next_numeric_claim_citation():
+    claims = _cited_clauses("+300 °C is the max. 2 hours is the hold time [2].")
+    assert claims == [(" 2 hours is the hold time", [2])]
+
+
+def test_fact_citations_do_not_share_markers_across_distinct_claims():
+    question = next(item for item in load_dataset() if item.id == "cross-tr-01")
+    fact, *remaining = question.expected_facts
+    alias = question.fact_aliases[fact][0]
+    doc = parse_document(CORPUS / question.expected_doc)
+    segment = next(item for item in doc.segments if contains_fact(item.text, fact))
+    chunk = _mock_chunk(question, segment, 1).model_copy(update={"content": fact})
+    second = chunk.model_copy(
+        update={"chunk_id": 2, "content": " ".join(remaining)}
+    )
+    retriever = Mock(spec=RetrievalEngine)
+    retriever.search.return_value = [chunk, second]
+    llm = Mock(spec=LLMProvider)
+    llm.generate.return_value = f"{alias} [2]. {' '.join(remaining)} [1]."
+    result = RAGService(retriever, llm).query("Teknik değerler nelerdir?")
+    facts = fact_citations(question, result)
+    assert [item["status"] for item in facts] == ["unsupported"] * len(facts)
+    assert [item["cited_indices"] for item in facts] == [[2], *([[1]] * len(remaining))]
+    llm.generate.return_value = f"{alias} [1]. {' '.join(remaining)} [2]."
+    result = RAGService(retriever, llm).query("Teknik değerler nelerdir?")
+    assert [item["status"] for item in fact_citations(question, result)] == [
+        "supported"
+    ] * len(facts)
+    llm.generate.return_value = f"{alias} [1]."
+    result = RAGService(retriever, llm).query("Teknik değerler nelerdir?")
+    scores = _score_question(question, result, with_llm=True)["scores"]
+    assert scores["claim_citation_support"] == 1
+    assert scores["supported_fact_recall"] == 1 / len(facts)
+    llm.generate.return_value = "INSUFFICIENT_EVIDENCE: Belirtilmemiş."
+    result = RAGService(retriever, llm).query("Teknik değerler nelerdir?")
+    scores = _score_question(question, result, with_llm=True)["scores"]
+    assert scores["claim_citation_support"] is None
+    assert scores["supported_fact_recall"] == 0
+
+
 @pytest.mark.parametrize("with_llm", [False, True])
 def test_runner_scores_all_cases_and_writes_reports_with_mocked_generation(
     tmp_path, with_llm
@@ -351,6 +459,11 @@ def test_runner_scores_all_cases_and_writes_reports_with_mocked_generation(
         if with_llm:
             assert scores["citation_accuracy"] == (0 if mode == "vector" else 1)
             assert scores["answer_fact_recall"] == scores["citation_verified_rate"] == 1
+            expected_support = 0 if mode == "vector" else 1
+            assert scores["claim_citation_support"] == expected_support
+            assert scores["supported_fact_recall"] == expected_support
+            assert data["categories"][mode]["unanswerable"]["claim_citation_support"] is None
+            assert "fact_citations" in data["per_question"][mode][0]
             assert (
                 scores["generation_latency_ms"]["n"] == 24
                 and scores["total_latency_ms"]["n"] == 32
@@ -360,6 +473,7 @@ def test_runner_scores_all_cases_and_writes_reports_with_mocked_generation(
     assert "| Metric | keyword | vector | hybrid |" in report
     assert "## Cross Lingual" in report and "| Retrieval P95 (ms)" in report
     assert ("Citation Accuracy" in report) is with_llm
+    assert ("Claim Citation Support" in report) is with_llm
 
 
 def test_runner_defaults_hard_reports_to_separate_directory_and_selects_modes(

@@ -64,6 +64,26 @@ The original **smoke split** has 32 Turkish/English questions and uses the eight
 | Total P50 (ms) | 4274.26 | 5249.20 | 3397.00 |
 | Total P95 (ms) | 7235.65 | 8095.07 | 8402.32 |
 
+### Claim-level citation support
+
+Location accuracy can give full credit to a citation on the right page even when its excerpt does not contain the fact. The evaluator checks the hand-labelled facts in the [dataset](eval/dataset.json) against the answer and its citations. Each matched fact needs a marker attached to its own clause and a cited chunk at the expected location containing the annotated fact. The scorer reads the full chunk, not the shortened citation preview.
+
+- **Claim citation support:** the share of mentioned gold facts with supporting citations, averaged over questions that mention at least one gold fact.
+- **Supported fact recall:** the share of all gold facts both mentioned and supported, averaged over all answerable questions. Omissions and false refusals count against it.
+
+The per-question JSON records each fact as `supported`, `unsupported`, or `not_found`, with the local marker indices and the subset that supported it. This is a lexical check with curated Turkish/English answer aliases, not an entailment judge or a check of claims outside the annotated facts.
+The scorer uses a sentence and clause splitting heuristic to attach markers to claims.
+
+A separate CPU run on the original 32 questions and eight documents used the same models and top-k 5. See the [report](eval/results/citation-support/report.md) and [per-question JSON](eval/results/citation-support/latest.json).
+
+| Metric | keyword | vector | hybrid |
+| --- | ---: | ---: | ---: |
+| Location-based citation accuracy | 0.583 | 0.792 | 0.771 |
+| Claim citation support | 0.885 | 0.850 | 0.810 |
+| Supported fact recall | 0.479 | 0.625 | 0.618 |
+
+Keyword had the highest support rate among facts it mentioned but the lowest supported fact recall. Run `fabrikarag eval --with-llm --output-dir eval/local-results/citation-support` to reproduce the measurement without replacing the dashboard report.
+
 ### By category
 
 | Category | Mode | Hit@1 | Hit@3 | Location Hit@3 | Citation accuracy | Abstention accuracy |

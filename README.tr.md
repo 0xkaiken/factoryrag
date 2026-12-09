@@ -64,6 +64,26 @@ Orijinal **temel test (smoke) seti**, sekiz orijinal dokümanı kullanır ve 32 
 | Toplam P50 (ms) | 4274.26 | 5249.20 | 3397.00 |
 | Toplam P95 (ms) | 7235.65 | 8095.07 | 8402.32 |
 
+### İddia düzeyinde atıf desteği
+
+Konum doğruluğu, alıntı ilgili bilgiyi içermese bile doğru sayfaya yapılan bir atfa tam puan verebilir. Değerlendirici, [veri setindeki](eval/dataset.json) elle etiketlenmiş bilgileri yanıt ve atıflarıyla karşılaştırır. Eşleşen bir bilginin desteklenmiş sayılması için kendi ifadesine bağlı bir atıf işareti bulunmalı ve doğru konumdaki kaynak parçası etiketlenen bilgiyi içermelidir. Puanlama, kısaltılmış atıf önizlemesi yerine parçanın tamamını kullanır.
+
+- **İddia düzeyinde atıf desteği:** yanıtta geçen referans bilgilerin destekli olanlarının oranı. Ortalama, en az bir referans bilgiyi içeren yanıtlar üzerinden alınır.
+- **Destekli bilgi geri çağırma:** hem yanıtta geçen hem de atıfla desteklenen referans bilgilerin tüm referans bilgilere oranı. Ortalama, yanıtlanabilir tüm sorular üzerinden alınır; eksik bilgiler ve yanlış retler puanı düşürür.
+
+Soru bazındaki JSON, her bilgi için `supported`, `unsupported` veya `not_found` durumunu, ilgili atıf numaralarını ve bunlardan destek sağlayanları kaydeder. Bu ölçüm, Türkçe ve İngilizce için elle tanımlanmış eşdeğer yanıt ifadeleriyle yapılan bir metin eşleştirmesidir; mantıksal çıkarımı veya etiketlenmemiş iddiaları denetlemez.
+Puanlayıcı, atıf işaretlerini iddialara bağlamak için cümleleri ve yan cümleleri sezgisel kurallarla ayırır.
+
+Orijinal 32 soru ve sekiz dokümanla, aynı modeller kullanılarak CPU üzerinde ilk beş parça için ayrı bir ölçüm yapıldı. [Tam rapor](eval/results/citation-support/report.md) ve [soru bazında JSON](eval/results/citation-support/latest.json).
+
+| Metrik | keyword | vector | hybrid |
+| --- | ---: | ---: | ---: |
+| Konuma dayalı atıf doğruluğu | 0.583 | 0.792 | 0.771 |
+| İddia düzeyinde atıf desteği | 0.885 | 0.850 | 0.810 |
+| Destekli bilgi geri çağırma | 0.479 | 0.625 | 0.618 |
+
+Anahtar kelime modu, yanıtta belirttiği bilgilerde en yüksek destek oranına sahipti, ancak destekli bilgi geri çağırma oranı en düşüktü. Panel raporunu değiştirmeden ölçümü tekrarlamak için `fabrikarag eval --with-llm --output-dir eval/local-results/citation-support` komutunu çalıştırın.
+
 ### Kategori bazında
 
 | Kategori | Mod | Hit@1 | Hit@3 | Konum Hit@3 | Atıf doğruluğu | Yanıtlamama doğruluğu |

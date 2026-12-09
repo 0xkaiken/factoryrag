@@ -9,7 +9,7 @@ from math import ceil, floor
 from pathlib import Path
 from statistics import mean
 from tempfile import NamedTemporaryFile
-from typing import Annotated, Literal, Protocol
+from typing import Annotated, Literal, Protocol, TypedDict
 
 import typer
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, model_validator
@@ -229,6 +229,81 @@ def citation_accuracy(
     )
 
 
+_CITATION_GROUP = re.compile(r"(?:\[-?\d+\][ \t]*)+")
+_CITATION_INDEX = re.compile(r"\[(-?\d+)\]")
+_CLAUSE_END = re.compile(
+    r"[;\r\n]|[.!?](?=$|[ \t]+(?:[A-ZÇĞİÖŞÜ]|\[-?\d+\]|"
+    r"[+-]?\d+(?:[.,]\d+)?[ \t]+(?:[^\W\d_]+[ \t]+){0,3}"
+    r"(?i:is|are|was|were|must|should|can)\b))"
+)
+
+
+class FactCitation(TypedDict):
+    fact: str
+    status: Literal["not_found", "unsupported", "supported"]
+    cited_indices: list[int]
+    supporting_indices: list[int]
+
+
+def _cited_clauses(answer: str) -> list[tuple[str, list[int]]]:
+    clauses = []
+    start = 0
+    groups = list(_CITATION_GROUP.finditer(answer))
+    for position, group in enumerate(groups):
+        line_start = answer.rfind("\n", 0, group.start()) + 1
+        if not answer[line_start : group.start()].strip():
+            next_group = groups[position + 1].start() if position + 1 < len(groups) else len(answer)
+            clause = _CLAUSE_END.split(answer[group.end() : next_group], maxsplit=1)[0]
+        else:
+            prefix = answer[start : group.start()].rstrip(" \t.!?;")
+            clause = _CLAUSE_END.split(prefix)[-1]
+        indices = [int(index) for index in _CITATION_INDEX.findall(group[0])]
+        clauses.append((clause, indices))
+        start = group.end()
+    return clauses
+
+
+def fact_citations(
+    question: EvaluationQuestion, result: QueryResult
+) -> list[FactCitation]:
+    answer = result.answer if result.answer and not result.abstained else ""
+    clauses = _cited_clauses(answer)
+    chunks = {chunk.chunk_id: chunk for chunk in result.chunks}
+    sources = {
+        citation.index: chunk
+        for citation in result.citations
+        if (chunk := chunks.get(citation.chunk_id)) and location_matches(question, chunk)
+    }
+    facts: list[FactCitation] = []
+    for fact in question.expected_facts:
+        variants = (fact, *question.fact_aliases.get(fact, []))
+        cited = dict.fromkeys(
+            index
+            for clause, indices in clauses
+            if any(contains_fact(clause, variant) for variant in variants)
+            for index in indices
+        )
+        supporting = [
+            index
+            for index in cited
+            if index in sources and contains_fact(sources[index].content, fact)
+        ]
+        status: Literal["not_found", "unsupported", "supported"] = "not_found"
+        if supporting:
+            status = "supported"
+        elif any(contains_fact(answer, variant) for variant in variants):
+            status = "unsupported"
+        facts.append(
+            FactCitation(
+                fact=fact,
+                status=status,
+                cited_indices=list(cited),
+                supporting_indices=supporting,
+            )
+        )
+    return facts
+
+
 def abstention_accuracy(
     expected: Sequence[bool], actual: Sequence[bool]
 ) -> float | None:
@@ -294,13 +369,16 @@ _GENERATION_METRICS = (
     "citation_accuracy",
     "answer_fact_recall",
     "citation_verified_rate",
+    "claim_citation_support",
+    "supported_fact_recall",
 )
 
 
 def _score_question(
     question: EvaluationQuestion, result: QueryResult, with_llm: bool
 ) -> dict:
-    scores: dict[str, float] = {}
+    scores: dict[str, float | None] = {}
+    facts = None
     if question.expected_doc is not None:
         ranking = [chunk.filename for chunk in result.chunks]
         scores |= {
@@ -325,6 +403,11 @@ def _score_question(
                 include_aliases=True,
             )
             scores["citation_verified_rate"] = float(result.citation_verified)
+            facts = fact_citations(question, result)
+            found = sum(fact["status"] != "not_found" for fact in facts)
+            supported = sum(fact["status"] == "supported" for fact in facts)
+            scores["claim_citation_support"] = supported / found if found else None
+            scores["supported_fact_recall"] = supported / len(facts)
     source_fields = {
         "chunk_id",
         "document_id",
@@ -346,6 +429,7 @@ def _score_question(
         "chunks": [chunk.model_dump(include=source_fields) for chunk in result.chunks],
         "latency_ms": result.latency.model_dump(),
         "scores": scores,
+        **({"fact_citations": facts} if facts is not None else {}),
     }
 
 
@@ -362,7 +446,13 @@ def _aggregate(rows: Sequence[dict], with_llm: bool) -> dict:
         "answerable_count": len(answerable),
         "unanswerable_count": len(unanswerable),
         **{
-            metric: _average([row["scores"][metric] for row in answerable])
+            metric: _average(
+                [
+                    value
+                    for row in answerable
+                    if (value := row["scores"][metric]) is not None
+                ]
+            )
             for metric in metrics
         },
         "abstention_accuracy": abstention_accuracy(
@@ -405,6 +495,8 @@ _DISPLAY = {
     "citation_accuracy": "Citation Accuracy",
     "answer_fact_recall": "Answer Fact Recall",
     "citation_verified_rate": "Citation Verified Rate",
+    "claim_citation_support": "Claim Citation Support",
+    "supported_fact_recall": "Supported Fact Recall",
 }
 
 
@@ -438,11 +530,28 @@ def _report(data: dict) -> str:
             "A dash means no applicable questions or samples."
         ),
         "",
-        "Generation latency includes only calls that reached the model."
-        if metadata["with_llm"]
-        else "Refusal rates here measure the pre-generation gate only.",
-        "",
     ]
+    if metadata["with_llm"]:
+        lines.extend(
+            [
+                (
+                    "Claim citation support is the fraction of mentioned gold facts with a local "
+                    "citation to a gold-location chunk that contains the fact. It averages over "
+                    "questions with at least one matched fact. Supported fact recall counts all "
+                    "gold facts, including omissions. Both are lexical checks, not entailment "
+                    "judgments, and do not score claims outside the annotated facts."
+                ),
+                "",
+            ]
+        )
+    lines.extend(
+        [
+            "Generation latency includes only calls that reached the model."
+            if metadata["with_llm"]
+            else "Refusal rates here measure the pre-generation gate only.",
+            "",
+        ]
+    )
 
     def number(value: float | None, places: int = 3) -> str:
         return f"{value:.{places}f}" if value is not None else "—"
