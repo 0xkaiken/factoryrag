@@ -228,7 +228,13 @@ def test_pdf_upload_rejects_over_budget_without_indexing(api, tmp_path, monkeypa
     data = scan.read_bytes()
     response = client.post("/api/documents/upload", files={"file": (scan.name, data)})
     assert response.status_code == 422
-    assert response.json() == {"detail": "PDF exceeds the OCR page limit (1)"}
+    assert response.json() == {
+        "detail": {
+            "code": "pdf_ocr_page_limit",
+            "params": {"max_pages": 1},
+            "message": "PDF exceeds the OCR page limit (1)",
+        }
+    }
     engine.assert_called_once_with(data, 1)
     embedder.embed.assert_not_called()
     assert not (tmp_path / "uploads" / scan.name).exists()

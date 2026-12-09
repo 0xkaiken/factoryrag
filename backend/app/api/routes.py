@@ -184,7 +184,14 @@ def upload(file: UploadFile, request: Request) -> IngestResponse:
                 if result.filename == filename:
                     source.replace(uploads / filename)
     except PdfOcrLimitError as error:
-        raise HTTPException(status_code=422, detail=str(error)) from error
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "code": "pdf_ocr_page_limit",
+                "params": {"max_pages": error.max_pages},
+                "message": str(error),
+            },
+        ) from error
     except (ValueError, PyPdfError, BadZipFile, PackageNotFoundError) as error:
         raise HTTPException(
             status_code=422, detail="Could not ingest the uploaded document"
